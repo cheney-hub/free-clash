@@ -66,16 +66,23 @@ jobs:
           $owner = $cfg.repoOwner
           $repo = $cfg.repoName
           $branch = $cfg.repoBranch
-          $apiPath = "repos/$owner/$repo/contents/$assetName"
-          $sha = gh api "$apiPath`?ref=$branch" --jq .sha 2>$null
-          if ($LASTEXITCODE -ne 0) { $sha = '' }
-          $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($finalZip))
-          if ($sha) {
-            gh api --method PUT $apiPath -f message="Refresh distribution zip $tag" -f content=$b64 -f branch=$branch -f sha=$sha
-          } else {
-            gh api --method PUT $apiPath -f message="Refresh distribution zip $tag" -f content=$b64 -f branch=$branch
+          $apiUrl = "https://api.github.com/repos/$owner/$repo/contents/$assetName"
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept = 'application/vnd.github+json'
+            'User-Agent' = 'V2RaySubUpdater-Daily'
+            'X-GitHub-Api-Version' = '2022-11-28'
           }
-          if ($LASTEXITCODE -ne 0) { throw 'Failed to refresh repo zip' }
+          $existing = $null
+          try { $existing = Invoke-RestMethod -Headers $headers -Uri "$apiUrl`?ref=$branch" -Method Get } catch { }
+          $body = @{
+            message = "Refresh distribution zip $tag"
+            content = [Convert]::ToBase64String([IO.File]::ReadAllBytes($finalZip))
+            branch = $branch
+          }
+          if ($existing -and $existing.sha) { $body.sha = $existing.sha }
+          $json = $body | ConvertTo-Json -Depth 5 -Compress
+          Invoke-RestMethod -Headers $headers -Uri $apiUrl -Method Put -Body $json -ContentType 'application/json' | Out-Null
 
           gh release view $tag 2>$null | Out-Null
           if ($LASTEXITCODE -ne 0) {
