@@ -1,0 +1,15 @@
+# Local secrets and runtime state - NEVER commit these
+config.json
+token.local
+.env
+*.log
+search_log.txt
+discovered_sources.tsv
+engine_health.tsv
+guiTemps/
+guiBackups/
+guiConfigs/
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
