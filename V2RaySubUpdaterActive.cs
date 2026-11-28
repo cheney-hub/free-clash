@@ -99,21 +99,6 @@ namespace V2RaySubUpdater
             "free clash subscription daily updated nodes {ISO}"
         };
 
-        // Bootstrap entry points only. They are still date-verified on every run.
-        // Discovery can add unlimited new sites; stale entries are dropped automatically.
-        static readonly string[] SeedCandidates = new string[] {
-            "https://github.com/free-nodes/v2rayfree",
-            "https://github.com/nodesradar/nodesradar-en",
-            "https://www.stairnode.com/daily/",
-            "https://haiwanai.com/free-node/",
-            "https://v2raynews.org/",
-            "https://clashstash.github.io/",
-            "https://v2rayclashnode.github.io/",
-            "https://fanqiang8.github.io/",
-            "https://jiedianleida.com/",
-            "https://nodes.zhuhai.uk/"
-        };
-
         static readonly string[] Engines = new string[] { "github", "ddg", "bing", "google" };
 
         static void Main(string[] args)
@@ -191,11 +176,11 @@ namespace V2RaySubUpdater
             int searchPages = ClampInt(GetInt(cfg, "searchPages", 2), 1, 10);
             bool discovery = GetBool(cfg, "enableDiscovery", true);
 
-            // Everything that can change (engines, query wording, bootstrap sites)
-            // is read from config.json, so no rebuild is needed to adapt.
+            // Everything that can change (engines and query wording) is read from
+            // config.json, so no rebuild is needed to adapt. No seed sites are used:
+            // every candidate must come from a live search engine result.
             List<string> engines = GetList(cfg, "engines", new List<string>(Engines));
             List<string> queries = GetList(cfg, "queries", new List<string>(QueryTemplates));
-            List<string> seeds = GetList(cfg, "seeds", new List<string>(SeedCandidates));
             string healthPath = Path.Combine(AppDir, "engine_health.tsv");
             Dictionary<string, int> engineHealth = LoadEngineHealth(healthPath);
 
@@ -204,23 +189,22 @@ namespace V2RaySubUpdater
             Console.WriteLine("Today / yesterday gate: " +
                 DateTime.Today.ToString("yyyy-MM-dd") + " / " + DateTime.Today.AddDays(-1).ToString("yyyy-MM-dd"));
 
+            // This file is now only an audit trail of what this run discovered.
+            // It is never read back as a source: all sources must come from search.
             string cachePath = Path.Combine(AppDir, "discovered_sources.tsv");
-            List<SourceRecord> cached = LoadSources(cachePath);
             var sources = new List<SourceRecord>();
             var accepted = new List<SourceRecord>();
             var inlineNodes = new List<string>();
 
-            // ---------- 1. ACTIVE SEARCH ALWAYS COMES FIRST ----------
-            // Every startup performs a live search; the cache is only a supplement.
+            // ---------- 1. SEARCH-ONLY DISCOVERY ----------
+            // No seed sites and no cached sources: every candidate below comes from
+            // a live search engine result produced by this run.
             if (discovery)
             {
                 Console.WriteLine("");
                 Console.WriteLine("[1] Searching engines first: " + string.Join(", ", engines));
                 List<Candidate> candidates = SearchAll(engines, queries, engineHealth, maxCandidates * 3, searchPages);
                 SaveEngineHealth(healthPath, engineHealth);
-                foreach (string seed in seeds)
-                    candidates.Add(new Candidate { Url = seed, Title = "bootstrap", Engine = "seed", Score = 40 });
-
                 candidates = candidates.GroupBy(x => x.Url).Select(g => g.OrderByDescending(c => c.Score).First())
                                        .OrderByDescending(x => x.Score).Take(maxCandidates).ToList();
 
@@ -336,38 +320,9 @@ namespace V2RaySubUpdater
                 }
             }
 
-            // ---------- 2. Cached sources are re-verified AFTER the live search ----------
+            // ---------- 2. SEARCH-ONLY: cache is written, never reused ----------
             Console.WriteLine("");
-            Trace("[2] Verifying cached sources (" + cached.Count + ") AFTER live search");
-            foreach (SourceRecord s in cached)
-            {
-                if (sources.Any(x => x.UrlTemplate == s.UrlTemplate))
-                {
-                    Trace("  ALREADY FOUND BY SEARCH [" + s.Tag + "] " + s.UrlTemplate);
-                    continue;
-                }
-                bool fresh = s.Proof == "self" ? FreshByContent(s.UrlTemplate) : IsFresh(Fetch(s.Proof));
-                if (!fresh)
-                {
-                    s.Fails++;
-                    Trace("  STALE [" + s.Tag + "] " + s.UrlTemplate + "  fails=" + s.Fails);
-                    continue;
-                }
-                if (string.IsNullOrEmpty(FetchAnyDate(s.UrlTemplate)))
-                {
-                    s.Fails++;
-                    Trace("  DEAD  [" + s.Tag + "] " + s.UrlTemplate + "  fails=" + s.Fails);
-                    continue;
-                }
-                s.Fails = 0;
-                s.LastOk = DateTime.Today.ToString("yyyy-MM-dd");
-                sources.Add(s);
-                accepted.Add(s);
-                Trace("  OK    [" + s.Tag + "] " + s.UrlTemplate);
-            }
-            foreach (SourceRecord s in cached)
-                if (!sources.Any(x => x.UrlTemplate == s.UrlTemplate)) sources.Add(s);
-            sources.RemoveAll(x => x.Fails >= 3);
+            Trace("[2] Search-only mode: cached sources are NOT reused (" + sources.Count + " accepted from search)");
             SaveSources(cachePath, sources);
 
             // ---------- 3. Collect links from all accepted sources ----------
@@ -1026,15 +981,6 @@ namespace V2RaySubUpdater
             return "";
         }
 
-        static bool FreshByContent(string template)
-        {
-            string raw = FetchAnyDate(template);
-            if (string.IsNullOrEmpty(raw)) return false;
-            if (IsFresh(raw)) return true;
-            DateTime? d = FindNewestDate(DecodeMaybeBase64(raw));
-            return d.HasValue && IsFreshDate(d.Value);
-        }
-
         static bool IsFresh(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return false;
@@ -1090,29 +1036,6 @@ namespace V2RaySubUpdater
             catch { }
         }
 
-        static List<SourceRecord> LoadSources(string path)
-        {
-            var list = new List<SourceRecord>();
-            if (!File.Exists(path)) return list;
-            try
-            {
-                foreach (string line in File.ReadAllLines(path, Encoding.UTF8))
-                {
-                    if (string.IsNullOrWhiteSpace(line) || line.StartsWith("#")) continue;
-                    string[] p = line.Split('\t');
-                    if (p.Length < 3) continue;
-                    if (IsJunkSourceUrl(p[0])) continue;
-                    int fails = 0; int.TryParse(p.Length > 4 ? p[4] : "0", out fails);
-                    list.Add(new SourceRecord {
-                        UrlTemplate = p[0], Tag = p[1], Proof = p[2],
-                        LastOk = p.Length > 3 ? p[3] : "", Fails = fails
-                    });
-                }
-            }
-            catch { }
-            return list;
-        }
-
         static void SaveSources(string path, List<SourceRecord> sources)
         {
             var sb = new StringBuilder();
@@ -1156,9 +1079,8 @@ namespace V2RaySubUpdater
                 d["maxPerSubnet"] = 8;
                 d["engines"] = new List<string>(Engines);
                 d["queries"] = new List<string>(QueryTemplates);
-                d["seeds"] = new List<string>(SeedCandidates);
                 File.WriteAllText(path, ser.Serialize(d), new UTF8Encoding(false));
-                Console.WriteLine("Created config.json - add a GitHub token there to publish the Gist.");
+                Console.WriteLine("Created config.json - add a GitHub token there to publish updates.");
                 return d;
             }
             try { return ser.Deserialize<Dictionary<string, object>>(File.ReadAllText(path, Encoding.UTF8)); }
