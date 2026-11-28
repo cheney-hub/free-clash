@@ -67,6 +67,7 @@ namespace V2RaySubUpdater
         public string Tag = "";
         public string Proof = "";
         public string LastOk = "";
+        public string ProbeText = ""; // fetched once during discovery, reused during collection
         public int Fails = 0;
     }
 
@@ -78,6 +79,12 @@ namespace V2RaySubUpdater
         static string lastFetchError = "";
         static long lastFetchBytes = 0;
         static int uaIndex = 0;
+        static string CurrentApiToken = "";     // env/config token, used only for api.github.com
+        static int fetchCount = 0;              // global request budget for one run
+        static int maxFetchRequests = 1200;
+        static long runStartMs = 0;
+        static int runDeadlineMs = 40 * 60 * 1000;
+        static int lastApiStatus = 0;
 
         static readonly string[] UserAgents = new string[] {
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -124,6 +131,10 @@ namespace V2RaySubUpdater
             try { Console.OutputEncoding = Encoding.UTF8; } catch { }
 
             Dictionary<string, object> cfg = LoadConfig(Path.Combine(AppDir, "config.json"));
+            runStartMs = Environment.TickCount;
+            maxFetchRequests = ClampInt(GetInt(cfg, "maxFetchRequests", 1200), 50, 10000);
+            runDeadlineMs = ClampInt(GetInt(cfg, "runDeadlineMinutes", 40), 5, 180) * 60 * 1000;
+            CurrentApiToken = ReadApiToken(cfg); // discovery uses token only for api.github.com
 
             // --publish-only: upload the existing subscription.txt without searching again.
             if (args != null && args.Any(a =>
@@ -148,14 +159,18 @@ namespace V2RaySubUpdater
                     Console.WriteLine("Refusing to publish: subscription.txt is empty or not a valid Base64 node list.");
                     return;
                 }
-                if (GetBool(cfg, "publishClash", true) &&
-                    (string.IsNullOrWhiteSpace(clashExisting) || clashExisting.IndexOf("proxies:", StringComparison.OrdinalIgnoreCase) < 0))
+                if (GetBool(cfg, "publishClash", true))
                 {
-                    Console.WriteLine("Refusing to publish: free_clash.yaml is missing or has no proxies section.");
-                    return;
+                    int clashProxies = CountClashProxies(clashExisting);
+                    if (clashProxies < 1)
+                    {
+                        Console.WriteLine("Refusing to publish: free_clash.yaml has no usable proxies.");
+                        Environment.ExitCode = 1;
+                        return;
+                    }
                 }
                 Console.WriteLine("Validated " + decodedLinks + " nodes in subscription.txt.");
-                Publish(existing, clashExisting, cfg);
+                if (!Publish(existing, clashExisting, cfg)) Environment.ExitCode = 1;
                 return;
             }
 
@@ -292,6 +307,7 @@ namespace V2RaySubUpdater
                             Tag = tag,
                             Proof = c.Url,
                             LastOk = d.Value.ToString("yyyy-MM-dd"),
+                            ProbeText = probe,
                             Fails = 0
                         };
                         sources.Add(rec);
@@ -334,11 +350,12 @@ namespace V2RaySubUpdater
             int rawLinks = 0;
             foreach (SourceRecord s in accepted)
             {
-                string raw = FetchAnyDate(s.UrlTemplate);
+                string raw = string.IsNullOrEmpty(s.ProbeText) ? FetchAnyDate(s.UrlTemplate) : s.ProbeText;
                 if (string.IsNullOrEmpty(raw)) { Trace("  FETCH FAILED [" + s.Tag + "] " + s.UrlTemplate); continue; }
                 string text = DecodeMaybeBase64(raw);
                 List<string> links = ExtractLinks(text);
-                if (links.Count == 0) links = ExtractFromYaml(text);
+                foreach (string yl in ExtractFromYaml(text))
+                    if (!links.Contains(yl, StringComparer.OrdinalIgnoreCase)) links.Add(yl);
                 rawLinks += links.Count;
                 Trace("  [" + s.Tag + "] " + links.Count + " links  from " + s.UrlTemplate);
                 AddLinks(links, s.Tag, seen, dedupMode);
@@ -356,12 +373,17 @@ namespace V2RaySubUpdater
             Console.WriteLine("Unique nodes    : " + all.Count);
 
             int testLimit = ClampInt(GetInt(cfg, "testLimit", 400), 1, 10000);
-            int testBatch = ClampInt(GetInt(cfg, "testBatchSize", 48), 1, 128);
-            int maxPerHost = ClampInt(GetInt(cfg, "maxPerHost", 2), 0, 1000);
+            // WaitHandle.WaitAny() supports at most 64 handles on Windows.
+            int testBatch = ClampInt(GetInt(cfg, "testBatchSize", 48), 1, 64);
+            int maxPerHost = ClampInt(GetInt(cfg, "maxPerHost", 1), 0, 1000);
             int maxPerSubnet = ClampInt(GetInt(cfg, "maxPerSubnet", 8), 0, 10000);
 
-            List<Node> pool = all.Where(x => x.Score >= minScore).Take(testLimit).ToList();
-            Console.WriteLine("After score >= " + minScore + " : " + pool.Count + " (test limit " + testLimit + ")");
+            // Apply diversity before spending TCP test budget: duplicates rejected later
+            // should not consume a test slot in the first place.
+            List<Node> scored = Diversify(all.Where(x => x.Score >= minScore).ToList(), maxPerHost, maxPerSubnet);
+            List<Node> pool = scored.Take(testLimit).ToList();
+            Console.WriteLine("After score >= " + minScore + " : " + scored.Count +
+                              " diverse, testing " + pool.Count + " (limit " + testLimit + ")");
 
             List<Node> picked;
             int reachableCount = 0;
@@ -405,6 +427,13 @@ namespace V2RaySubUpdater
             string clashYaml = BuildClashYaml(picked, out clashSkipped);
             Console.WriteLine("Clash proxies   : " + (picked.Count - clashSkipped) +
                               (clashSkipped > 0 ? " (skipped " + clashSkipped + " unsupported)" : ""));
+            if (GetBool(cfg, "publishClash", true) && clashSkipped >= picked.Count)
+            {
+                Console.WriteLine("ABORT: no Clash-compatible proxies in the final list. Keeping last good files.");
+                Trace("ABORT: zero Clash proxies; subscription not published.");
+                Environment.ExitCode = 1;
+                return;
+            }
 
             WriteAtomic(Path.Combine(AppDir, "subscription.txt"), b64);
             WriteAtomic(Path.Combine(AppDir, "free_clash.yaml"), clashYaml);
@@ -424,7 +453,7 @@ namespace V2RaySubUpdater
                 sb.AppendLine(rank + " | " + n.RankScore + " | " + (n.LatencyMs < 0 ? "-" : n.LatencyMs.ToString()) +
                               " | " + n.Scheme + " | " + n.Host + ":" + n.Port + " | " + name);
             }
-            File.WriteAllText(Path.Combine(AppDir, "nodes.txt"), sb.ToString(), new UTF8Encoding(false));
+            WriteAtomic(Path.Combine(AppDir, "nodes.txt"), sb.ToString());
 
             var rep = new StringBuilder();
             rep.AppendLine("Generated (UTC): " + DateTime.UtcNow.ToString("u"));
@@ -472,11 +501,16 @@ namespace V2RaySubUpdater
             rep.AppendLine("DISCLAIMER: discovery and freshness are automatic, but 'usable in mainland China'");
             rep.AppendLine("is a heuristic (TLS/Reality/WS/CDN preference). No mainland probe is available.");
             rep.AppendLine("Free public nodes are untrusted - never use them for banking or sensitive accounts.");
-            File.WriteAllText(Path.Combine(AppDir, "report.txt"), rep.ToString(), new UTF8Encoding(false));
+            WriteAtomic(Path.Combine(AppDir, "report.txt"), rep.ToString());
 
             Trace("Wrote: subscription.txt, free_clash.yaml, all_nodes.txt, nodes.txt, report.txt, discovered_sources.tsv");
             Trace("Full search trace: " + LogPath);
-            Publish(b64, clashYaml, cfg);
+            if (!Publish(b64, clashYaml, cfg))
+            {
+                Console.WriteLine("Publish failed - local files updated but this run is marked as failed.");
+                Trace("PUBLISH FAILED - see console output for details.");
+                Environment.ExitCode = 1;
+            }
             Trace("Done.");
         }
 
@@ -753,9 +787,12 @@ namespace V2RaySubUpdater
             if (c.Url.StartsWith("https://github.com/"))
             {
                 string repoPath = c.Url.Substring("https://github.com/".Length).Trim('/');
-                string raw = "https://raw.githubusercontent.com/" + repoPath + "/main/README.md";
-                string readme = Fetch(raw);
-                if (!string.IsNullOrEmpty(readme)) html += "\n" + readme;
+                foreach (string branch in new string[] { "main", "master" })
+                {
+                    string raw = "https://raw.githubusercontent.com/" + repoPath + "/" + branch + "/README.md";
+                    string readme = Fetch(raw);
+                    if (!string.IsNullOrEmpty(readme)) { html += "\n" + readme; break; }
+                }
                 AddGitHubTreeFiles(repoPath, info.Links);
             }
 
@@ -797,6 +834,7 @@ namespace V2RaySubUpdater
             string[] parts = repoPath.Split('/');
             if (parts.Length < 2) return;
             string owner = parts[0], repo = parts[1];
+            int addedTotal = 0;
             foreach (string branch in new string[] { "main", "master" })
             {
                 string api = "https://api.github.com/repos/" + owner + "/" + repo + "/git/trees/" + branch + "?recursive=1";
@@ -806,7 +844,7 @@ namespace V2RaySubUpdater
                 {
                     var root = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json);
                     object tree;
-                    if (root == null || !root.TryGetValue("tree", out tree) || !(tree is IEnumerable)) return;
+                    if (root == null || !root.TryGetValue("tree", out tree) || !(tree is IEnumerable)) continue;
                     int added = 0;
                     foreach (object o in (IEnumerable)tree)
                     {
@@ -817,9 +855,10 @@ namespace V2RaySubUpdater
                         links.Add("https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/" + path);
                         if (++added >= 10) break;
                     }
+                    addedTotal += added;
                 }
                 catch { }
-                return;
+                if (addedTotal > 0) return; // main had no node files: give master a chance
             }
         }
 
@@ -859,9 +898,18 @@ namespace V2RaySubUpdater
                 "(?<!\\d)(\\d{1,2})月(\\d{1,2})日",
                 "(?<!\\d)(\\d{1,2})[-/](\\d{1,2})(?!\\d)"
             };
-            foreach (string pat in patterns)
+            // Mask full dates first. Otherwise a stale "2025-11-29" would also match
+            // the short "11-29" pattern and be re-inferred as the current year.
+            string work = text;
+            for (int i = 0; i < 3; i++)
+                work = Regex.Replace(work, patterns[i], m => new string(' ', m.Length));
+            for (int pi = 0; pi < patterns.Length; pi++)
             {
-                foreach (Match m in Regex.Matches(text, pat))
+                string pat = patterns[pi];
+                // Full-date patterns run on the original text; short-date patterns run on
+                // the masked copy so a stale full date cannot be re-inferred as "today".
+                string source = pi < 3 ? text : work;
+                foreach (Match m in Regex.Matches(source, pat))
                 {
                     DateTime? found = null;
                     if (m.Groups.Count >= 4)
@@ -951,6 +999,9 @@ namespace V2RaySubUpdater
             s = s.Replace("/" + d.Year.ToString("D4") + "/", "/{YEAR}/");
             s = s.Replace("/" + d.Month.ToString("D2") + "/", "/{MONTH}/");
             s = s.Replace("/" + d.Month.ToString() + "/", "/{MONTH}/");
+            // Day embedded in a path segment or filename, e.g. /2026/11/sub-29.txt.
+            s = Regex.Replace(s, "(?<=[/])" + d.Day.ToString("D2") + "(?=[/.?]|$)", "{DAY}");
+            s = Regex.Replace(s, "(?<=[-_])" + d.Day.ToString() + "(?=[-_./?]|$)", "{DAY}");
             return s;
         }
 
@@ -1121,6 +1172,12 @@ namespace V2RaySubUpdater
                 d["testLimit"] = 400;
                 d["maxPerHost"] = 1;
                 d["maxPerSubnet"] = 8;
+                d["requirePublish"] = true;
+                d["includeThirdPartyMirrors"] = false;
+                d["maxFetchRequests"] = 1200;
+                d["runDeadlineMinutes"] = 40;
+                d["releaseTag"] = "v2026.11.28";
+                d["releaseAssetName"] = "V2RaySubUpdater_20261128.zip";
                 d["engines"] = new List<string>(Engines);
                 d["queries"] = new List<string>(QueryTemplates);
                 File.WriteAllText(path, ser.Serialize(d), new UTF8Encoding(false));
@@ -1134,10 +1191,41 @@ namespace V2RaySubUpdater
         // Small helpers shared by discovery, output and publishing.
         static int ClampInt(int value, int min, int max) { return value < min ? min : (value > max ? max : value); }
 
+        // Token for discovery only. Never prompt here: discovery must be non-interactive.
+        static string ReadApiToken(Dictionary<string, object> cfg)
+        {
+            foreach (string name in new string[] { "GITHUB_TOKEN", "V2RAY_GITHUB_TOKEN" })
+            {
+                string env = (Environment.GetEnvironmentVariable(name) ?? "").Trim();
+                if (env.Length > 0) return env;
+            }
+            return cfg == null ? "" : GetStr(cfg, "githubToken", "").Trim();
+        }
+
+        static int CountClashProxies(string yaml)
+        {
+            if (string.IsNullOrWhiteSpace(yaml)) return 0;
+            bool inProxies = false;
+            int count = 0;
+            foreach (string raw in yaml.Replace("\r", "").Split('\n'))
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("proxies:", StringComparison.OrdinalIgnoreCase)) { inProxies = true; continue; }
+                if (inProxies && (line.StartsWith("proxy-groups:", StringComparison.OrdinalIgnoreCase) ||
+                                  line.StartsWith("rules:", StringComparison.OrdinalIgnoreCase))) break;
+                if (inProxies && Regex.IsMatch(line, @"^-\s*(\{|name:)")) count++;
+            }
+            return count;
+        }
+
         static string Sanitize(string s)
         {
             if (string.IsNullOrEmpty(s)) return "";
-            return Regex.Replace(s.Replace("\r", " ").Replace("\n", " "), "github_pat_[A-Za-z0-9_]+", "<redacted>");
+            s = s.Replace("\r", " ").Replace("\n", " ");
+            s = Regex.Replace(s, @"github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9_]{20,}", "<redacted>", RegexOptions.IgnoreCase);
+            s = Regex.Replace(s, @"(?i)([?&](?:token|key|access_token|password|auth)=)[^&#\s]+", "$1<redacted>");
+            if (CurrentApiToken.Length > 0) s = s.Replace(CurrentApiToken, "<redacted>");
+            return s;
         }
 
         static string TsvSafe(string s)
@@ -1222,8 +1310,14 @@ namespace V2RaySubUpdater
         static void WriteAtomic(string path, string content)
         {
             string tmp = path + ".tmp";
+            string backup = path + ".bak";
             File.WriteAllText(tmp, content, new UTF8Encoding(false));
-            if (File.Exists(path)) File.Delete(path);
+            if (File.Exists(backup)) { try { File.Delete(backup); } catch { } }
+            if (File.Exists(path))
+            {
+                File.Move(path, backup);
+                try { File.Delete(backup); } catch { }
+            }
             File.Move(tmp, path);
         }
 
@@ -1246,7 +1340,8 @@ namespace V2RaySubUpdater
         {
             var res = new List<string>();
             string[] tokens = new string[] {
-                observed.ToString("yyyy-MM-dd"), observed.ToString("yyyy/MM/dd"), observed.ToString("yyyyMMdd")
+                observed.ToString("yyyy-MM-dd"), observed.ToString("yyyy/MM/dd"), observed.ToString("yyyy.MM.dd"),
+                observed.ToString("yyyy年M月d日"), observed.ToString("yyyyMMdd")
             };
             foreach (string l in links)
             {
@@ -1258,42 +1353,71 @@ namespace V2RaySubUpdater
         }
 
         // Reject non-web schemes and private/loopback/link-local destinations (SSRF hardening).
+        static bool IsSafeIp(IPAddress ip)
+        {
+            if (ip == null) return false;
+            if (ip.IsIPv4MappedToIPv6) return IsSafeIp(ip.MapToIPv4());
+            if (IPAddress.IsLoopback(ip)) return false;
+            if (ip.AddressFamily == AddressFamily.InterNetwork)
+            {
+                byte[] b = ip.GetAddressBytes();
+                if (b[0] == 0 || b[0] == 10 || b[0] == 127 || b[0] >= 224) return false;
+                if (b[0] == 169 && b[1] == 254) return false;              // link-local / metadata
+                if (b[0] == 172 && b[1] >= 16 && b[1] <= 31) return false; // RFC1918
+                if (b[0] == 192 && b[1] == 168) return false;              // RFC1918
+                if (b[0] == 100 && b[1] >= 64 && b[1] <= 127) return false; // CGNAT
+                if (b[0] == 198 && b[1] >= 18 && b[1] <= 19) return false;  // benchmarking
+                if ((b[0] == 192 && b[1] == 0 && b[2] == 0) ||
+                    (b[0] == 192 && b[1] == 0 && b[2] == 2) ||
+                    (b[0] == 198 && b[1] == 51 && b[2] == 100) ||
+                    (b[0] == 203 && b[1] == 0 && b[2] == 113)) return false; // documentation
+                return true;
+            }
+            byte[] v6 = ip.GetAddressBytes();
+            if (v6.Length != 16) return false;
+            bool allZero = true;
+            for (int i = 0; i < 16; i++) if (v6[i] != 0) { allZero = false; break; }
+            if (allZero) return false;                                  // ::
+            if ((v6[0] & 0xfe) == 0xfc) return false;                  // ULA fc00::/7
+            if ((v6[0] & 0xfe) == 0xfe) return false;                  // link-local/multicast
+            // IPv4-compatible IPv6 (::a.b.c.d) can alias private IPv4 ranges.
+            bool compat = true;
+            for (int i = 0; i < 12; i++) if (v6[i] != 0) { compat = false; break; }
+            if (compat)
+            {
+                var mapped = new IPAddress(new byte[] { v6[12], v6[13], v6[14], v6[15] });
+                return IsSafeIp(mapped);
+            }
+            return true;
+        }
+
+        static IPAddress[] ResolveSafeIps(string host)
+        {
+            if (string.IsNullOrWhiteSpace(host)) return null;
+            IPAddress literal;
+            IPAddress[] addresses;
+            if (IPAddress.TryParse(host, out literal))
+            {
+                addresses = new IPAddress[] { literal };
+            }
+            else
+            {
+                try { addresses = Dns.GetHostAddresses(host); }
+                catch { return null; }
+            }
+            if (addresses == null || addresses.Length == 0) return null;
+            // Strict: a single private A record must not slip through beside a public one.
+            foreach (IPAddress ip in addresses) if (!IsSafeIp(ip)) return null;
+            return addresses;
+        }
+
         static bool IsSafeFetchUrl(string url)
         {
             Uri u;
             if (string.IsNullOrWhiteSpace(url) || !Uri.TryCreate(url, UriKind.Absolute, out u)) return false;
             if (u.Scheme != Uri.UriSchemeHttp && u.Scheme != Uri.UriSchemeHttps) return false;
             if (!string.IsNullOrEmpty(u.UserInfo)) return false;
-            string host = u.IdnHost;
-            IPAddress ip;
-            if (!IPAddress.TryParse(host, out ip))
-            {
-                try
-                {
-                    IPAddress[] addresses = Dns.GetHostAddresses(host);
-                    if (addresses == null || addresses.Length == 0) return false;
-                    ip = addresses[0];
-                }
-                catch { return false; }
-            }
-            if (ip.AddressFamily == AddressFamily.InterNetwork)
-            {
-                byte[] b = ip.GetAddressBytes();
-                if (b[0] == 0 || b[0] == 10 || b[0] == 127 || b[0] >= 224) return false;
-                if (b[0] == 169 && b[1] == 254) return false;      // link-local / cloud metadata
-                if (b[0] == 172 && b[1] >= 16 && b[1] <= 31) return false;
-                if (b[0] == 192 && b[1] == 168) return false;
-                if (b[0] == 100 && b[1] >= 64 && b[1] <= 127) return false; // CGNAT
-            }
-            else
-            {
-                byte[] b = ip.GetAddressBytes();
-                if (IPAddress.IsLoopback(ip)) return false;
-                if ((b[0] & 0xfe) == 0xfc) return false;          // unique local
-                if (b[0] == 0xfe && (b[1] & 0xc0) == 0x80) return false; // link-local
-                if (ip.IsIPv4MappedToIPv6) return IsSafeFetchUrl("http://" + ip.MapToIPv4().ToString() + "/");
-            }
-            return true;
+            return ResolveSafeIps(u.IdnHost) != null;
         }
 
         static string Fetch(string url)
@@ -1311,46 +1435,91 @@ namespace V2RaySubUpdater
                     lastFetchError = "unsafe or private destination";
                     return "";
                 }
-                try
+                fetchCount++;
+                long elapsed = (uint)(Environment.TickCount - runStartMs);
+                if (fetchCount > maxFetchRequests || elapsed > runDeadlineMs)
                 {
-                    var req = (HttpWebRequest)WebRequest.Create(current);
-                    req.UserAgent = UserAgents[Interlocked.Increment(ref uaIndex) % UserAgents.Length];
-                    req.Accept = "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8";
-                    req.Timeout = 15000;
-                    req.ReadWriteTimeout = 15000;
-                    req.AllowAutoRedirect = false; // redirects are re-validated manually
-                    req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-                    using (var resp = (HttpWebResponse)req.GetResponse())
+                    lastFetchStatus = "BUDGET";
+                    lastFetchError = "request budget or run deadline reached";
+                    return "";
+                }
+                Uri parsed;
+                bool gitHubApi = Uri.TryCreate(current, UriKind.Absolute, out parsed) &&
+                                 parsed.Host.Equals("api.github.com", StringComparison.OrdinalIgnoreCase);
+                int attempts = 0;
+                while (true)
+                {
+                    try
                     {
-                        int code = (int)resp.StatusCode;
-                        string location = resp.Headers["Location"];
-                        if (code >= 300 && code < 400 && !string.IsNullOrEmpty(location))
+                        var req = (HttpWebRequest)WebRequest.Create(current);
+                        req.UserAgent = UserAgents[(Interlocked.Increment(ref uaIndex) - 1) % UserAgents.Length];
+                        req.Accept = gitHubApi
+                            ? "application/vnd.github+json, application/json;q=0.9, */*;q=0.8"
+                            : "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8";
+                        if (gitHubApi)
                         {
-                            current = ToAbsolute(current, HttpUtility.HtmlDecode(location));
+                            req.Headers["X-GitHub-Api-Version"] = "2022-11-28";
+                            if (CurrentApiToken.Length > 0)
+                                req.Headers["Authorization"] = "Bearer " + CurrentApiToken;
+                        }
+                        req.Timeout = 15000;
+                        req.ReadWriteTimeout = 15000;
+                        req.AllowAutoRedirect = false; // redirects are re-validated manually
+                        req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+                        using (var resp = (HttpWebResponse)req.GetResponse())
+                        {
+                            int code = (int)resp.StatusCode;
+                            string location = resp.Headers["Location"];
+                            if (code >= 300 && code < 400 && !string.IsNullOrEmpty(location))
+                            {
+                                current = ToAbsolute(current, HttpUtility.HtmlDecode(location));
+                                break; // follow redirect with re-validation
+                            }
+                            lastFetchStatus = code.ToString();
+                            var sb = new StringBuilder();
+                            using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8, true))
+                            {
+                                char[] buf = new char[8192];
+                                while (sb.Length < maxChars)
+                                {
+                                    int n = sr.Read(buf, 0, Math.Min(buf.Length, maxChars - sb.Length));
+                                    if (n <= 0) break;
+                                    sb.Append(buf, 0, n);
+                                }
+                            }
+                            lastFetchBytes = sb.Length;
+                            return sb.ToString();
+                        }
+                    }
+                    catch (WebException wex)
+                    {
+                        var hr = wex.Response as HttpWebResponse;
+                        int code = hr == null ? 0 : (int)hr.StatusCode;
+                        int retryAfter = 0;
+                        if (hr != null)
+                        {
+                            int.TryParse(hr.Headers["Retry-After"], out retryAfter);
+                            hr.Dispose();
+                        }
+                        if (gitHubApi && (code == 403 || code == 429 || code >= 500) && attempts < 2)
+                        {
+                            int delay = ClampInt(retryAfter > 0 ? retryAfter * 1000 : 1000 * (attempts + 1), 1000, 10000);
+                            Thread.Sleep(delay);
+                            attempts++;
                             continue;
                         }
-                        lastFetchStatus = code.ToString();
-                        var sb = new StringBuilder();
-                        using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8, true))
-                        {
-                            char[] buf = new char[8192];
-                            while (sb.Length < maxChars)
-                            {
-                                int n = sr.Read(buf, 0, Math.Min(buf.Length, maxChars - sb.Length));
-                                if (n <= 0) break;
-                                sb.Append(buf, 0, n);
-                            }
-                        }
-                        lastFetchBytes = sb.Length;
-                        return sb.ToString();
+                        if (lastFetchStatus == "") lastFetchStatus = code > 0 ? code.ToString() : "ERR";
+                        string m = Sanitize(wex.Message);
+                        lastFetchError = m.Length > 200 ? m.Substring(0, 200) : m;
+                        return "";
                     }
-                }
-                catch (Exception ex)
-                {
-                    if (lastFetchStatus == "") lastFetchStatus = "ERR";
-                    string m = Sanitize(ex.Message);
-                    lastFetchError = m.Length > 200 ? m.Substring(0, 200) : m;
-                    return "";
+                    catch (Exception ex)
+                    {
+                        if (lastFetchStatus == "") lastFetchStatus = "ERR";
+                        string m = Sanitize(ex.Message);
+                        lastFetchError = m.Length > 200 ? m.Substring(0, 200) : m;
+                        return "";
+                    }
                 }
             }
             lastFetchStatus = "REDIRECT-LOOP";
@@ -1497,6 +1666,22 @@ namespace V2RaySubUpdater
                 string k = UnquoteYaml(part.Substring(0, i));
                 string v = UnquoteYaml(StripYamlComment(part.Substring(i + 1)));
                 if (k.Length == 0 || v.Length == 0) continue;
+                bool nested = v.StartsWith("{") && v.EndsWith("}");
+                if (nested)
+                {
+                    if (k.Equals("headers", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var hd = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                        ParseYamlPairs(v, hd);
+                        string hv = YVal(hd, "Host");
+                        if (hv.Length == 0) hv = YVal(hd, "host");
+                        if (hv.Length > 0 && !d.ContainsKey("host")) d["host"] = hv;
+                    }
+                    else
+                    {
+                        ParseYamlPairs(v, d); // flatten ws-opts/http-opts inline maps
+                    }
+                }
                 if (!d.ContainsKey(k)) d[k] = v;
             }
         }
@@ -1691,7 +1876,10 @@ namespace V2RaySubUpdater
                     catch { n.Id = HttpUtility.UrlDecode(userinfo); }
                 }
                 else n.Id = userinfo;
-                ParseHostPort(rest.Substring(at + 1), n);
+                string hp = rest.Substring(at + 1);
+                int q = hp.IndexOf('?');
+                if (q >= 0) hp = hp.Substring(0, q); // SIP002 plugin query must not break port parsing
+                ParseHostPort(hp, n);
                 n.Transport = n.Scheme;
             }
             else
@@ -1774,7 +1962,8 @@ namespace V2RaySubUpdater
             if (n.Scheme == "ss" || n.Scheme == "ssr") s -= 7;
             if (!n.TLS && !n.Reality && (t == "tcp" || t == "raw" || t == "")) s -= 5;
             if (IsIp(n.Host) && !n.TLS) s -= 3;
-            if (n.Source == "stairnode" || n.Source == "haiwanai" || n.Source == "free-nodes") s += 2;
+            // Source identity is intentionally not scored: every discovered source is judged
+            // by link properties only, so no site gets a permanent advantage.
             return s;
         }
 
@@ -1843,12 +2032,20 @@ namespace V2RaySubUpdater
                 int end = Math.Min(start + batchSize, nodes.Count);
                 for (int i = start; i < end; i++)
                 {
-                    var st = new ConnState { Node = nodes[i], Watch = System.Diagnostics.Stopwatch.StartNew() };
+                    var st = new ConnState { Node = nodes[i] };
                     try
                     {
-                        st.Client = new TcpClient();
-                        IAsyncResult ar = st.Client.BeginConnect(st.Node.Host, st.Node.Port, ConnectCallback, st);
-                        st.Handle = ar.AsyncWaitHandle;
+                        // Connect to a validated IP directly: no second DNS lookup and no
+                        // chance of the hostname resolving to a private address afterwards.
+                        IPAddress[] ips = ResolveSafeIps(st.Node.Host);
+                        if (ips == null || ips.Length == 0) { st.Client = null; st.Done = true; }
+                        else
+                        {
+                            st.Watch = System.Diagnostics.Stopwatch.StartNew();
+                            st.Client = new TcpClient(ips[0].AddressFamily);
+                            IAsyncResult ar = st.Client.BeginConnect(ips[0], st.Node.Port, ConnectCallback, st);
+                            st.Handle = ar.AsyncWaitHandle;
+                        }
                     }
                     catch { st.Client = null; st.Done = true; }
                     states.Add(st);
@@ -1860,7 +2057,13 @@ namespace V2RaySubUpdater
                     var pending = states.Where(x => !x.Done && x.Handle != null)
                                         .Select(x => x.Handle).ToArray();
                     if (pending.Length == 0) break;
-                    WaitHandle.WaitAny(pending, Math.Max(1, timeout - (int)watch.ElapsedMilliseconds));
+                    // WaitAny accepts at most 64 handles.
+                    for (int k = 0; k < pending.Length; k += 64)
+                    {
+                        int remaining = Math.Max(1, timeout - (int)watch.ElapsedMilliseconds);
+                        WaitHandle.WaitAny(pending.Skip(k).Take(64).ToArray(), remaining);
+                        if (watch.ElapsedMilliseconds >= timeout) break;
+                    }
                 }
                 foreach (var st in states)
                 {
@@ -1910,6 +2113,7 @@ namespace V2RaySubUpdater
             }
             string token = GetStr(cfg, "githubToken", "").Trim();
             if (token.Length > 0) return token;
+            if (!Environment.UserInteractive) return ""; // never block a scheduled run
             Console.Write("GitHub token (hidden input; local config.json only, Enter to skip): ");
             token = ReadMasked().Trim();
             if (token.Length > 0)
@@ -1961,7 +2165,7 @@ namespace V2RaySubUpdater
                 string b = n.Link.Substring(n.Link.IndexOf("://") + 3);
                 int h = b.IndexOf('#');
                 if (h >= 0) b = b.Substring(0, h);
-                string json = Encoding.UTF8.GetString(Convert.FromBase64String(b.Trim()));
+                string json = Base64UrlDecode(b.Trim()); // vmess links may use base64url (-/_)
                 return new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(json);
             }
             catch { return new Dictionary<string, object>(); }
@@ -2289,39 +2493,55 @@ namespace V2RaySubUpdater
             return sb.ToString();
         }
 
-        static void Publish(string content, string clashContent, Dictionary<string, object> cfg)
+        static bool Publish(string content, string clashContent, Dictionary<string, object> cfg)
         {
             string target = GetStr(cfg, "publishTarget", "repo").Trim().ToLowerInvariant();
             if (target == "none")
             {
                 Console.WriteLine("Publish disabled (publishTarget=none).");
-                return;
+                return true;
+            }
+            if (target != "repo" && target != "gist" && target != "both")
+            {
+                Console.WriteLine("Publish failed: unknown publishTarget '" + target + "'.");
+                return false;
             }
             string token = EnsureToken(cfg);
             if (token.Length == 0)
             {
-                Console.WriteLine("Publish skipped (no token).");
-                return;
+                Console.WriteLine("Publish skipped (no token)." +
+                    (GetBool(cfg, "requirePublish", true) ? " requirePublish=true, marking run as failed." : ""));
+                return !GetBool(cfg, "requirePublish", true);
             }
             if (!GetBool(cfg, "publishClash", true)) clashContent = "";
             var urls = new List<string>();
-            if (target == "gist" || target == "both") urls.AddRange(PublishGist(content, clashContent, cfg, token));
-            if (target == "repo" || target == "both") urls.AddRange(PublishRepo(content, clashContent, cfg, token));
+            bool ok = true;
+            bool gistOk = true, repoOk = true;
+            if (target == "gist" || target == "both")
+                urls.AddRange(PublishGist(content, clashContent, cfg, token, out gistOk));
+            if (target == "repo" || target == "both")
+                urls.AddRange(PublishRepo(content, clashContent, cfg, token, out repoOk));
+            ok = gistOk && repoOk;
             if (urls.Count > 0)
             {
                 WriteAtomic(Path.Combine(AppDir, "subscription_url.txt"),
                     string.Join("\r\n", urls.ToArray()) + "\r\n");
                 Console.WriteLine("Subscription URLs written to subscription_url.txt (" + urls.Count + " lines).");
             }
+            return ok;
         }
 
-        static List<string> PublishGist(string content, string clashContent, Dictionary<string, object> cfg, string token)
+        static List<string> PublishGist(string content, string clashContent, Dictionary<string, object> cfg, string token, out bool ok)
         {
             var urls = new List<string>();
+            ok = false;
             try
             {
                 var ser = new JavaScriptSerializer();
-                string gistId = GetStr(cfg, "gistId", "").Trim();
+                string idFile = Path.Combine(AppDir, "gist_id.txt");
+                string gistId = File.Exists(idFile)
+                    ? File.ReadAllText(idFile, Encoding.UTF8).Trim()
+                    : GetStr(cfg, "gistId", "").Trim();
                 if (!Regex.IsMatch(gistId, "^[A-Za-z0-9]+$")) gistId = "";
                 var file = new Dictionary<string, object> { { "content", content } };
                 var files = new Dictionary<string, object> { { "subscription.txt", file } };
@@ -2353,8 +2573,13 @@ namespace V2RaySubUpdater
                     object owner;
                     if (rd.TryGetValue("owner", out owner) && owner is Dictionary<string, object>)
                         login = ObjStr((Dictionary<string, object>)owner, "login");
-                    // Keep the new id in memory only; never rewrite config.json (it holds the token).
+                    // Persist the id outside config.json so config.json (with its token) is never rewritten.
                     cfg["gistId"] = id;
+                    if (id.Length > 0)
+                    {
+                        try { File.WriteAllText(idFile, id, new UTF8Encoding(false)); } catch { }
+                        ok = true;
+                    }
                     string stableRaw = "https://gist.githubusercontent.com/" + login + "/" + id + "/raw/subscription.txt";
                     string page = "https://gist.github.com/" + login + "/" + id;
                     urls.Add(stableRaw);
@@ -2362,7 +2587,6 @@ namespace V2RaySubUpdater
                     if (!string.IsNullOrEmpty(clashContent))
                     {
                         string clashRaw = "https://gist.githubusercontent.com/" + login + "/" + id + "/raw/free_clash.yaml";
-                        urls.Add("");
                         urls.Add(clashRaw);
                         Console.WriteLine("Clash URL: " + clashRaw);
                     }
@@ -2396,9 +2620,10 @@ namespace V2RaySubUpdater
             return true;
         }
 
-        static List<string> PublishRepo(string content, string clashContent, Dictionary<string, object> cfg, string token)
+        static List<string> PublishRepo(string content, string clashContent, Dictionary<string, object> cfg, string token, out bool ok)
         {
             var urls = new List<string>();
+            ok = false;
             string owner = GetStr(cfg, "repoOwner", "cheney-hub").Trim();
             string repo = GetStr(cfg, "repoName", "free-clash").Trim();
             string path = GetStr(cfg, "repoPath", "subscription.txt").Trim().TrimStart('/');
@@ -2433,24 +2658,26 @@ namespace V2RaySubUpdater
 
                 if (!PutRepoFile(owner, repo, branch, path, content, message, token, ser)) return urls;
 
+                bool wantClash = !string.IsNullOrEmpty(clashContent);
                 bool clashOk = false;
-                if (!string.IsNullOrEmpty(clashContent) && clashPath != "")
+                if (wantClash && clashPath != "")
                     clashOk = PutRepoFile(owner, repo, branch, clashPath, clashContent, message, token, ser);
+                ok = !wantClash || clashOk;
 
+                bool mirrors = GetBool(cfg, "includeThirdPartyMirrors", false);
                 string raw = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/" + path;
                 string jsd = "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + branch + "/" + path;
                 urls.Add(raw);
                 urls.Add("https://github.com/" + owner + "/" + repo + "/blob/" + branch + "/" + path);
                 urls.Add(jsd);
-                urls.Add("https://ghfast.top/" + raw);
+                if (mirrors) urls.Add("https://ghfast.top/" + raw);
                 if (clashOk)
                 {
                     string craw = "https://raw.githubusercontent.com/" + owner + "/" + repo + "/" + branch + "/" + clashPath;
-                    urls.Add("");
                     urls.Add(craw);
                     urls.Add("https://github.com/" + owner + "/" + repo + "/blob/" + branch + "/" + clashPath);
                     urls.Add("https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + branch + "/" + clashPath);
-                    urls.Add("https://ghfast.top/" + craw);
+                    if (mirrors) urls.Add("https://ghfast.top/" + craw);
                 }
 
                 Console.WriteLine("Repo published: https://github.com/" + owner + "/" + repo);
@@ -2473,26 +2700,33 @@ namespace V2RaySubUpdater
                 return false;
             }
             string apiPath = "https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + encodedPath;
-            string existing = ApiRequest(apiPath + "?ref=" + Uri.EscapeDataString(branch), "GET", token, null, true);
-            string sha = "";
-            if (existing != "")
+            string put = "";
+            for (int putTry = 0; putTry < 2; putTry++)
             {
-                try { sha = ObjStr(ser.Deserialize<Dictionary<string, object>>(existing), "sha"); }
-                catch { }
+                string existing = ApiRequest(apiPath + "?ref=" + Uri.EscapeDataString(branch), "GET", token, null, true);
+                string sha = "";
+                if (existing != "")
+                {
+                    try { sha = ObjStr(ser.Deserialize<Dictionary<string, object>>(existing), "sha"); }
+                    catch { }
+                }
+
+                var body = new Dictionary<string, object>();
+                body["message"] = message;
+                // GitHub expects Base64 of the file bytes. subscription.txt is already Base64 text;
+                // free_clash.yaml is plain UTF-8 YAML. Both are encoded once here for transport.
+                body["content"] = Convert.ToBase64String(Encoding.UTF8.GetBytes(content));
+                body["branch"] = branch;
+                if (sha != "") body["sha"] = sha;
+
+                put = ApiRequest(apiPath, "PUT", token, ser.Serialize(body), false);
+                if (put != "") break;
+                if (putTry == 0 && lastApiStatus == 409) continue; // SHA race: refetch and retry once
+                break;
             }
-
-            var body = new Dictionary<string, object>();
-            body["message"] = message;
-            // GitHub expects Base64 of the file bytes. subscription.txt is already Base64 text;
-            // free_clash.yaml is plain UTF-8 YAML. Both are encoded once here for transport.
-            body["content"] = Convert.ToBase64String(Encoding.UTF8.GetBytes(content));
-            body["branch"] = branch;
-            if (sha != "") body["sha"] = sha;
-
-            string put = ApiRequest(apiPath, "PUT", token, ser.Serialize(body), false);
             if (put == "")
             {
-                Console.WriteLine("Repo publish failed for " + path);
+                Console.WriteLine("Repo publish failed for " + path + " (HTTP " + lastApiStatus + ")");
                 return false;
             }
             Console.WriteLine("Repo file updated: " + path);
@@ -2501,6 +2735,7 @@ namespace V2RaySubUpdater
 
         static string ApiRequest(string url, string method, string token, string jsonBody, bool quiet404)
         {
+            lastApiStatus = 0;
             for (int attempt = 0; attempt < 3; attempt++)
             {
                 try
@@ -2521,27 +2756,34 @@ namespace V2RaySubUpdater
                         using (var s = req.GetRequestStream()) s.Write(data, 0, data.Length);
                     }
                     using (var resp = (HttpWebResponse)req.GetResponse())
-                    using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
-                        return sr.ReadToEnd();
+                    {
+                        lastApiStatus = (int)resp.StatusCode;
+                        using (var sr = new StreamReader(resp.GetResponseStream(), Encoding.UTF8))
+                            return sr.ReadToEnd();
+                    }
                 }
                 catch (WebException wex)
                 {
-                    var hr = wex.Response as HttpWebResponse;
-                    int code = hr == null ? 0 : (int)hr.StatusCode;
+                    int code = 0;
                     string body = "";
                     int retryAfter = 0;
-                    if (hr != null)
+                    using (var hr = wex.Response as HttpWebResponse)
                     {
-                        int.TryParse(hr.Headers["Retry-After"], out retryAfter);
-                        try
+                        if (hr != null)
                         {
-                            using (var sr = new StreamReader(hr.GetResponseStream(), Encoding.UTF8))
-                                body = sr.ReadToEnd();
+                            code = (int)hr.StatusCode;
+                            int.TryParse(hr.Headers["Retry-After"], out retryAfter);
+                            try
+                            {
+                                using (var sr = new StreamReader(hr.GetResponseStream(), Encoding.UTF8))
+                                    body = sr.ReadToEnd();
+                            }
+                            catch { }
                         }
-                        catch { }
                     }
+                    lastApiStatus = code;
                     if (quiet404 && code == 404) return "";
-                    if ((code == 403 || code == 429) && attempt < 2)
+                    if ((code == 403 || code == 429 || code >= 500) && attempt < 2)
                     {
                         int delay = ClampInt(retryAfter > 0 ? retryAfter * 1000 : 1000 * (attempt + 1), 1000, 10000);
                         Thread.Sleep(delay);
@@ -2563,6 +2805,7 @@ namespace V2RaySubUpdater
                 }
                 catch (Exception ex)
                 {
+                    lastApiStatus = 0;
                     if (attempt < 2) { Thread.Sleep(1000 * (attempt + 1)); continue; }
                     Console.WriteLine("  GitHub API error: " + Sanitize(ex.Message));
                     return "";
