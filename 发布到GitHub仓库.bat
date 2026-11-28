@@ -7,5 +7,7 @@ echo  Repo: cheney-hub/free-clash
 echo ============================================
 echo.
 V2RaySubUpdater.exe --publish-only
+set RC=%ERRORLEVEL%
 echo.
 pause
+exit /b %RC%
