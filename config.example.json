@@ -19,7 +19,7 @@
     "maxCandidates":  40,
     "searchPages":  2,
     "testLimit":  400,
-    "maxPerHost":  2,
+    "maxPerHost":  1,
     "maxPerSubnet":  8,
     "engines":  [
                     "github",
@@ -39,5 +39,6 @@
                     "free clash subscription daily updated nodes {ISO}"
                 ],
     "minFinalNodes":  1,
-    "testBatchSize":  48
+    "testBatchSize":  48,
+    "dedupMode":  "endpoint"
 }
