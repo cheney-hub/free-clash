@@ -1,9 +1,6 @@
 https://raw.githubusercontent.com/cheney-hub/free-clash/main/subscription.txt
 https://github.com/cheney-hub/free-clash/blob/main/subscription.txt
 https://cdn.jsdelivr.net/gh/cheney-hub/free-clash@main/subscription.txt
-https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/subscription.txt
-
 https://raw.githubusercontent.com/cheney-hub/free-clash/main/free_clash.yaml
 https://github.com/cheney-hub/free-clash/blob/main/free_clash.yaml
 https://cdn.jsdelivr.net/gh/cheney-hub/free-clash@main/free_clash.yaml
-https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/free_clash.yaml
