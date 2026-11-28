@@ -10,7 +10,7 @@
 ```text
 https://raw.githubusercontent.com/cheney-hub/free-clash/main/subscription.txt
 https://cdn.jsdelivr.net/gh/cheney-hub/free-clash@main/subscription.txt
-https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/subscription.txt
+https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/subscription.txt   # 可选，需 includeThirdPartyMirrors=true
 ```
 
 Clash 地址：
@@ -18,7 +18,7 @@ Clash 地址：
 ```text
 https://raw.githubusercontent.com/cheney-hub/free-clash/main/free_clash.yaml
 https://cdn.jsdelivr.net/gh/cheney-hub/free-clash@main/free_clash.yaml
-https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/free_clash.yaml
+https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/free_clash.yaml   # 可选，需 includeThirdPartyMirrors=true
 ```
 
 > 国内网络优先使用 jsDelivr 或 ghfast 镜像；GitHub raw 直连可能被阻断。
@@ -62,9 +62,9 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 - 手动触发：[Actions 页面](https://github.com/cheney-hub/free-clash/actions/workflows/daily.yml) → **Run workflow**。
 - 使用内置 `GITHUB_TOKEN`，Token 不写入代码；程序自动更新仓库中的 `subscription.txt` 和 `free_clash.yaml`。
 - 发现阶段的 GitHub API 请求也会使用该 Token，避免匿名限流导致搜索结果丢失。
-- 每次运行结束后会自动重打包并同步 `V2RaySubUpdater_*.zip`：仓库根目录和 [Release](https://github.com/cheney-hub/free-clash/releases/tag/v2026.11.28) 资产都会刷新，zip 内的订阅文件不再变旧。
+- 每次成功运行后会自动重打包并同步 `V2RaySubUpdater_*.zip`：仓库根目录和 [Release](https://github.com/cheney-hub/free-clash/releases/tag/v2026.11.28) 资产都会刷新，zip 内的订阅文件不再变旧。
 - 发布失败（无 Token、API 错误、Clash 代理为 0）会让本次运行返回失败，Actions 不再误报成功。
-- 每次运行的搜索日志和报告会作为 Artifact 上传，可下载核对。
+- 每次运行的 `search_log.txt`、`report.txt`、`full_run.log` 会作为 Artifact 上传，可下载核对。
 - 自动运行只更新**远端文件**；本地文件不会自动同步，线上订阅以仓库为准。
 - GitHub 会在仓库长期无活动时停用定时任务，偶尔手动触发一次即可保持活跃。
 
