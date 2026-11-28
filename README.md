@@ -81,6 +81,7 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 - “中国境内可用”只是启发式判断（TLS/Reality、WebSocket、CDN 等），没有大陆实测。
 - 免费公开节点不可信，请勿用于银行、私人账号或敏感流量。
 - 搜索引擎和上游站点会变化；配置中的 `engines`、`queries` 可随时调整，无需重新编译。本版本所有来源都来自实时搜索。
+- 默认 `dedupMode=endpoint`：同一 `host:port` 只保留分数最高的节点，避免重复变体浪费 TCP 测试名额；如需保留 CDN 多路由可改成 `route`，旧规则为 `full`。
 
 源码基于 .NET Framework 4.0，可用以下命令自行编译：
 
