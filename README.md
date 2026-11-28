@@ -33,7 +33,7 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 | `config.example.json` | 配置模板，Token 为空 |
 | `使用说明.md` | 中文详细说明 |
 | `subscription.txt` / `free_clash.yaml` | 最新生成结果 |
-| `V2RaySubUpdater_*.zip` | 完整分发包 |
+| `V2RaySubUpdater_*.zip` | 完整分发包；也可从 [Release](https://github.com/cheney-hub/free-clash/releases/tag/v2026.11.28) 下载 |
 
 ## 快速使用
 
