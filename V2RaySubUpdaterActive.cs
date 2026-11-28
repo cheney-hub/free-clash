@@ -42,6 +42,9 @@ namespace V2RaySubUpdater
         public bool Ok = false;
         public bool Done = false;
         public WaitHandle Handle = null;
+        public IPAddress[] Ips = null;   // validated addresses to try in order
+        public int IpIndex = 0;
+        public object Sync = new object();
     }
 
     class Candidate
@@ -67,7 +70,9 @@ namespace V2RaySubUpdater
         public string Tag = "";
         public string Proof = "";
         public string LastOk = "";
-        public string ProbeText = ""; // fetched once during discovery, reused during collection
+        // Keep only the decoded links from the discovery probe, not the whole (up to 5 MB)
+        // response body. This avoids holding hundreds of megabytes for the whole run.
+        public List<string> ProbeLinks = null;
         public int Fails = 0;
     }
 
@@ -77,6 +82,7 @@ namespace V2RaySubUpdater
         static string LogPath = "";
         static string lastFetchStatus = "";
         static string lastFetchError = "";
+        static bool lastFetchTransient = false;  // budget/deadline/network/rate-limit, not a real engine failure
         static long lastFetchBytes = 0;
         static int uaIndex = 0;
         static string CurrentApiToken = "";     // env/config token, used only for api.github.com
@@ -145,6 +151,7 @@ namespace V2RaySubUpdater
                 if (!File.Exists(local))
                 {
                     Console.WriteLine("subscription.txt not found - run a full update first.");
+                    Environment.ExitCode = 1;
                     return;
                 }
                 string existing = File.ReadAllText(local, Encoding.UTF8).Trim();
@@ -157,6 +164,7 @@ namespace V2RaySubUpdater
                 if (!ValidateSubscriptionText(existing, out decodedLinks) || decodedLinks < 1)
                 {
                     Console.WriteLine("Refusing to publish: subscription.txt is empty or not a valid Base64 node list.");
+                    Environment.ExitCode = 1;
                     return;
                 }
                 if (GetBool(cfg, "publishClash", true))
@@ -293,6 +301,8 @@ namespace V2RaySubUpdater
                         Trace("    probe " + sub + " -> HTTP " + lastFetchStatus + "  " + lastFetchBytes +
                               " chars" + (lastFetchError.Length > 0 ? "  ERR=" + lastFetchError : ""));
                         if (string.IsNullOrEmpty(probe)) { Trace("      SKIP dead subscription endpoint"); continue; }
+                        // Keep only compact decoded links; never retain the full page body.
+                        List<string> probeLinks = LinksFromText(probe);
 
                         string template = GeneralizeUrl(sub, d.Value);
                         if (sources.Any(x => x.UrlTemplate == template))
@@ -307,7 +317,7 @@ namespace V2RaySubUpdater
                             Tag = tag,
                             Proof = c.Url,
                             LastOk = d.Value.ToString("yyyy-MM-dd"),
-                            ProbeText = probe,
+                            ProbeLinks = probeLinks,
                             Fails = 0
                         };
                         sources.Add(rec);
@@ -327,6 +337,9 @@ namespace V2RaySubUpdater
                                 Tag = TagFromHost(c.Url),
                                 Proof = "self",
                                 LastOk = d.Value.ToString("yyyy-MM-dd"),
+                                // InspectPage already fetched this page. Reuse its links instead
+                                // of fetching the same inline source a second time.
+                                ProbeLinks = new List<string>(info.Nodes),
                                 Fails = 0
                             };
                             sources.Add(rec);
@@ -350,12 +363,13 @@ namespace V2RaySubUpdater
             int rawLinks = 0;
             foreach (SourceRecord s in accepted)
             {
-                string raw = string.IsNullOrEmpty(s.ProbeText) ? FetchAnyDate(s.UrlTemplate) : s.ProbeText;
-                if (string.IsNullOrEmpty(raw)) { Trace("  FETCH FAILED [" + s.Tag + "] " + s.UrlTemplate); continue; }
-                string text = DecodeMaybeBase64(raw);
-                List<string> links = ExtractLinks(text);
-                foreach (string yl in ExtractFromYaml(text))
-                    if (!links.Contains(yl, StringComparer.OrdinalIgnoreCase)) links.Add(yl);
+                List<string> links = s.ProbeLinks;
+                if (links == null)
+                {
+                    string raw = FetchAnyDate(s.UrlTemplate);
+                    if (string.IsNullOrEmpty(raw)) { Trace("  FETCH FAILED [" + s.Tag + "] " + s.UrlTemplate); continue; }
+                    links = LinksFromText(raw);
+                }
                 rawLinks += links.Count;
                 Trace("  [" + s.Tag + "] " + links.Count + " links  from " + s.UrlTemplate);
                 AddLinks(links, s.Tag, seen, dedupMode);
@@ -417,6 +431,7 @@ namespace V2RaySubUpdater
                 Console.WriteLine("No usable nodes (" + picked.Count + " < minFinalNodes=" + minFinalNodes +
                                   "). Keeping last good subscription files and skipping publish.");
                 Trace("ABORT: too few nodes; local files untouched.");
+                Environment.ExitCode = 1;
                 return;
             }
 
@@ -593,6 +608,7 @@ namespace V2RaySubUpdater
             foreach (string engine in active)
             {
                 int engineFound = 0;
+                bool engineTransient = false;
                 Trace("  ENGINE " + engine + " START  queries=" + queries.Count);
                 foreach (string qt in queries)
                 {
@@ -608,7 +624,14 @@ namespace V2RaySubUpdater
                         string html = Fetch(url);
                         Trace("      HTTP " + lastFetchStatus + "  " + lastFetchBytes + " chars" +
                               (lastFetchError.Length > 0 ? "  ERR=" + lastFetchError : ""));
-                        if (string.IsNullOrEmpty(html)) { Trace("      -> no body, skipped"); break; }
+                        if (string.IsNullOrEmpty(html))
+                        {
+                            // A rate limit / budget cutoff / network error is not evidence that
+                            // the engine has stopped working. Do not poison persisted health.
+                            if (lastFetchTransient) engineTransient = true;
+                            Trace("      -> no body, skipped" + (engineTransient ? " (transient)" : ""));
+                            break;
+                        }
                         List<Candidate> found = ParseResults(engine, html);
                         Trace("      -> " + found.Count + " result(s)");
                         foreach (Candidate c in found)
@@ -619,7 +642,10 @@ namespace V2RaySubUpdater
                     }
                 }
                 Trace("  ENGINE " + engine + " DONE  total=" + engineFound);
-                health[engine] = engineFound == 0 ? (health.ContainsKey(engine) ? health[engine] + 1 : 1) : 0;
+                if (!engineTransient)
+                    health[engine] = engineFound == 0 ? (health.ContainsKey(engine) ? health[engine] + 1 : 1) : 0;
+                else
+                    Trace("  ENGINE " + engine + " health unchanged (transient/budget)");
             }
             foreach (Candidate c in result) c.Score = ScoreCandidate(c);
             return result.OrderByDescending(x => x.Score).Take(cap).ToList();
@@ -661,7 +687,12 @@ namespace V2RaySubUpdater
                             string url = ObjStr(d, "html_url");
                             if (url == "") continue;
                             DateTime hint;
-                            DateTime.TryParse(ObjStr(d, "pushed_at"), out hint);
+                            // GitHub timestamps carry "Z". Parse them explicitly as UTC and
+                            // convert once, so different runner time zones behave the same.
+                            DateTime.TryParse(ObjStr(d, "pushed_at"), CultureInfo.InvariantCulture,
+                                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal | DateTimeStyles.RoundtripKind,
+                                out hint);
+                            if (hint != DateTime.MinValue) hint = hint.ToLocalTime();
                             list.Add(new Candidate {
                                 Url = url,
                                 Title = ObjStr(d, "full_name"),
@@ -891,40 +922,43 @@ namespace V2RaySubUpdater
             DateTime best = DateTime.MinValue;
             int year = DateTime.Today.Year;
 
-            string[] patterns = new string[] {
+            // Full dates use year/month/day order except the US-style MM-DD-YYYY form.
+            // Every full date is masked before short dates are considered, so an old
+            // "2025-11-29" or "11-29-2025" can never be re-inferred as today.
+            string[] fullPatterns = new string[] {
                 "(?<!\\d)(20\\d{2})[-/.](\\d{1,2})[-/.](\\d{1,2})(?!\\d)",
-                "(20\\d{2})年(\\d{1,2})月(\\d{1,2})日",
+                "(20\\d{2})年(\\d{1,2})月(\\d{1,2})日(?!\\d)",
                 "(?<!\\d)(20\\d{2})(\\d{2})(\\d{2})(?!\\d)",
-                "(?<!\\d)(\\d{1,2})月(\\d{1,2})日",
+                "(?<!\\d)(\\d{1,2})[-/](\\d{1,2})[-/](20\\d{2})(?!\\d)"
+            };
+            string[] shortPatterns = new string[] {
+                "(?<!\\d)(\\d{1,2})月(\\d{1,2})日(?!\\d)",
                 "(?<!\\d)(\\d{1,2})[-/](\\d{1,2})(?!\\d)"
             };
-            // Mask full dates first. Otherwise a stale "2025-11-29" would also match
-            // the short "11-29" pattern and be re-inferred as the current year.
             string work = text;
-            for (int i = 0; i < 3; i++)
-                work = Regex.Replace(work, patterns[i], m => new string(' ', m.Length));
-            for (int pi = 0; pi < patterns.Length; pi++)
+            foreach (string pat in fullPatterns)
+                work = Regex.Replace(work, pat, m => new string(' ', m.Length));
+
+            for (int pi = 0; pi < fullPatterns.Length; pi++)
             {
-                string pat = patterns[pi];
-                // Full-date patterns run on the original text; short-date patterns run on
-                // the masked copy so a stale full date cannot be re-inferred as "today".
-                string source = pi < 3 ? text : work;
-                foreach (Match m in Regex.Matches(source, pat))
+                foreach (Match m in Regex.Matches(text, fullPatterns[pi]))
                 {
-                    DateTime? found = null;
-                    if (m.Groups.Count >= 4)
-                    {
-                        int y, mo, d;
-                        if (int.TryParse(m.Groups[1].Value, out y) && int.TryParse(m.Groups[2].Value, out mo) &&
-                            int.TryParse(m.Groups[3].Value, out d)) found = ParseDateParts(y, mo, d);
-                    }
-                    else
-                    {
-                        int mo, d;
-                        if (!int.TryParse(m.Groups[1].Value, out mo) || !int.TryParse(m.Groups[2].Value, out d)) continue;
-                        found = ParseDateParts(year, mo, d);
-                        if (!found.HasValue) found = ParseDateParts(year - 1, mo, d);
-                    }
+                    int a, b, c;
+                    if (!int.TryParse(m.Groups[1].Value, out a) ||
+                        !int.TryParse(m.Groups[2].Value, out b) ||
+                        !int.TryParse(m.Groups[3].Value, out c)) continue;
+                    DateTime? found = pi == 3 ? ParseDateParts(c, a, b) : ParseDateParts(a, b, c);
+                    if (found.HasValue && found.Value > best) best = found.Value;
+                }
+            }
+            foreach (string pat in shortPatterns)
+            {
+                foreach (Match m in Regex.Matches(work, pat))
+                {
+                    int mo, d;
+                    if (!int.TryParse(m.Groups[1].Value, out mo) || !int.TryParse(m.Groups[2].Value, out d)) continue;
+                    DateTime? found = ParseDateParts(year, mo, d);
+                    if (!found.HasValue) found = ParseDateParts(year - 1, mo, d);
                     if (found.HasValue && found.Value > best) best = found.Value;
                 }
             }
@@ -998,10 +1032,12 @@ namespace V2RaySubUpdater
             s = s.Replace(d.ToString("yyyy.MM.dd"), "{YEAR}.{MONTH}.{DAY}");
             s = s.Replace("/" + d.Year.ToString("D4") + "/", "/{YEAR}/");
             s = s.Replace("/" + d.Month.ToString("D2") + "/", "/{MONTH}/");
-            s = s.Replace("/" + d.Month.ToString() + "/", "/{MONTH}/");
+            s = s.Replace("/" + d.Month.ToString() + "/", "/{MONTH1}/"); // preserve /1/ style
             // Day embedded in a path segment or filename, e.g. /2026/11/sub-29.txt.
-            s = Regex.Replace(s, "(?<=[/])" + d.Day.ToString("D2") + "(?=[/.?]|$)", "{DAY}");
-            s = Regex.Replace(s, "(?<=[-_])" + d.Day.ToString() + "(?=[-_./?]|$)", "{DAY}");
+            // Preserve padding: /sub-9.txt must resolve back to /sub-9.txt, not /sub-09.txt.
+            // {DAY} is the zero-padded form, {DAY1} is the unpadded form.
+            s = Regex.Replace(s, "(?<=[/\\-_.])" + d.Day.ToString("D2") + "(?=[/\\-_.?&#]|$)", "{DAY}");
+            s = Regex.Replace(s, "(?<=[/\\-_.])" + d.Day.ToString() + "(?=[/\\-_.?&#]|$)", "{DAY1}");
             return s;
         }
 
@@ -1011,7 +1047,7 @@ namespace V2RaySubUpdater
             string[] patterns = new string[] {
                 "(?<!\\d)(20\\d{2})[-/.](\\d{1,2})[-/.](\\d{1,2})(?!\\d)",
                 "(?<!\\d)(20\\d{2})(\\d{2})(\\d{2})(?!\\d)",
-                "(?<!\\d)(\\d{1,2})月(\\d{1,2})日"
+                "(?<!\\d)(\\d{1,2})月(\\d{1,2})日(?!\\d)"
             };
             DateTime best = DateTime.MinValue;
             foreach (string pat in patterns)
@@ -1053,12 +1089,14 @@ namespace V2RaySubUpdater
         static string ResolveUrl(string template, DateTime d)
         {
             string s = template.Replace("{YEAR}", d.Year.ToString("D4"))
+                               .Replace("{MONTH1}", d.Month.ToString())
                                .Replace("{MONTH}", d.Month.ToString("D2"))
+                               .Replace("{DAY1}", d.Day.ToString())
                                .Replace("{DAY}", d.Day.ToString("D2"))
                                .Replace("{DATE}", d.ToString("yyyy-MM-dd"))
                                .Replace("{DATE_COMPACT}", d.ToString("yyyyMMdd"));
             // Never fetch a URL with unresolved template placeholders.
-            return Regex.IsMatch(s, "\\{(YEAR|MONTH|DAY|DATE|DATE_COMPACT)\\}") ? "" : s;
+            return Regex.IsMatch(s, "\\{(YEAR|MONTH1|MONTH|DAY1|DAY|DATE|DATE_COMPACT)\\}") ? "" : s;
         }
 
         static string FetchAnyDate(string template)
@@ -1125,7 +1163,7 @@ namespace V2RaySubUpdater
             {
                 var sb = new StringBuilder();
                 foreach (var kv in health) sb.AppendLine(kv.Key + "\t" + kv.Value);
-                File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
+                WriteAtomic(path, sb.ToString());
             }
             catch { }
         }
@@ -1138,7 +1176,7 @@ namespace V2RaySubUpdater
                 sb.AppendLine(string.Join("\t", new string[] {
                     TsvSafe(s.UrlTemplate), TsvSafe(s.Tag), TsvSafe(s.Proof), TsvSafe(s.LastOk), s.Fails.ToString()
                 }));
-            File.WriteAllText(path, sb.ToString(), new UTF8Encoding(false));
+            WriteAtomic(path, sb.ToString());
         }
 
         // ---------------------- NETWORK / PARSING ----------------------
@@ -1223,7 +1261,8 @@ namespace V2RaySubUpdater
             if (string.IsNullOrEmpty(s)) return "";
             s = s.Replace("\r", " ").Replace("\n", " ");
             s = Regex.Replace(s, @"github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9_]{20,}", "<redacted>", RegexOptions.IgnoreCase);
-            s = Regex.Replace(s, @"(?i)([?&](?:token|key|access_token|password|auth)=)[^&#\s]+", "$1<redacted>");
+            s = Regex.Replace(s, @"(?i)([?&](?:token|key|access_token|password|secret|sig|pwd|auth)=)[^&#\s]+", "$1<redacted>");
+            s = Regex.Replace(s, @"(?i)(Bearer\s+)[A-Za-z0-9_\-\.]+", "$1<redacted>");
             if (CurrentApiToken.Length > 0) s = s.Replace(CurrentApiToken, "<redacted>");
             return s;
         }
@@ -1312,13 +1351,28 @@ namespace V2RaySubUpdater
             string tmp = path + ".tmp";
             string backup = path + ".bak";
             File.WriteAllText(tmp, content, new UTF8Encoding(false));
-            if (File.Exists(backup)) { try { File.Delete(backup); } catch { } }
+            bool hadBackup = false;
             if (File.Exists(path))
             {
+                if (File.Exists(backup)) { try { File.Delete(backup); } catch { } }
                 File.Move(path, backup);
-                try { File.Delete(backup); } catch { }
+                hadBackup = true;
             }
-            File.Move(tmp, path);
+            try
+            {
+                File.Move(tmp, path);
+            }
+            catch
+            {
+                // The old file is still the only good copy until the move succeeds.
+                if (hadBackup)
+                {
+                    try { if (File.Exists(path)) File.Delete(path); } catch { }
+                    try { File.Move(backup, path); } catch { }
+                }
+                throw;
+            }
+            if (hadBackup) { try { File.Delete(backup); } catch { } }
         }
 
         static string Host(string url)
@@ -1388,6 +1442,9 @@ namespace V2RaySubUpdater
                 var mapped = new IPAddress(new byte[] { v6[12], v6[13], v6[14], v6[15] });
                 return IsSafeIp(mapped);
             }
+            // NAT64 well-known prefix 64:ff9b::/96 and local-use 64:ff9b:1::/48 can
+            // encode a private IPv4 destination; reject the whole prefix.
+            if (v6[0] == 0x00 && v6[1] == 0x64 && v6[2] == 0xff && v6[3] == 0x9b) return false;
             return true;
         }
 
@@ -1425,6 +1482,7 @@ namespace V2RaySubUpdater
             lastFetchStatus = "";
             lastFetchError = "";
             lastFetchBytes = 0;
+            lastFetchTransient = false;
             string current = url;
             const int maxChars = 5000000; // 5 MB cap for untrusted pages
             for (int hop = 0; hop < 5; hop++)
@@ -1441,6 +1499,7 @@ namespace V2RaySubUpdater
                 {
                     lastFetchStatus = "BUDGET";
                     lastFetchError = "request budget or run deadline reached";
+                    lastFetchTransient = true;
                     return "";
                 }
                 Uri parsed;
@@ -1449,6 +1508,19 @@ namespace V2RaySubUpdater
                 int attempts = 0;
                 while (true)
                 {
+                    // Retries are real HTTP requests: count them against the same budget.
+                    if (attempts > 0)
+                    {
+                        fetchCount++;
+                        long retryElapsed = (uint)(Environment.TickCount - runStartMs);
+                        if (fetchCount > maxFetchRequests || retryElapsed > runDeadlineMs)
+                        {
+                            lastFetchStatus = "BUDGET";
+                            lastFetchError = "request budget or run deadline reached";
+                            lastFetchTransient = true;
+                            return "";
+                        }
+                    }
                     try
                     {
                         var req = (HttpWebRequest)WebRequest.Create(current);
@@ -1501,7 +1573,10 @@ namespace V2RaySubUpdater
                             int.TryParse(hr.Headers["Retry-After"], out retryAfter);
                             hr.Dispose();
                         }
-                        if (gitHubApi && (code == 403 || code == 429 || code >= 500) && attempts < 2)
+                        // Rate limits and 5xx are transient for every engine, not just GitHub.
+                        bool retryable = code == 403 || code == 429 || code >= 500;
+                        if (retryable) lastFetchTransient = true;
+                        if (retryable && attempts < 2)
                         {
                             int delay = ClampInt(retryAfter > 0 ? retryAfter * 1000 : 1000 * (attempts + 1), 1000, 10000);
                             Thread.Sleep(delay);
@@ -1515,6 +1590,7 @@ namespace V2RaySubUpdater
                     }
                     catch (Exception ex)
                     {
+                        lastFetchTransient = true;
                         if (lastFetchStatus == "") lastFetchStatus = "ERR";
                         string m = Sanitize(ex.Message);
                         lastFetchError = m.Length > 200 ? m.Substring(0, 200) : m;
@@ -1523,6 +1599,7 @@ namespace V2RaySubUpdater
                 }
             }
             lastFetchStatus = "REDIRECT-LOOP";
+            lastFetchTransient = true;
             return "";
         }
 
@@ -1557,6 +1634,17 @@ namespace V2RaySubUpdater
                 if (link.Length > 0) res.Add(link);
             }
             return res;
+        }
+
+        // Normalise any fetched subscription body into a compact link list so a source
+        // can be probed once and reused without keeping multi-megabyte page bodies.
+        static List<string> LinksFromText(string raw)
+        {
+            string text = DecodeMaybeBase64(raw);
+            var links = ExtractLinks(text);
+            foreach (string yl in ExtractFromYaml(text))
+                if (!links.Contains(yl, StringComparer.OrdinalIgnoreCase)) links.Add(yl);
+            return links;
         }
 
         // ---------------------- CLASH YAML -> NODE LINKS ----------------------
@@ -1620,7 +1708,11 @@ namespace V2RaySubUpdater
                 if (c == '"' || c == '\'') { quote = true; qc = c; continue; }
                 if (c == '{' || c == '[') { depth++; continue; }
                 if (c == '}' || c == ']') { depth--; continue; }
-                if (c == ':' && depth == 0 && (i + 1 == s.Length || char.IsWhiteSpace(s[i + 1]))) return i;
+                // Compact flow maps may omit the space after ':' (e.g. {path:/ws,host:x.com}).
+                // Still reject a scheme separator such as http:// when scanning a value.
+                bool schemeSeparator = i + 2 < s.Length && s[i + 1] == '/' && s[i + 2] == '/';
+                if (c == ':' && depth == 0 &&
+                    (i + 1 == s.Length || char.IsWhiteSpace(s[i + 1]) || !schemeSeparator)) return i;
             }
             return -1;
         }
@@ -1691,9 +1783,15 @@ namespace V2RaySubUpdater
             var list = new List<string>();
             var sb = new StringBuilder();
             bool quote = false; char qc = '\0'; int depth = 0;
-            foreach (char c in s)
+            for (int i = 0; i < s.Length; i++)
             {
-                if (quote) { sb.Append(c); if (c == qc) quote = false; continue; }
+                char c = s[i];
+                if (quote)
+                {
+                    sb.Append(c);
+                    if (c == qc && (i == 0 || s[i - 1] != '\\')) quote = false;
+                    continue;
+                }
                 if (c == '"' || c == '\'') { quote = true; qc = c; sb.Append(c); continue; }
                 if (c == '{' || c == '[') depth++;
                 if (c == '}' || c == ']') depth--;
@@ -1908,7 +2006,9 @@ namespace V2RaySubUpdater
 
         static void ParseHostPort(string hp, Node n)
         {
-            hp = hp.Trim();
+            // SIP002 SS links are host:port/ (and may carry a plugin query).
+            // Without trimming the slash, int.TryParse("8388/") yields port 0.
+            hp = hp.Trim().TrimEnd('/');
             if (hp.StartsWith("["))
             {
                 int e = hp.IndexOf(']');
@@ -2014,14 +2114,47 @@ namespace V2RaySubUpdater
         static void ConnectCallback(IAsyncResult ar)
         {
             var st = (ConnState)ar.AsyncState;
+            bool ok = false;
+            int latency = -1;
             try
             {
-                st.Client.EndConnect(ar);
-                st.LatencyMs = (int)st.Watch.ElapsedMilliseconds;
-                st.Ok = true;
+                lock (st.Sync)
+                {
+                    st.Client.EndConnect(ar);
+                    latency = (int)st.Watch.ElapsedMilliseconds;
+                    ok = true;
+                }
             }
-            catch { st.Ok = false; }
-            finally { st.Done = true; }
+            catch { }
+            if (ok)
+            {
+                st.LatencyMs = latency;
+                st.Ok = true;
+                st.Done = true;
+                return;
+            }
+
+            // This address failed: close it and try the next validated address.
+            lock (st.Sync)
+            {
+                if (st.Client != null) { try { st.Client.Close(); } catch { } st.Client = null; }
+                st.IpIndex++;
+                if (st.Ips != null && st.IpIndex < st.Ips.Length && st.Watch != null)
+                {
+                    try
+                    {
+                        var next = new TcpClient(st.Ips[st.IpIndex].AddressFamily);
+                        st.Client = next;
+                        IAsyncResult nextAr = next.BeginConnect(st.Ips[st.IpIndex], st.Node.Port, ConnectCallback, st);
+                        st.Handle = nextAr.AsyncWaitHandle;
+                        st.Done = false;
+                        return;
+                    }
+                    catch { }
+                }
+                st.Ok = false;
+                st.Done = true;
+            }
         }
 
         static void TestReachability(List<Node> nodes, int timeout, int batchSize)
@@ -2035,15 +2168,17 @@ namespace V2RaySubUpdater
                     var st = new ConnState { Node = nodes[i] };
                     try
                     {
-                        // Connect to a validated IP directly: no second DNS lookup and no
-                        // chance of the hostname resolving to a private address afterwards.
+                        // Connect to validated IPs directly: no second DNS lookup, and try
+                        // every safe address instead of giving up on the first AAAA/CDN edge.
                         IPAddress[] ips = ResolveSafeIps(st.Node.Host);
                         if (ips == null || ips.Length == 0) { st.Client = null; st.Done = true; }
                         else
                         {
+                            st.Ips = ips.OrderBy(x => x.AddressFamily == AddressFamily.InterNetwork ? 0 : 1).ToArray();
+                            st.IpIndex = 0;
                             st.Watch = System.Diagnostics.Stopwatch.StartNew();
-                            st.Client = new TcpClient(ips[0].AddressFamily);
-                            IAsyncResult ar = st.Client.BeginConnect(ips[0], st.Node.Port, ConnectCallback, st);
+                            st.Client = new TcpClient(st.Ips[0].AddressFamily);
+                            IAsyncResult ar = st.Client.BeginConnect(st.Ips[0], st.Node.Port, ConnectCallback, st);
                             st.Handle = ar.AsyncWaitHandle;
                         }
                     }
@@ -2119,6 +2254,8 @@ namespace V2RaySubUpdater
             if (token.Length > 0)
             {
                 cfg["githubToken"] = token;
+                // Make sure trace/exception redaction also covers an interactively entered token.
+                CurrentApiToken = token;
                 // Never rewrite the whole config here; a caller-supplied token stays in memory only.
                 Console.WriteLine("Token accepted for this run. To persist it, edit config.json manually (and never commit it).");
             }
@@ -2210,7 +2347,8 @@ namespace V2RaySubUpdater
         {
             var q = LinkQuery(n);
             string net = Q(q, "type").ToLowerInvariant();
-            if (net == "" || net == "raw") net = "tcp";
+            // type=none / type=raw are common shorthands for plain TCP in VLESS links.
+            if (net == "" || net == "raw" || net == "none") net = "tcp";
             if (net != "tcp" && net != "ws" && net != "grpc" && net != "httpupgrade") return "";
 
             var p = new List<string>();
@@ -2276,7 +2414,7 @@ namespace V2RaySubUpdater
             var d = VmessJson(n);
             if (d.Count == 0) return "";
             string net = ObjStr(d, "net").ToLowerInvariant();
-            if (net == "" || net == "raw") net = "tcp";
+            if (net == "" || net == "raw" || net == "none") net = "tcp";
             if (net != "tcp" && net != "ws" && net != "grpc") return "";
 
             var p = new List<string>();
@@ -2326,7 +2464,7 @@ namespace V2RaySubUpdater
         {
             var q = LinkQuery(n);
             string net = Q(q, "type").ToLowerInvariant();
-            if (net == "" || net == "raw") net = "tcp";
+            if (net == "" || net == "raw" || net == "none") net = "tcp";
             if (net != "tcp" && net != "ws" && net != "grpc") return "";
 
             var p = new List<string>();
@@ -2577,7 +2715,7 @@ namespace V2RaySubUpdater
                     cfg["gistId"] = id;
                     if (id.Length > 0)
                     {
-                        try { File.WriteAllText(idFile, id, new UTF8Encoding(false)); } catch { }
+                        try { WriteAtomic(idFile, id); } catch { }
                         ok = true;
                     }
                     string stableRaw = "https://gist.githubusercontent.com/" + login + "/" + id + "/raw/subscription.txt";
@@ -2767,12 +2905,18 @@ namespace V2RaySubUpdater
                     int code = 0;
                     string body = "";
                     int retryAfter = 0;
+                    bool rateLimited = false;
                     using (var hr = wex.Response as HttpWebResponse)
                     {
                         if (hr != null)
                         {
                             code = (int)hr.StatusCode;
                             int.TryParse(hr.Headers["Retry-After"], out retryAfter);
+                            int remaining;
+                            // A 403 with no rate-limit signal is a permanent permission
+                            // error; retrying it only wastes time.
+                            if (int.TryParse(hr.Headers["X-RateLimit-Remaining"], out remaining) && remaining == 0)
+                                rateLimited = true;
                             try
                             {
                                 using (var sr = new StreamReader(hr.GetResponseStream(), Encoding.UTF8))
@@ -2783,7 +2927,7 @@ namespace V2RaySubUpdater
                     }
                     lastApiStatus = code;
                     if (quiet404 && code == 404) return "";
-                    if ((code == 403 || code == 429 || code >= 500) && attempt < 2)
+                    if ((code == 429 || code >= 500 || (code == 403 && rateLimited)) && attempt < 2)
                     {
                         int delay = ClampInt(retryAfter > 0 ? retryAfter * 1000 : 1000 * (attempt + 1), 1000, 10000);
                         Thread.Sleep(delay);
