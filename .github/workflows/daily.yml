@@ -51,7 +51,8 @@ jobs:
             'V2RaySubUpdater.exe', 'V2RaySubUpdaterActive.exe', 'V2RaySubUpdaterActive.cs',
             'config.example.json', '.gitignore', '使用说明.md', 'README.md',
             '发布到GitHub仓库.bat', 'subscription.txt', 'free_clash.yaml',
-            'subscription_url.txt', 'report.txt', 'nodes.txt', 'all_nodes.txt', 'search_log.txt'
+            'subscription_url.txt', 'report.txt', 'nodes.txt', 'all_nodes.txt', 'search_log.txt',
+            'discovered_sources.tsv', 'engine_health.tsv'
           )
           foreach ($f in $files) {
             if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $stage $f) -Force }
