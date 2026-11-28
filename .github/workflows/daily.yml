@@ -2,7 +2,7 @@ name: Daily subscription update
 
 on:
   schedule:
-    - cron: '0 16 * * *'   # UTC 16:00 = Beijing 00:00 next day
+    - cron: '0 12 * * *'   # UTC 12:00 = Beijing 20:00, same calendar date
   workflow_dispatch:
 
 permissions:
