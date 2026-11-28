@@ -1,25 +1,17 @@
-Generated (UTC): 2026-11-28 07:36:37Z
+Generated (UTC): 2026-11-28 07:47:46Z
 Discovery engines: github, ddg, bing, google
 Query templates: 9 (date placeholders expanded each run)
-Accepted sources (72):
+Accepted sources (85):
   github | verified 2026-11-28 | https://raw.githubusercontent.com/free-nodes/v2rayfree/main/sub
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt
-  ghfast | verified 2026-11-28 | https://ghfast.top/https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml
-  ghfast | verified 2026-11-28 | https://ghfast.top/https://raw.githubusercontent.com/haiwanai/free-nodes/main/sub.yaml
-  nodesub.stairnode | verified 2026-11-28 | https://nodesub.stairnode.com/{YEAR}/{MONTH}/stair-{DATE_COMPACT}.txt
-  nodesub.stairnode | verified 2026-11-28 | https://nodesub.stairnode.com/{YEAR}/{MONTH}/stair-{DATE_COMPACT}.yaml
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/zhuhaiuk/free-nodes/main/nodes.txt
-  radarhub | verified 2026-11-28 | https://radarhub.top/v2ray.txt
-  radarhub | verified 2026-11-28 | https://radarhub.top/clash.yaml
-  dlconf.clashapps | verified 2026-11-28 | https://dlconf.clashapps.cc/yaml/fdc6b814-00d9-0eb9-0571-625d84144b1e.yaml
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/mfuu/v2ray/HEAD/sub
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/free18/v2ray/HEAD/v.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/aiboboxx/v2rayfree/HEAD/sub
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/Pawdroid/Free-servers/HEAD/sub
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio/clash.yaml
+  ghproxy | verified 2026-11-28 | https://ghproxy.net/github.com/wzmwayne/proxy-node/raw/main/output/aio/clash.yaml
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/anaer/clash.yaml
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/au1rxx/clash.yaml
   cdn.jsdelivr | verified 2026-11-28 | https://cdn.jsdelivr.net/gh/awesome-vpn/awesome-vpn@master/clash.yaml
   github | verified 2026-11-28 | https://raw.githubusercontent.com/awesome-vpn/awesome-vpn/master/clash.yaml
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/nodesfree/clashnode/main/subscribe/v2ray.txt
   github | verified 2026-11-28 | https://nodesfree.github.io/clashnode/subscribe/clash.yaml
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/shaoyouvip/free/main/GithubProxytest.txt
   github | verified 2026-11-28 | https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/base64.txt
   github | verified 2026-11-28 | https://raw.githubusercontent.com/shaoyouvip/free/main/mihomo.yaml
   github | verified 2026-11-28 | https://raw.githubusercontent.com/shaoyouvip/free/refs/heads/main/all.yaml
@@ -29,17 +21,14 @@ Accepted sources (72):
   github | verified 2026-11-28 | https://clashnode.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
   github | verified 2026-11-28 | https://tglaoshiji.github.io/nodeshare/v2ray.txt
   sfdr.zaixianyouxi.dpdns | verified 2026-11-28 | https://sfdr.zaixianyouxi.dpdns.org/uploads/{YEAR}/{MONTH}/{DATE_COMPACT}.txt
-  github | verified 2026-11-28 | https://tglaoshiji.github.io/nodeshare/clash.yaml
-  sfdr.zaixianyouxi.dpdns | verified 2026-11-28 | https://sfdr.zaixianyouxi.dpdns.org/uploads/{YEAR}/{MONTH}/{DATE_COMPACT}.yaml
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/tglaoshiji/nodeshare/main/v2ray.txt
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/tglaoshiji/nodeshare/main/{YEAR}/v2ray.txt
   github | verified 2026-11-28 | https://nodesfree.github.io/v2raynode/subscribe/v2ray.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/v2ray.txt
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/nodesfree/v2raynode/main/subscribe/v2ray.txt
   github | verified 2026-11-28 | https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/nodes.txt
+  github | verified 2026-11-28 | https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/v2ray.txt
   github | verified 2026-11-28 | https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/shadowrocket.txt
   github | verified 2026-11-28 | https://raw.githubusercontent.com/v2raydog-node/free-nodes/main/clash.yaml
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/aio/clash.yaml
-  ghproxy | verified 2026-11-28 | https://ghproxy.net/github.com/wzmwayne/proxy-node/raw/main/output/aio/clash.yaml
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/anaer/clash.yaml
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/wzmwayne/proxy-node/main/output/au1rxx/clash.yaml
   github | verified 2026-11-28 | https://github.com/free-nodes/clashfree
   github | verified 2026-11-27 | https://raw.githubusercontent.com/shichongzheng/v2rayfree/main/v2rayfree
   github | verified 2026-11-27 | https://meitianvpn.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
@@ -70,43 +59,65 @@ Accepted sources (72):
   github | verified 2026-11-27 | https://open-clash.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
   github | verified 2026-11-27 | https://open-clash.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
   github | verified 2026-11-27 | https://open-clash.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/nodesfree/clashnode/main/subscribe/v2ray.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/tglaoshiji/nodeshare/main/v2ray.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/tglaoshiji/nodeshare/main/{YEAR}/v2ray.txt
-  github | verified 2026-11-28 | https://raw.githubusercontent.com/nodesfree/v2raynode/main/subscribe/v2ray.txt
-Raw links: 10311
-Unique nodes: 2034
-After heuristic filter: 1272
+  github | verified 2026-11-27 | https://freenode-clash.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freenode-clash.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freenode-clash.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freenode-clash.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://karingnode.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://karingnode.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://karingnode.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://karingnode.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://clash-meta-node.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://clash-meta-node.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://clash-meta-node.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://clash-meta-node.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freekaring.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freekaring.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freekaring.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freekaring.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://baobaovpn.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://baobaovpn.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://baobaovpn.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://baobaovpn.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freeclash-v2ray.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freeclash-v2ray.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freeclash-v2ray.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://freeclash-v2ray.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://chromejiasuqi.github.io/uploads/{YEAR}/{MONTH}/0-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://chromejiasuqi.github.io/uploads/{YEAR}/{MONTH}/1-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://chromejiasuqi.github.io/uploads/{YEAR}/{MONTH}/2-{DATE_COMPACT}.txt
+  github | verified 2026-11-27 | https://chromejiasuqi.github.io/uploads/{YEAR}/{MONTH}/3-{DATE_COMPACT}.txt
+Raw links: 13401
+Unique nodes: 1713
+After heuristic filter: 1051
 Tested pool: 400
-Reachable: 371
+Reachable: 343
 Final nodes in subscription: 200
-Clash proxies: 199 (skipped 1 unsupported by Clash)
-Latency ms: min=5 median=17 max=247
+Clash proxies: 198 (skipped 2 unsupported by Clash)
+Latency ms: min=5 median=45 max=250
 
 Top 10 ranking (rank | score | latency_ms | protocol | host:port):
-  1 | 20 | 51 | vless | www.speedtest.net:443
-  2 | 20 | 52 | trojan | www.wto.org:8443
-  3 | 20 | 52 | vless | www.vmware.com:2087
-  4 | 20 | 52 | vless | www.shopify.com:2083
-  5 | 20 | 52 | vless | www.speedtest.net:443
-  6 | 20 | 66 | vless | ancient-haze-d203.vpnetwork3567.workers.dev:443
-  7 | 20 | 67 | vless | little-fog-1c2f.vpnetwork3567.workers.dev:443
-  8 | 19 | 5 | vless | 154.197.64.252:443
-  9 | 19 | 6 | vless | 104.16.242.124:8443
-  10 | 19 | 7 | vless | 104.16.244.34:2053
+  1 | 20 | 61 | vless | www.speedtest.net:443
+  2 | 20 | 62 | vless | www.shopify.com:2083
+  3 | 20 | 62 | vless | www.speedtest.net:443
+  4 | 20 | 63 | trojan | www.wto.org:8443
+  5 | 20 | 63 | vless | www.vmware.com:2087
+  6 | 20 | 68 | vless | ancient-haze-d203.vpnetwork3567.workers.dev:443
+  7 | 20 | 70 | vless | little-fog-1c2f.vpnetwork3567.workers.dev:443
+  8 | 19 | 6 | vless | 185.18.250.2:443
+  9 | 19 | 6 | vless | 188.114.98.0:443
+  10 | 19 | 6 | vless | 104.18.220.84:8443
 
 By protocol:
-  vless: 152
-  trojan: 33
-  vmess: 15
+  vless: 172
+  trojan: 19
+  vmess: 9
 
 By source:
-  github: 1578
-  radarhub: 374
-  sfdr.zaixianyouxi.dpdns: 34
-  nodesub.stairnode: 21
-  cdn.jsdelivr: 20
-  discovered: 7
+  github: 1648
+  sfdr.zaixianyouxi.dpdns: 35
+  cdn.jsdelivr: 28
+  discovered: 2
 
 DISCLAIMER: discovery and freshness are automatic, but 'usable in mainland China'
 is a heuristic (TLS/Reality/WS/CDN preference). No mainland probe is available.
