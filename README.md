@@ -27,10 +27,11 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 
 | 文件 | 说明 |
 |---|---|
-| `V2RaySubUpdater.exe` | 已编译的可执行程序，手动运行一次即更新并发布 |
+| `V2RaySubUpdater.exe` | 已编译的可执行程序，运行一次即更新并发布 |
 | `V2RaySubUpdaterActive.cs` | 主动发现版完整源码（单文件 C#） |
 | `config.example.json` | 配置模板，Token 为空 |
-| `使用说明.md` | 中文详细说明 |
+| `.github/workflows/daily.yml` | GitHub Actions 配置：每天自动运行一次 |
+| `使用说明.md` | 中文详细说明（含自动更新配置） |
 | `subscription.txt` / `free_clash.yaml` | 最新生成结果 |
 | `V2RaySubUpdater_*.zip` | 完整分发包；也可从 [Release](https://github.com/cheney-hub/free-clash/releases/tag/v2026.11.28) 下载 |
 
@@ -53,6 +54,19 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 
 程序只从 GitHub、DuckDuckGo、Bing、Google 等搜索引擎的本次结果中发现来源（无预置入口、不复用历史缓存），只接受今天/昨天日期的来源，解析 V2Ray 链接与 Clash YAML，按启发式质量分和实测 TCP 延迟排序后，同时生成上述两个文件。
 
+## 每日自动更新（免费）
+
+仓库已配置 GitHub Actions，公开仓库使用免费额度，不需要自己的服务器：
+
+- 定时：每天 **UTC 12:00 = 北京时间 20:00**。
+- 手动触发：[Actions 页面](https://github.com/cheney-hub/free-clash/actions/workflows/daily.yml) → **Run workflow**。
+- 使用内置 `GITHUB_TOKEN`，Token 不写入代码；程序自动更新仓库中的 `subscription.txt` 和 `free_clash.yaml`。
+- 每次运行的搜索日志和报告会作为 Artifact 上传，可下载核对。
+- 自动运行只更新**仓库文件**；本地文件不会自动同步，线上订阅以仓库为准。
+- GitHub 会在仓库长期无活动时停用定时任务，偶尔手动触发一次即可保持活跃。
+
+详细说明见 [`使用说明.md`](使用说明.md)。
+
 ## Token 与隐私
 
 - 仓库中**没有**任何 GitHub Token。`config.example.json` 的 `githubToken` 为空。
@@ -60,6 +74,7 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 - 程序优先读取环境变量 `GITHUB_TOKEN` / `V2RAY_GITHUB_TOKEN`，其次才读取本地 `config.json`。
 - Token 所需权限：Fine-grained token，仅授权 `cheney-hub/free-clash`，Repository permissions → **Contents: Read and write**。
 - Fine-grained token 通常不能创建 Gist，请使用默认 `publishTarget=repo`。
+- 若要用 API 上传/触发 workflow 文件，Token 还需 **Workflows: Read and write** 与 **Actions: Read and write**；仅本地运行更新程序不需要这两个权限。
 
 ## 说明与限制
 
