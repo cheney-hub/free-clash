@@ -169,6 +169,8 @@ namespace V2RaySubUpdater
             }
             catch { }
             int maxNodes = ClampInt(GetInt(cfg, "maxNodes", 200), 1, 5000);
+            string dedupMode = (GetStr(cfg, "dedupMode", "endpoint") ?? "").Trim().ToLowerInvariant();
+            if (dedupMode != "full" && dedupMode != "route") dedupMode = "endpoint";
             int minScore = ClampInt(GetInt(cfg, "minScore", 5), -100, 100);
             int timeout = ClampInt(GetInt(cfg, "tcpTimeoutMs", 2500), 250, 60000);
             bool doTest = GetBool(cfg, "enableTcpTest", true);
@@ -339,14 +341,14 @@ namespace V2RaySubUpdater
                 if (links.Count == 0) links = ExtractFromYaml(text);
                 rawLinks += links.Count;
                 Trace("  [" + s.Tag + "] " + links.Count + " links  from " + s.UrlTemplate);
-                AddLinks(links, s.Tag, seen);
+                AddLinks(links, s.Tag, seen, dedupMode);
             }
             if (inlineNodes.Count > 0)
             {
                 List<string> distinct = inlineNodes.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
                 rawLinks += distinct.Count;
                 Trace("  [inline page nodes] " + distinct.Count + " links");
-                AddLinks(distinct, "discovered", seen);
+                AddLinks(distinct, "discovered", seen, dedupMode);
             }
 
             List<Node> all = seen.Values.OrderByDescending(x => x.Score).ToList();
@@ -428,6 +430,7 @@ namespace V2RaySubUpdater
             rep.AppendLine("Generated (UTC): " + DateTime.UtcNow.ToString("u"));
             rep.AppendLine("Discovery engines: " + string.Join(", ", engines));
             rep.AppendLine("Query templates: " + queries.Count + " (date placeholders expanded each run)");
+            rep.AppendLine("Dedup mode: " + dedupMode);
             rep.AppendLine("Accepted sources (" + accepted.Count + "):");
             foreach (SourceRecord s in accepted)
                 rep.AppendLine("  " + s.Tag + " | verified " + s.LastOk + " | " + s.UrlTemplate);
@@ -477,21 +480,61 @@ namespace V2RaySubUpdater
             Trace("Done.");
         }
 
-        static void AddLinks(List<string> links, string tag, Dictionary<string, Node> seen)
+        static void AddLinks(List<string> links, string tag, Dictionary<string, Node> seen, string dedupMode)
         {
             foreach (string link in links)
             {
                 Node n = ParseLink(link, tag);
                 if (n == null) continue;
                 n.Score = Score(n);
-                // Deduplicate full configurations, not just endpoints: shared hosts often serve
-                // many different users/paths and those are distinct usable subscriptions.
-                string key = n.Scheme + "|" + n.Host.ToLowerInvariant() + ":" + n.Port + "|" +
-                             (n.Id ?? "").ToLowerInvariant() + "|" + (n.Sni ?? "").ToLowerInvariant() + "|" +
-                             (n.Transport ?? "").ToLowerInvariant();
+                string key = DedupKey(n, link, dedupMode);
                 Node old;
                 if (!seen.TryGetValue(key, out old) || n.Score > old.Score) seen[key] = n;
             }
+        }
+
+        // endpoint = one node per host:port (recommended: TCP tests cannot tell variants apart)
+        // route    = host:port + SNI + path + Host header + transport (keeps CDN multi-routing)
+        // full     = legacy full-configuration key including UUID/password
+        static string DedupKey(Node n, string link, string mode)
+        {
+            string endpoint = n.Scheme + "|" + n.Host.ToLowerInvariant() + ":" + n.Port;
+            if (mode == "endpoint") return endpoint;
+            if (mode == "route")
+            {
+                string path = "", header = "";
+                try
+                {
+                    if (link.StartsWith("vmess://", StringComparison.OrdinalIgnoreCase))
+                    {
+                        string b = link.Substring(8).Replace('-', '+').Replace('_', '/');
+                        while (b.Length % 4 != 0) b += "=";
+                        var j = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(
+                            Encoding.UTF8.GetString(Convert.FromBase64String(b)));
+                        object v;
+                        if (j.TryGetValue("path", out v) && v != null) path = v.ToString();
+                        if (j.TryGetValue("host", out v) && v != null) header = v.ToString();
+                    }
+                    else
+                    {
+                        int q = link.IndexOf('?');
+                        if (q >= 0)
+                        {
+                            int hash = link.IndexOf('#', q);
+                            string qs = hash > q ? link.Substring(q + 1, hash - q - 1) : link.Substring(q + 1);
+                            var query = HttpUtility.ParseQueryString(qs);
+                            path = query["path"] ?? "";
+                            header = query["host"] ?? "";
+                        }
+                    }
+                }
+                catch { }
+                return endpoint + "|" + (n.Sni ?? "").ToLowerInvariant() + "|" +
+                       path.ToLowerInvariant() + "|" + header.ToLowerInvariant() + "|" +
+                       (n.Transport ?? "").ToLowerInvariant();
+            }
+            return endpoint + "|" + (n.Id ?? "").ToLowerInvariant() + "|" +
+                   (n.Sni ?? "").ToLowerInvariant() + "|" + (n.Transport ?? "").ToLowerInvariant();
         }
 
         // ---------------------- ACTIVE SEARCH ----------------------
@@ -1068,6 +1111,7 @@ namespace V2RaySubUpdater
                 d["repoClashPath"] = "free_clash.yaml";
                 d["repoMessage"] = "Update subscription {date}";
                 d["maxNodes"] = 200;
+                d["dedupMode"] = "endpoint";
                 d["minScore"] = 5;
                 d["tcpTimeoutMs"] = 2500;
                 d["enableTcpTest"] = true;
@@ -1075,7 +1119,7 @@ namespace V2RaySubUpdater
                 d["maxCandidates"] = 40;
                 d["searchPages"] = 2;
                 d["testLimit"] = 400;
-                d["maxPerHost"] = 2;
+                d["maxPerHost"] = 1;
                 d["maxPerSubnet"] = 8;
                 d["engines"] = new List<string>(Engines);
                 d["queries"] = new List<string>(QueryTemplates);
