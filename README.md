@@ -29,7 +29,6 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 |---|---|
 | `V2RaySubUpdater.exe` | 已编译的可执行程序，手动运行一次即更新并发布 |
 | `V2RaySubUpdaterActive.cs` | 主动发现版完整源码（单文件 C#） |
-| `V2RaySubUpdaterLegacy.cs` | 固定来源旧版源码，留作对照 |
 | `config.example.json` | 配置模板，Token 为空 |
 | `使用说明.md` | 中文详细说明 |
 | `subscription.txt` / `free_clash.yaml` | 最新生成结果 |
@@ -52,7 +51,7 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
    V2RaySubUpdater.exe --publish-only
    ```
 
-程序会主动搜索 GitHub、DuckDuckGo、Bing、Google 和种子站点，只接受今天/昨天日期的来源，解析 V2Ray 链接与 Clash YAML，按启发式质量分和实测 TCP 延迟排序后，同时生成上述两个文件。
+程序只从 GitHub、DuckDuckGo、Bing、Google 等搜索引擎的本次结果中发现来源（无预置种子站点、不复用历史缓存），只接受今天/昨天日期的来源，解析 V2Ray 链接与 Clash YAML，按启发式质量分和实测 TCP 延迟排序后，同时生成上述两个文件。
 
 ## Token 与隐私
 
@@ -66,7 +65,7 @@ https://ghfast.top/https://raw.githubusercontent.com/cheney-hub/free-clash/main/
 
 - “中国境内可用”只是启发式判断（TLS/Reality、WebSocket、CDN 等），没有大陆实测。
 - 免费公开节点不可信，请勿用于银行、私人账号或敏感流量。
-- 搜索引擎和上游站点会变化；配置中的 `engines`、`queries`、`seeds` 可随时调整，无需重新编译。
+- 搜索引擎和上游站点会变化；配置中的 `engines`、`queries` 可随时调整，无需重新编译。本版本不含种子站点。
 
 源码基于 .NET Framework 4.0，可用以下命令自行编译：
 
