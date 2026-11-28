@@ -40,5 +40,11 @@
                 ],
     "minFinalNodes":  1,
     "testBatchSize":  48,
-    "dedupMode":  "endpoint"
+    "dedupMode":  "endpoint",
+    "requirePublish":  true,
+    "includeThirdPartyMirrors":  false,
+    "maxFetchRequests":  1200,
+    "runDeadlineMinutes":  40,
+    "releaseTag":  "v2026.11.28",
+    "releaseAssetName":  "V2RaySubUpdater_20261128.zip"
 }
