@@ -1,0 +1,36 @@
+name: Daily subscription update
+
+on:
+  schedule:
+    - cron: '0 16 * * *'   # UTC 16:00 = Beijing 00:00 next day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Use the safe config template
+        run: Copy-Item -LiteralPath config.example.json -Destination config.json -Force
+
+      - name: Run active discovery updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .\V2RaySubUpdater.exe
+
+      - name: Keep run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: updater-logs
+          path: |
+            search_log.txt
+            report.txt
+            full_run.log
+          if-no-files-found: ignore
