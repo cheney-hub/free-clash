@@ -38,18 +38,6 @@
                     "free vless vmess nodes daily updated github",
                     "free clash subscription daily updated nodes {ISO}"
                 ],
-    "seeds":  [
-                  "https://github.com/free-nodes/v2rayfree",
-                  "https://github.com/nodesradar/nodesradar-en",
-                  "https://www.stairnode.com/daily/",
-                  "https://haiwanai.com/free-node/",
-                  "https://v2raynews.org/",
-                  "https://clashstash.github.io/",
-                  "https://v2rayclashnode.github.io/",
-                  "https://fanqiang8.github.io/",
-                  "https://jiedianleida.com/",
-                  "https://nodes.zhuhai.uk/"
-              ],
     "minFinalNodes":  1,
     "testBatchSize":  48
 }
