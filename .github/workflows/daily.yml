@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-subscription-update
+  cancel-in-progress: true
+
 jobs:
   update:
     runs-on: windows-latest
@@ -22,7 +26,64 @@ jobs:
       - name: Run active discovery updater
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: .\V2RaySubUpdater.exe
+        shell: pwsh
+        run: |
+          .\V2RaySubUpdater.exe 2>&1 | Tee-Object -FilePath full_run.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Refresh distribution zip in repo and release
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $cfg = Get-Content -LiteralPath config.example.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $tag = $cfg.releaseTag
+          $assetName = $cfg.releaseAssetName
+          if (-not $tag -or -not $assetName) { Write-Host 'Release metadata missing; skip zip refresh'; exit 0 }
+
+          $stage = Join-Path $env:RUNNER_TEMP 'v2ray_zip_stage'
+          if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          New-Item -ItemType Directory -Path (Join-Path $stage '.github\workflows') -Force | Out-Null
+          $files = @(
+            'V2RaySubUpdater.exe', 'V2RaySubUpdaterActive.exe', 'V2RaySubUpdaterActive.cs',
+            'config.example.json', '.gitignore', '使用说明.md', 'README.md',
+            '发布到GitHub仓库.bat', 'subscription.txt', 'free_clash.yaml',
+            'subscription_url.txt', 'report.txt', 'nodes.txt', 'all_nodes.txt', 'search_log.txt'
+          )
+          foreach ($f in $files) {
+            if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $stage $f) -Force }
+          }
+          Copy-Item -LiteralPath '.github\workflows\daily.yml' -Destination (Join-Path $stage '.github\workflows\daily.yml') -Force
+
+          $builtZip = Join-Path $env:RUNNER_TEMP 'v2ray_built.zip'
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $builtZip -Force
+          $finalZip = Join-Path $env:RUNNER_TEMP $assetName
+          Copy-Item -LiteralPath $builtZip -Destination $finalZip -Force
+
+          $owner = $cfg.repoOwner
+          $repo = $cfg.repoName
+          $branch = $cfg.repoBranch
+          $apiPath = "repos/$owner/$repo/contents/$assetName"
+          $sha = gh api "$apiPath`?ref=$branch" --jq .sha 2>$null
+          if ($LASTEXITCODE -ne 0) { $sha = '' }
+          $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($finalZip))
+          if ($sha) {
+            gh api --method PUT $apiPath -f message="Refresh distribution zip $tag" -f content=$b64 -f branch=$branch -f sha=$sha
+          } else {
+            gh api --method PUT $apiPath -f message="Refresh distribution zip $tag" -f content=$b64 -f branch=$branch
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to refresh repo zip' }
+
+          gh release view $tag 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "Release $tag not found; skipped release asset upload"
+            exit 0
+          }
+          gh release upload $tag $finalZip --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to refresh release asset' }
 
       - name: Keep run logs
         if: always()
