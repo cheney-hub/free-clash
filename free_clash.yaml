@@ -1,4 +1,4 @@
-# Generated 2026-12-01 01:40:47Z by V2RaySubUpdater
+# Generated 2026-12-02 10:36:08Z by V2RaySubUpdater
 # 200 nodes from date-verified sources (today/yesterday).
 # CN ranking is heuristic - NOT verified from mainland China.
 # For Clash Meta / Mihomo / Clash Verge / Stash.
@@ -8,410 +8,410 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-  - {name: "美国 CloudFlare节点", type: vless, server: "yd.2.hhhhh.eu.org", port: 443, uuid: "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc", udp: true, tls: true, servername: "ssj-wkg.pages.dev", network: ws, ws-opts: {path: "/"}}
   - {name: "德国(购买账号:shop.tgaaaa.com)_4", type: vless, server: "cloudflare.seeck.cn", port: 443, uuid: "b69cf773-da16-486e-afce-a45b94f998b3", udp: true, tls: true, servername: "senflarelink-node-xfcyh2.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "senflarelink-node-xfcyh2.pages.dev"}}}
-  - {name: "美国 CloudFlare节点 #2", type: vless, server: "www.buydomains.com", port: 443, uuid: "4d945644-69ab-47e0-98b3-d43a6313135d", udp: true, tls: true, servername: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vl/SaXqikbSPA3ImtmZKAFin?ed=2560fp=chrome", headers: {Host: "mhoX6Xz96zGe3qv5HISuFj9B.paGeS.DEV"}}}
-  - {name: "🇧🇿_伯利兹", type: vless, server: "45.135.235.255", port: 443, uuid: "0b7337bf-dcff-432b-9ec6-b4fb6d22fc92", udp: true, tls: true, servername: "worker3.fivon81984.workers.dev", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/"}}
-  - {name: "🇨🇭_瑞士", type: vless, server: "185.18.250.2", port: 443, uuid: "167d7768-2f0a-4f9d-86e0-81514362c189", udp: true, tls: true, servername: "worker3.biwir20896.workers.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/LF5LdoZelHLG07nl"}}
-  - {name: "🇸🇨_塞舌尔", type: vless, server: "154.197.64.252", port: 443, uuid: "a299e0aa-1613-476b-b488-8ee8337d9ae1", udp: true, tls: true, servername: "worker3.voxili9688.workers.dev", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/HGCmKaXbRNqpZqMv"}}
-  - {name: "美国 CloudFlare节点 #3", type: trojan, server: "104.18.35.86", port: 8443, password: "trojan", udp: true, sni: "longwanghen.pages.dev", skip-cert-verify: true, network: ws, ws-opts: {path: "/", headers: {Host: "longwanghen.pages.dev"}}}
+  - {name: "🇺🇸 United States 138", type: trojan, server: "188.114.97.0", port: 443, password: "e7TTceggMwUMg+aFN:F4", udp: true, sni: "Apkd964o1oghltGhhT0L0oF.PAGEs.DeV", network: ws, ws-opts: {path: "/tr/K6yFgCX8e93ySqOO4K?ed=2560", headers: {Host: "apkd964o1oghltghht0l0of.pages.dev"}}}
+  - {name: "🇺🇸 United States 130", type: trojan, server: "190.93.246.83", port: 443, password: "GanNiNiangJiBai-Gun", udp: true, sni: "ganniniang-hahaha.pages.dev", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇺🇸 United States 177", type: vless, server: "188.114.98.0", port: 443, uuid: "d4733e5a-5850-4523-942e-f28f82ebf4a9", udp: true, tls: true, servername: "party-5cn.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560", headers: {Host: "party-5cn.pages.dev"}}}
+  - {name: "🇺🇸 United States 141", type: trojan, server: "162.141.123.190", port: 8443, password: "zhs000666", udp: true, sni: "666-4sd.pages.dev", network: ws, ws-opts: {path: "%2F%3Fed%3D2560%26proxyip%3Dts.hpc.tw", headers: {Host: "666-4sd.pages.dev"}}}
+  - {name: "荷兰(购买账号:shop.tgaaaa.com)_2", type: vless, server: "188.164.248.110", port: 443, uuid: "13134515-adc7-404b-8d2a-f9ad99e8dcbd", udp: true, tls: true, servername: "imanvipreserved.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "imanvipreserved.pages.dev"}}}
+  - {name: "电报群：t.me/vvkj11", type: vless, server: "154.197.64.252", port: 443, uuid: "b54d0b75-0f78-4251-a9bf-1bd559531184", udp: true, tls: true, servername: "worker3.xerogo7967.workers.dev", client-fingerprint: "edge", network: ws, ws-opts: {path: "/JVfQVSkS4J96MY2Y"}}
+  - {name: "🇨🇭_瑞士", type: vless, server: "185.18.250.2", port: 443, uuid: "e324f793-580c-43b7-9d23-58119efbcc9d", udp: true, tls: true, servername: "worker3.cexop17836.workers.dev", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/Nu2VsE5wrioADb0C"}}
+  - {name: "🇸🇨_塞舌尔 (20)", type: vless, server: "194.156.26.4", port: 443, uuid: "50414e45-4c5f-5a45-5553-d498006b6113", udp: true, tls: true, servername: "4kzs98enuqus.gametyrhewr06.workers.dev", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/stream/PANEL_ZEUS/d498006b6113"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_10", type: vless, server: "104.17.136.102", port: 2087, uuid: "51a0af77-a60c-4d9b-81a4-f50e1b38d90b", udp: true, tls: true, servername: "rezanoori4295.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "rezanoori4295.pages.dev"}}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_11", type: vless, server: "172.64.149.88", port: 443, uuid: "d37a75db-76b6-4db8-b213-0d5b044d138d", udp: true, tls: true, servername: "top-e4s.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "top-e4s.pages.dev"}}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_12", type: vless, server: "8.35.211.73", port: 2087, uuid: "9f534ac4-3c58-4a16-8b74-13dff09a0cf1", udp: true, tls: true, servername: "d39333476.pages.dev", network: ws, ws-opts: {path: "/resource", headers: {Host: "d39333476.pages.dev"}}}
-  - {name: "荷兰(购买账号:shop.tgaaaa.com)_2", type: vless, server: "188.164.248.110", port: 443, uuid: "13134515-adc7-404b-8d2a-f9ad99e8dcbd", udp: true, tls: true, servername: "imanvipreserved.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "imanvipreserved.pages.dev"}}}
-  - {name: "🇺🇸_美国 (3)", type: trojan, server: "bestcdn2.868863.xyz", port: 2096, password: "95d70665-082d-408c-9f18-cfde061e1685", udp: true, sni: "17959958184126.206356.xyz", skip-cert-verify: true, network: ws, ws-opts: {path: "/dmusicmuaawe", headers: {Host: "17959958187648.206356.xyz"}}}
-  - {name: "🇺🇸 机场推荐:dafei.de 美国 26_IPV4", type: vmess, server: "www.shopify.com", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
+  - {name: "🇺🇸 United States 131", type: trojan, server: "141.98.41.21", port: 443, password: "zhs000666", udp: true, sni: "666-4sd.pages.dev", network: ws, ws-opts: {path: "/?ed=2560&proxyip=ts.hpc.tw"}}
+  - {name: "🇺🇸 United States 140", type: trojan, server: "141.98.41.28", port: 443, password: "zhs000666", udp: true, sni: "666-4sd.pages.dev", network: ws, ws-opts: {path: "%2F%3Fed%3D2560%26proxyip%3Dts.hpc.tw", headers: {Host: "666-4sd.pages.dev"}}}
+  - {name: "美国(购买账号:shop.tgaaaa.com)_5", type: vless, server: "179.255.137.204", port: 8443, uuid: "b69cf773-da16-486e-afce-a45b94f998b3", udp: true, tls: true, servername: "senflarelink-node-xfcyh2.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "senflarelink-node-xfcyh2.pages.dev"}}}
+  - {name: "美国 (8)", type: vless, server: "134.199.213.162", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇺🇸_美国 (16)", type: vless, server: "minimize-evenness.cdn-content.com", port: 443, uuid: "e836302b-2ab2-4286-b584-c1dcf2c2e6a0", udp: true, tls: true, servername: "minimize-evenness.cdn-content.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (17)", type: vless, server: "adheres-scruple.quick-cdn.net", port: 443, uuid: "7eeeaa43-4ffd-4223-88a6-484a2be9cb95", udp: true, tls: true, servername: "adheres-scruple.quick-cdn.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (18)", type: vless, server: "guessable-turnpikes.cdn-content.com", port: 443, uuid: "93394fb6-1fde-414c-ae34-254985a79ae5", udp: true, tls: true, servername: "guessable-turnpikes.cdn-content.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (21)", type: vless, server: "ghosts-spasm.quick-cdn.net", port: 443, uuid: "eb3a2eaf-ab4e-468f-b79c-bebd52f8d872", udp: true, tls: true, servername: "ghosts-spasm.quick-cdn.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (23)", type: vless, server: "piracy-android.video-streams.org", port: 443, uuid: "440fe024-dd04-4581-9657-4a49afa65b81", udp: true, tls: true, servername: "piracy-android.video-streams.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (32)", type: vless, server: "sparkling-gadabout.quick-cdn.net", port: 443, uuid: "ec5bf19c-9eb0-410e-a3de-17b6befd09f1", udp: true, tls: true, servername: "sparkling-gadabout.quick-cdn.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "卢森堡", type: vless, server: "my-site-7bmmxp6n.gcorecdn.com", port: 443, uuid: "b7feb952-09d2-4b69-a658-9936b05c126c", udp: true, tls: true, servername: "my-site-7bmmxp6n.gcorecdn.com", network: ws, ws-opts: {path: "/mohmd7"}}
+  - {name: "🇺🇸_美国 (22)", type: vless, server: "www.zoom.us", port: 443, uuid: "b19c62cc-f2c2-4895-aee1-978a0f58f8c8", udp: true, tls: true, servername: "matrix.phonicsindia.mobi", client-fingerprint: "android", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇺🇸_美国 (31)", type: vless, server: "brave-ploys.video-streams.org", port: 443, uuid: "9c91acfe-5642-4d45-b7f0-6a3a205186d4", udp: true, tls: true, servername: "brave-ploys.video-streams.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (33)", type: vless, server: "bounded-crammed.video-streams.org", port: 443, uuid: "eb199167-16d6-45d0-aadb-314cab5a4e72", udp: true, tls: true, servername: "bounded-crammed.video-streams.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "德国 (53)", type: trojan, server: "gta.xelviro.ir", port: 2087, password: "QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ", udp: true, sni: "gtavi.xelviro.ir", skip-cert-verify: true, network: ws, ws-opts: {path: "/wss", headers: {Host: "gtavi.xelviro.irhttp/1.1"}}}
+  - {name: "🇺🇸_美国 (19)", type: vless, server: "grimness-backlogs.cdn-content.com", port: 443, uuid: "f1646667-a135-4246-9a9a-de0c53b0dc8d", udp: true, tls: true, servername: "grimness-backlogs.cdn-content.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸_美国 (36)", type: vless, server: "barbered-mattocks.video-streams.org", port: 443, uuid: "57125715-05a3-4ece-9943-2b22b37582dd", udp: true, tls: true, servername: "barbered-mattocks.video-streams.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "美国 (40)", type: vless, server: "cf.cnno.de", port: 443, uuid: "b919e303-fc61-490b-932e-0db7ced5f4d4", udp: true, tls: true, servername: "argo-n507-p20000.carolyn123.com", network: ws, ws-opts: {path: "/ws"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_1", type: vless, server: "saas.sin.fan", port: 443, uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec", udp: true, tls: true, servername: "v2n6.11676767.xyz", network: ws, ws-opts: {path: "/ranking/htm", headers: {Host: "v2n6.11676767.xyz"}}}
-  - {name: "vless-2073970790", type: vless, server: "news.zoom.us", port: 8443, uuid: "4d8d9640-7cc7-4c55-ba54-6ce0d1709541", udp: true, tls: true, servername: "matrix.learnpodedu.com", client-fingerprint: "edge", network: ws, ws-opts: {path: "/", headers: {Host: "matrix.learnpodedu.com"}}}
-  - {name: "US VLESS-26 | free-nodes", type: vless, server: "bounded-crammed.video-streams.org", port: 443, uuid: "d8bd58b6-1e00-458a-bcc9-bf598ccc00f0", udp: true, tls: true, servername: "bounded-crammed.video-streams.org", client-fingerprint: "chrome", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/ws", headers: {Host: "bounded-crammed.video-streams.org"}}}
-  - {name: "vmess-2074456389", type: vmess, server: "sg-vm.5577472.xyz", port: 443, uuid: "367d1b1c-65b0-4b6c-a969-6eabc66e5824", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "sg-vm.5577472.xyz", network: ws, ws-opts: {path: "/vmess-argo", headers: {Host: "sg-vm.5577472.xyz"}}}
-  - {name: "vless-2076146511", type: vless, server: "grimness-backlogs.cdn-content.com", port: 443, uuid: "fa64d235-2e46-4aa9-b1ce-d135f9ce3afa", udp: true, tls: true, servername: "grimness-backlogs.cdn-content.com", network: ws, ws-opts: {path: "/ws"}}
-  - {name: "US VLESS-24 | free-nodes", type: vless, server: "minimize-evenness.cdn-content.com", port: 443, uuid: "a7e36fd2-f69b-476f-b24e-6e9dd8dd1da4", udp: true, tls: true, servername: "minimize-evenness.cdn-content.com", client-fingerprint: "chrome", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/ws", headers: {Host: "minimize-evenness.cdn-content.com"}}}
-  - {name: "🇺🇸_美国 (3) #2", type: vless, server: "172.66.0.118", port: 443, uuid: "30610baf-4645-4c7b-9a22-0d0a0a79eab5", udp: true, tls: true, servername: "mao.kipfelmao.de5.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/api/v1/guests/profiles/5de14443985f/", headers: {Host: "mao.kipfelmao.de5.net"}}}
-  - {name: "🇳🇿_新西兰", type: vless, server: "202.37.33.80", port: 443, uuid: "53bbdad4-2f4e-45db-8df4-fa491a6a7227", udp: true, tls: true, servername: "freeceshi6.frii.site", network: ws, ws-opts: {path: "/?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM"}}
-  - {name: "🇺🇸_美国 (26)", type: vmess, server: "172.66.0.1", port: 443, uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "vmess.lbw666.dpdns.org", network: ws, ws-opts: {path: "/ws", headers: {Host: "vmess.lbw666.dpdns.org"}}}
-  - {name: "🇺🇸_US_美国_IPV4 (8)", type: vmess, server: "104.18.42.163", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
-  - {name: "@DeltaKroneckerGithub_3021_IPV4", type: vmess, server: "172.64.145.93", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
+  - {name: "🇺🇸_美国 (2)", type: vmess, server: "avgobeat.org", port: 443, uuid: "ee716238-0808-4db5-a6be-145dab475114", alterId: 0, cipher: "auto", udp: true, tls: true, network: ws, ws-opts: {path: "/linkvws"}}
+  - {name: "美国 (54)", type: vless, server: "172.233.142.149", port: 443, uuid: "61e3954d-0d66-4b69-b6cd-9b4fc2352303", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "f9D1ZzG6vP1HgjCaCIutbykWkab8VEDuitwuwaeuBgY", short-id: "4206512a"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
+  - {name: "美国 (55)", type: vless, server: "172.236.227.60", port: 443, uuid: "3c8a110d-f04d-4f0e-9579-fd00631b8830", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "BHBzo_I0M-sChoOqTyOczYBP8l1L_dkmB6u3ijAOaGo", short-id: "664c1530"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
+  - {name: "美国 (4)", type: vless, server: "162.35.101.177", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "0592efg.us8.h1clayd.click", reality-opts: {public-key: "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk", short-id: "bd8f712209a9c283"}, client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "99f2107b03f8"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_6", type: vless, server: "104.18.125.108", port: 443, uuid: "c0f5dd4d-8277-4eef-b27d-b211b57676f5", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "379cd04d96e32feabac5ed197fa65d7b"}}
   - {name: "加拿大(购买账号:shop.tgaaaa.com)_1", type: vless, server: "104.17.147.208", port: 443, uuid: "258ca28a-d982-4a40-b620-7c1c81108060", udp: true, tls: true, servername: "b.rack.sxsc.dpdns.org", network: ws, ws-opts: {path: "/?ed=2048", headers: {Host: "b.rack.sxsc.dpdns.org"}}}
+  - {name: "德国(购买账号:shop.tgaaaa.com)_7", type: vless, server: "104.18.42.98", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
+  - {name: "🇺🇸_美国 (8)", type: vless, server: "172.66.0.118", port: 443, uuid: "30610baf-4645-4c7b-9a22-0d0a0a79eab5", udp: true, tls: true, servername: "mao.kipfelmao.de5.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/api/v1/guests/profiles/5de14443985f/", headers: {Host: "mao.kipfelmao.de5.net"}}}
+  - {name: "🇺🇸 United States 172", type: vless, server: "151.101.193.242", port: 443, uuid: "98483328-76cf-4c1e-bd36-3a57d88727a9", udp: true, tls: true, servername: "barbered-mattocks.video-streams.org", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/ws", headers: {Host: "barbered-mattocks.video-streams.org"}}}
+  - {name: "🇺🇸 United States 532", type: vmess, server: "104.18.0.181", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸 United States 563", type: vmess, server: "188.114.99.137", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "加拿大(购买账号:shop.tgaaaa.com)_3", type: vless, server: "172.67.67.89", port: 443, uuid: "4859c235-2530-4062-9a0b-ea859cbbf861", udp: true, tls: true, servername: "1.proxy2.us.ci.", network: ws, ws-opts: {path: "/?ed=2560", headers: {Host: "1.proxy2.us.ci."}}}
+  - {name: "加拿大(购买账号:shop.tgaaaa.com)_4", type: vless, server: "104.21.70.21", port: 8080, uuid: "a8b1d666-d3ba-4b17-90c4-ba7514c74f78", udp: true, tls: true, servername: "xstack.mahanfixe.workers.dev", network: ws, ws-opts: {path: "/xiron", headers: {Host: "xstack.mahanfixe.workers.dev"}}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_14", type: vless, server: "8.47.69.6", port: 2083, uuid: "d342d11e-d424-4583-b36e-524ab1f0afa4", udp: true, tls: true, servername: "newwk1.f1w.de5.net", network: ws, ws-opts: {path: "/", headers: {Host: "newwk1.f1w.de5.net"}}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_17", type: vless, server: "104.18.41.183", port: 8443, uuid: "3a8739a5-468b-4980-ae9f-1d2407f80a59", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "76b4f807ac647f03846294e62beb5c98"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_19", type: vless, server: "104.18.12.225", port: 443, uuid: "e359a619-0ba6-495b-97f1-746475c8e215", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "zp1078grpc"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_25", type: vless, server: "104.18.3.64", port: 443, uuid: "2f60f0a0-b3ee-487b-a796-5029932c9cd0", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "grpc_08b4a2d2461731a70eb01bf2"}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_27", type: vless, server: "104.18.153.10", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
-  - {name: "加拿大(购买账号:shop.tgaaaa.com)_7", type: vless, server: "172.64.152.19", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
-  - {name: "德国(购买账号:shop.tgaaaa.com)_7", type: vless, server: "104.18.42.98", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
-  - {name: "美国(购买账号:shop.tgaaaa.com)_33", type: vless, server: "104.16.119.58", port: 443, uuid: "e2480514-5bb7-4ca8-b8cd-727f261b3db0", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "e494515feb1b2f31a3f17d429354949a574fbeee"}}
-  - {name: "vless-2074464648", type: vless, server: "104.17.70.206", port: 8443, uuid: "1acec266-04ee-4769-b96b-402358531dcb", udp: true, tls: true, servername: "highspeed.sahanwickramasinghe.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "highspeed.sahanwickramasinghe.com"}}}
-  - {name: "vless-2073066637", type: vless, server: "141.193.213.21", port: 8443, uuid: "4d8d9640-7cc7-4c55-ba54-6ce0d1709541", udp: true, tls: true, servername: "matrix.learnpodedu.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "matrix.learnpodedu.com"}}}
-  - {name: "vless-2074058352", type: vless, server: "141.193.213.20", port: 8443, uuid: "4d8d9640-7cc7-4c55-ba54-6ce0d1709541", udp: true, tls: true, servername: "matrix.learnpodedu.com", client-fingerprint: "edge", network: ws, ws-opts: {path: "/", headers: {Host: "matrix.learnpodedu.com"}}}
-  - {name: "vless-2074058587", type: vless, server: "172.66.40.229", port: 8443, uuid: "1acec266-04ee-4769-b96b-402358531dcb", udp: true, tls: true, servername: "highspeed.sahanwickramasinghe.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "highspeed.sahanwickramasinghe.com"}}}
-  - {name: "🇯🇵 日本 07", type: vless, server: "104.16.10.2", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
-  - {name: "🇺🇸 机场推荐:dafei.de 美国 89_IPV4", type: vmess, server: "188.114.99.137", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
-  - {name: "🇺🇸_美国 (4)", type: vless, server: "108.158.198.2", port: 443, uuid: "7a42d986-f0b8-46e7-82cf-9516e168a613", udp: true, tls: true, servername: "dkfsoyk9ju2as.cloudfront.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇺🇸_美国 (26)", type: vless, server: "151.101.129.242", port: 443, uuid: "cd9e00aa-3581-42e4-a35c-56ae3a521159", udp: true, tls: true, servername: "minimize-evenness.cdn-content.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸 United States 531", type: vmess, server: "104.18.0.1", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸 United States 534", type: vmess, server: "104.24.0.1", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸 United States 536", type: vmess, server: "104.27.0.1", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", client-fingerprint: "chrome", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
   - {name: "🇺🇸 机场推荐:dafei.de 美国 15_IPV4", type: vmess, server: "172.67.190.164", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
-  - {name: "加拿大(购买账号:shop.tgaaaa.com)_3", type: vless, server: "172.67.67.89", port: 443, uuid: "4859c235-2530-4062-9a0b-ea859cbbf861", udp: true, tls: true, servername: "1.proxy2.us.ci.", network: ws, ws-opts: {path: "/?ed=2560", headers: {Host: "1.proxy2.us.ci."}}}
-  - {name: "加拿大(购买账号:shop.tgaaaa.com)_4", type: vless, server: "104.21.70.21", port: 8080, uuid: "a8b1d666-d3ba-4b17-90c4-ba7514c74f78", udp: true, tls: true, servername: "xstack.mahanfixe.workers.dev", network: ws, ws-opts: {path: "/xiron", headers: {Host: "xstack.mahanfixe.workers.dev"}}}
-  - {name: "vless-2076995497", type: vless, server: "104.20.50.255", port: 443, uuid: "2d4b819d-6fa6-4db2-8434-61e7db0fe93c", udp: true, tls: true, servername: "cf.zhahui.de5.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "cf.zhahui.de5.net"}}}
-  - {name: "🇺🇸_美国", type: vless, server: "134.199.213.162", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
-  - {name: "🇧🇷 巴西 01", type: vless, server: "platform109.golnamakcert.top", port: 80, uuid: "e13cf851-b4fd-413b-8d49-146e6eb8e5d4", udp: true, tls: true, servername: "platform109.halalkhor.info", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/platform109", headers: {Host: "platform109.halalkhor.info"}}}
-  - {name: "🇷🇺_俄罗斯 (4)", type: vless, server: "178.248.236.229", port: 443, uuid: "a71d6c6d-c95e-4ec1-a892-22e21733bf09", udp: true, tls: true, servername: "144.hexdey.com", reality-opts: {public-key: "_3mkK8SY6YVqws73SUVPKL77tzxDVNUt4ag9J9ec-D0", short-id: "d05a120d3506d2cc"}, client-fingerprint: "edge", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇺🇸_美国 (30)", type: vless, server: "167.17.69.171", port: 443, uuid: "00144519-7e0d-476b-8d28-435576af9262", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk", short-id: "0990d22f"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074315611", type: vless, server: "47.253.226.114", port: 443, uuid: "055a1ce8-2a16-4a0d-a2c2-22826c9b2413", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2073018391", type: vless, server: "209.200.246.148", port: 443, uuid: "ca52e2b6-fb9f-4dac-b6dc-49da9923f251", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "uTmb-ytXsx8p0fkBz7A76SHpWk7_oVutIA4LGTE8BQk", short-id: "f98843107912e782"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074160677", type: vless, server: "207.244.243.12", port: 443, uuid: "a33f9fb8-51bb-46d0-8d3a-6b54fdc15943", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "7pnL_m6XftDfRH5Lue-2zI1a0XWg-xcQd5F8m5lqChg", short-id: "d5f348390b201e86"}, client-fingerprint: "random", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "US VMESS-17 | free-nodes", type: vmess, server: "166.1.18.220", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c16.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c16.waimaojd.com"}}}
+  - {name: "🇯🇵 日本 11", type: vless, server: "104.16.10.2", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
+  - {name: "🇺🇸_美国 (13)", type: vmess, server: "172.66.0.1", port: 443, uuid: "0cf6d970-3f1d-4aae-a989-92a8f76ae3db", alterId: 0, cipher: "auto", udp: true, tls: true, network: ws, ws-opts: {path: "/ws"}}
+  - {name: "🇺🇸 United States 535", type: vmess, server: "104.25.0.1", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸_US_美国_IPV4 (9)", type: vmess, server: "104.18.42.163", port: 443, uuid: "6a89a215-22bf-4bd7-9642-b95b2e09583a", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "guanwang.awsno.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/hls/cctv5phd.m3u8", headers: {Host: "guanwang.awsno.com"}}}
+  - {name: "🇺🇸_美国", type: vless, server: "216.24.57.15", port: 443, uuid: "2ee0d2aa-867e-a77e-9538-2edfc0b242aa", udp: true, tls: true, servername: "four04-rd37.onrender.com", network: ws, ws-opts: {path: "/ws/2ee0d2aa-867e-a77e-9538-2edfc0b242aafp=firefoxfp=chrome", headers: {Host: "four04-rd37.onrender.com"}}}
+  - {name: "🇺🇸 United States 148", type: vless, server: "8.47.69.0", port: 443, uuid: "53580685-9d8b-42ca-9b84-c93765d9b952", udp: true, tls: true, servername: "institutes-creativity-cards-affairs.trycloudflare.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vl-53580685", headers: {Host: "institutes-creativity-cards-affairs.trycloudflare.com"}}}
+  - {name: "🇺🇸 United States 242", type: vmess, server: "172.67.167.78", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸_美国 (20)", type: vless, server: "151.101.1.242", port: 443, uuid: "0d03e44f-f60f-41b6-8ad7-13445af164fd", udp: true, tls: true, servername: "minimize-evenness.cdn-content.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
+  - {name: "加拿大(购买账号:shop.tgaaaa.com)_7", type: vless, server: "172.64.152.19", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
+  - {name: "美国(购买账号:shop.tgaaaa.com)_33", type: vless, server: "104.16.119.58", port: 443, uuid: "e2480514-5bb7-4ca8-b8cd-727f261b3db0", udp: true, tls: true, network: grpc, grpc-opts: {grpc-service-name: "e494515feb1b2f31a3f17d429354949a574fbeee"}}
+  - {name: "🇺🇸 United States 168", type: vless, server: "172.64.146.66", port: 443, uuid: "53580685-9d8b-42ca-9b84-c93765d9b952", udp: true, tls: true, servername: "institutes-creativity-cards-affairs.trycloudflare.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vl-53580685", headers: {Host: "institutes-creativity-cards-affairs.trycloudflare.com"}}}
+  - {name: "🇺🇸 United States 232", type: vmess, server: "104.17.77.77", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸 United States 277", type: vmess, server: "104.21.91.53", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇺🇸 United States 533", type: vmess, server: "104.18.37.116", port: 8443, uuid: "60441548-b68e-43b2-8191-e3b884be4b3c", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "v2ray1.dozapp.xyz", network: ws, ws-opts: {path: "/lMnsZUN4/", headers: {Host: "v2ray1.dozapp.xyz"}}}
+  - {name: "🇨🇦_加拿大", type: vless, server: "147.182.158.54", port: 2083, uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec", udp: true, tls: true, servername: "v1n4.11676767.xyz", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/pdf/out.html", headers: {Host: "v1n4.11676767.xyz"}}}
+  - {name: "美国 (48)", type: vmess, server: "166.1.18.220", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c16.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c16.waimaojd.com"}}}
   - {name: "美国(购买账号:shop.tgaaaa.com)_30", type: vless, server: "181.36.229.212", port: 443, uuid: "4859c235-2530-4062-9a0b-ea859cbbf861", udp: true, tls: true, servername: "1.proxy2.us.ci.", network: ws, ws-opts: {path: "/?ed=2560", headers: {Host: "1.proxy2.us.ci."}}}
-  - {name: "vless-2073264143", type: vless, server: "38.145.220.193", port: 443, uuid: "07a4351f-f5c8-4739-b70a-f76c08c9c9a0", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY", short-id: "446efed1ff571486"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "美国(购买账号:shop.tgaaaa.com)_5", type: vless, server: "179.255.137.204", port: 8443, uuid: "b69cf773-da16-486e-afce-a45b94f998b3", udp: true, tls: true, servername: "senflarelink-node-xfcyh2.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "senflarelink-node-xfcyh2.pages.dev"}}}
+  - {name: "美国 (14)", type: vmess, server: "166.1.18.196", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c15.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c15.waimaojd.com"}}}
+  - {name: "🇺🇸_美国 (3)", type: vless, server: "38.47.116.125", port: 443, uuid: "8fcbb453-717d-4b29-8645-7e195c8daa26", udp: true, tls: true, servername: "xzf.wzs.cs.do", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "美国 (49)", type: vless, server: "154.9.227.100", port: 443, uuid: "fda89998-7e9a-4494-857a-cd0d00661b58", udp: true, tls: true, servername: "uk1.connectsuite.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/cdn-cgi/ws"}}
+  - {name: "美国 (36)", type: vmess, server: "91.149.239.165", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c14.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c14.waimaojd.com"}}}
   - {name: "🇨🇿_捷克", type: vless, server: "195.133.76.254", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
-  - {name: "vless-2074423975", type: vless, server: "f5c43cg.nl2.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "f5c43cg.nl2.h1clayd.click", reality-opts: {public-key: "2p1j0MkcII1A6YP0G_WBbebJLK19UByMc-1QwABiJlo", short-id: "2fb4dfb30416d611"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "76abc13840ec"}}
-  - {name: "vless-2074964667", type: vless, server: "daa46eg.nl1.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "daa46eg.nl1.h1clayd.click", reality-opts: {public-key: "LMiO1b7zVtDlfq-UTMF5kH-t7ZSpSXFZtfHyzpuaakw", short-id: "95ce98cc858148a4"}, client-fingerprint: "safari", network: grpc, grpc-opts: {grpc-service-name: "380e705f175f"}}
-  - {name: "荷兰_9D8923", type: vless, server: "e6d5a0g.nl1.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "e6d5a0g.nl1.h1clayd.click", reality-opts: {public-key: "rC0P9Nemb56CF3CeqfpFGtKWsHBiv4d_60oYXlMRUTI", short-id: "3b000ab2b01eaa42"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "2b7274e5a1b6"}}
-  - {name: "vless-2076858236", type: vless, server: "1d5c51g.nl2.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "1d5c51g.nl2.h1clayd.click", reality-opts: {public-key: "sy992XzG2BRR1GGvcgbERGR3bbX62zTv7Ldb7A40iGI", short-id: "b78f34c34de7200a"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "21ddcb1385c3"}}
-  - {name: "免费VPN：tt.vg/FJOE2Mm", type: vless, server: "13.140.156.31", port: 8443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇩🇪_德国 (2)", type: vless, server: "31.76.127.59", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
+  - {name: "法国", type: vless, server: "13.140.156.31", port: 8443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
+  - {name: "日期：12-02", type: vless, server: "68.183.72.92", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v1-24z.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "德国 (61)", type: vless, server: "faa1edg.de13.h1clayd.click", port: 443, uuid: "56eed8be-2e9d-4cc3-b07e-44eb3de95109", udp: true, tls: true, servername: "faa1edg.de13.h1clayd.click", reality-opts: {public-key: "IE35f4CTpVGZp0m_ulemR13lp6K6-Qe2bAxkj7WFzDs", short-id: "15854ed0d1f67b5f"}, client-fingerprint: "chrome", network: grpc}
   - {name: "英国(购买账号:shop.tgaaaa.com)_1", type: vless, server: "178.104.77.229", port: 8443, uuid: "b69cf773-da16-486e-afce-a45b94f998b3", udp: true, tls: true, servername: "senflarelink-node-m3bfbn.pages.dev", network: ws, ws-opts: {path: "/", headers: {Host: "senflarelink-node-m3bfbn.pages.dev"}}}
-  - {name: "🇩🇪_德国 (3)", type: vless, server: "68.183.72.92", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v1-24z.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
-  - {name: "日期：11-30", type: vless, server: "31.76.127.59", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v9-eim.pages.dev", network: ws, ws-opts: {path: "/"}}
-  - {name: "vless-2075683941", type: vless, server: "fcbda2g.ch1.h1clayd.click", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "fcbda2g.ch1.h1clayd.click", reality-opts: {public-key: "4-wFukWF_9gseyS__CzzRXpnMDXFQUVUGoMVzipFQjk", short-id: "382b3627f689eb99"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "e5095a920705"}}
-  - {name: "vless-2075683922", type: vless, server: "85d9e9g.pl17.h1clayd.shop", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "85d9e9g.pl17.h1clayd.shop", reality-opts: {public-key: "ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w", short-id: "5cbfeb6eeec6c9d0"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "df97e0be0d84"}}
-  - {name: "vless-2076314117", type: vless, server: "faa1edg.de13.h1clayd.click", port: 443, uuid: "56eed8be-2e9d-4cc3-b07e-44eb3de95109", udp: true, tls: true, servername: "faa1edg.de13.h1clayd.click", reality-opts: {public-key: "IE35f4CTpVGZp0m_ulemR13lp6K6-Qe2bAxkj7WFzDs", short-id: "15854ed0d1f67b5f"}, client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "bfd166a20fa7"}}
-  - {name: "vless-2075554077", type: vless, server: "caudal-reason.freevideochats.org", port: 443, uuid: "5259ed84-ee6e-423f-b6be-ec2371780a1d", udp: true, tls: true, servername: "www.worldoftanks.asia", reality-opts: {public-key: "6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2058981214", type: vless, server: "172.236.233.130", port: 443, uuid: "a663dc28-28dc-4f97-9665-6ac215c8e567", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "4wXbhUoSy9s9bGy9PaK18XVTTw3wXkBDjEusiMHaMB4", short-id: "53908445"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
-  - {name: "vless-2041509423", type: vless, server: "172.235.32.253", port: 443, uuid: "62fe4c8e-2620-478c-9c39-3d4e12848ff4", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA", short-id: "ac184496"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2068559882", type: vless, server: "172.236.231.45", port: 443, uuid: "4c4f7955-3b05-4795-b3b7-6c83b7f82b0f", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "M6kLOIYA9IagUu0eiplnPZFObYVzTc4GfPyEqKQnZWQ", short-id: "8353867a"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2052944090", type: vless, server: "172.235.49.52", port: 443, uuid: "ff5fc681-8548-4621-87d1-6b123db48f64", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "Md-qJgtcKVbuLuwCX8r-VZnfKq3z_3CtyPt3CRcqdQE", short-id: "270d474c"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509383", type: vless, server: "172.233.142.149", port: 443, uuid: "61e3954d-0d66-4b69-b6cd-9b4fc2352303", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "f9D1ZzG6vP1HgjCaCIutbykWkab8VEDuitwuwaeuBgY", short-id: "4206512a"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509378", type: vless, server: "172.233.139.98", port: 443, uuid: "62b5a30a-89de-4da7-b1c0-08abfad0cd1d", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "ZtWVf2gAix3etGziWVZ9apsWfWb5UOepCWQqVyIGxHI", short-id: "4d3f31a1"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-1957608718", type: vless, server: "172.236.241.130", port: 443, uuid: "21117a67-21c2-4e2a-ba8f-bc49e23b0ae8", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs", short-id: "51ecfe9e"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509425", type: vless, server: "172.233.129.179", port: 443, uuid: "8d602a84-d258-4953-8ef7-d64afff2e879", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "5UVOUoMBYxyWuF-FCbXoEt8LHFkj7iZqZOABlvyvXV8", short-id: "955c702b"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509401", type: vless, server: "172.235.40.143", port: 443, uuid: "44fd6b93-9cc5-4ca1-9c2d-77a6497eaf7c", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "JbbnGIAzXawujJHGI4QWdKMGDi01uSjyasC3VhpMMQU", short-id: "f0d46c7f"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2040006946", type: vless, server: "172.236.239.126", port: 443, uuid: "6b4861de-7316-4a5a-bc45-0cbd8bf97eab", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "SJAHlQal4h4gy7BFInw13ute3ZM49kXMWCkJj3F4tW0", short-id: "357a37e1"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509379", type: vless, server: "172.235.36.11", port: 443, uuid: "a15c47e7-0d24-4e82-a759-891d0e951a01", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "lhkyTN5zj2bK7HhMVfer5RoDz0K67YK8VyiiK8TvkEE", short-id: "afc7874d"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2074024947", type: vless, server: "172.235.53.103", port: 443, uuid: "38ae2bc6-577c-4e0a-b49c-81c44a0b4383", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "YS1T3hKkZSWZBej5I1O2s3QQ-jf5JOAY24EZbp9faX8", short-id: "60e39a7e"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509393", type: vless, server: "172.236.238.71", port: 443, uuid: "10c27b32-441b-4e73-9987-33b66298ca50", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "pdd8WbKVyeQOAGdDTzBxRGdote46rGljB7ZSuUsTAhw", short-id: "2419337b"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509380", type: vless, server: "172.233.139.212", port: 443, uuid: "b21a60ef-9042-42c8-bb13-160528ea19c6", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "bRB-Z_UOQ_sk8UFczAjrpkgKIg6cVdTNGnsyC7vAoyg", short-id: "7a87386b"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2031945724", type: vless, server: "172.239.67.142", port: 443, uuid: "b0d814b5-7232-4fe9-9ce9-e552c9abbae8", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "Knpni0SBmL6d1nGWtqmHRDsOQvQxcD2Wd0eOf2KZtgs", short-id: "ba356a45"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509422", type: vless, server: "172.236.227.60", port: 443, uuid: "3c8a110d-f04d-4f0e-9579-fd00631b8830", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "BHBzo_I0M-sChoOqTyOczYBP8l1L_dkmB6u3ijAOaGo", short-id: "664c1530"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509453", type: vless, server: "172.235.51.71", port: 443, uuid: "3c17ead6-201a-4fba-8246-6327b911a1be", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8", short-id: "4bf84b30"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509439", type: vless, server: "172.233.129.172", port: 443, uuid: "40a4b915-5e6f-4316-9bb1-e899f30608e3", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4", short-id: "5818adc3"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "🇺🇸_美国 #2", type: vless, server: "162.35.101.177", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "0592efg.us8.h1clayd.click", reality-opts: {public-key: "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk", short-id: "bd8f712209a9c283"}, client-fingerprint: "edge", network: grpc, grpc-opts: {grpc-service-name: "99f2107b03f8"}}
-  - {name: "vless-2074964735", type: vless, server: "195.206.235.36", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "daa46eg.nl1.h1clayd.click", reality-opts: {public-key: "LMiO1b7zVtDlfq-UTMF5kH-t7ZSpSXFZtfHyzpuaakw", short-id: "95ce98cc858148a4"}, client-fingerprint: "safari", network: grpc, grpc-opts: {grpc-service-name: "380e705f175f"}}
-  - {name: "vless-2075034121", type: vless, server: "79.182.70.187", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "f5c43cg.nl2.h1clayd.click", reality-opts: {public-key: "2p1j0MkcII1A6YP0G_WBbebJLK19UByMc-1QwABiJlo", short-id: "2fb4dfb30416d611"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "76abc13840ec"}}
-  - {name: "🇩🇪 德国 | DEU", type: vmess, server: "avgobeat.org", port: 443, uuid: "ee716238-0808-4db5-a6be-145dab475114", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "avgobeat.org", network: ws, ws-opts: {path: "/linkvws", headers: {Host: "avgobeat.org"}}}
-  - {name: "🇳🇱_荷兰 (5)", type: vless, server: "79.182.39.135", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
-  - {name: "vless-2075092224", type: vless, server: "193.148.253.188", port: 443, uuid: "8216b67f-d464-43d9-a8d1-d2a9e0d95c63", udp: true, tls: true, servername: "faa1edg.de13.h1clayd.click", reality-opts: {public-key: "IE35f4CTpVGZp0m_ulemR13lp6K6-Qe2bAxkj7WFzDs", short-id: "15854ed0d1f67b5f"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "bfd166a20fa7"}}
-  - {name: "🇳🇱_荷兰 (8)", type: vless, server: "fr-free.fastestrelay.com", port: 443, uuid: "43BCAE0A-10A6-4003-8615-BD510F4215BA", udp: true, tls: true, servername: "fr-free.fastestrelay.com", client-fingerprint: "random", network: ws, ws-opts: {path: "/700gvl-us-free"}}
-  - {name: "vless-2074964649", type: vless, server: "153.56.231.163", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "3501c7g.nl22.h1clayd.shop", reality-opts: {public-key: "TwDpt_IUMa1QNFR89rBJq9Ky90fY856EH5pjVVpAgCk", short-id: "ba21e90c0b8bd155"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "c9829b06465a"}}
-  - {name: "vless-2076208499", type: vless, server: "153.56.229.45", port: 443, uuid: "0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e", udp: true, tls: true, servername: "3c40f5g.ch1.h1clayd.click", reality-opts: {public-key: "nm5NFxDlm2Z_nKCKnoPBvwQO3fbsue5etHncamPdCCQ", short-id: "414f4cc0a95d0268"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "fdb2cb9b4c58"}}
-  - {name: "🇸🇨_塞舌尔 (26)", type: vless, server: "196.196.149.80", port: 443, uuid: "4201786b-d99b-4147-a5f0-20d47acddb81", udp: true, tls: true, servername: "b3cd32g.es1.h1clayd.click", reality-opts: {public-key: "7efBhLzPwoTtEC1GlukCdiTllobUfa2_XuAKNSLJx30", short-id: "e7cffac9f8cfb434"}, client-fingerprint: "firefox", network: grpc}
-  - {name: "vless-2076208469", type: vless, server: "77.221.157.212", port: 443, uuid: "21b483a0-7463-48a5-b586-b45c75746bfe", udp: true, tls: true, servername: "83c007g.pl11.h1clayd.shop", reality-opts: {public-key: "zA8z62urSurIRsh3UtYmeW-bX4SmImdykUFneWKuyz0", short-id: "dc11a059ba234989"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "77f4fa69a23e"}}
-  - {name: "vless-2076208519", type: vless, server: "45.86.158.248", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "85d9e9g.pl17.h1clayd.shop", reality-opts: {public-key: "ZT7jFrVK18lKfTYBoht7frfoK66Uqbt1Venu9wgLn1w", short-id: "5cbfeb6eeec6c9d0"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "df97e0be0d84"}}
-  - {name: "vless-2076208468", type: vless, server: "194.87.45.35", port: 443, uuid: "7937f0f7-a291-4947-82fc-8b2a8e279667", udp: true, tls: true, servername: "4ad17eg.es17.h1clayd.shop", reality-opts: {public-key: "ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY", short-id: "4861a62f39181e33"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "7232d6f110bc"}}
-  - {name: "🇷🇺_俄罗斯 (2)", type: vless, server: "sienna.merlano.monster", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "sienna.merlano.monster", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de4/stream", headers: {Host: "sienna.merlano.monster"}}}
-  - {name: "🇷🇺_俄罗斯 (15)", type: vless, server: "woodgrain.filnex.baby", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "larchbank.elvano.website", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de2/stream", headers: {Host: "woodgrain.filnex.baby"}}}
-  - {name: "🇷🇺_俄罗斯 (2) #2", type: vless, server: "mintleaf.moltex.click", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "mintleaf.moltex.click", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de4/stream", headers: {Host: "mintleaf.moltex.click"}}}
-  - {name: "🇷🇺_俄罗斯 (4) #2", type: vless, server: "cobblestone.merlano.monster", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "cobblestone.merlano.monster", network: grpc, grpc-opts: {grpc-service-name: "glush.de5.v1"}}
-  - {name: "🇷🇺_俄罗斯 (5)", type: vless, server: "sandstone.gerqix.online", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "sandstone.gerqix.online", client-fingerprint: "firefox", alpn: ["h2"], network: grpc, grpc-opts: {grpc-service-name: "glush.de6.v1"}}
-  - {name: "🇩🇪_德国 (6)", type: vless, server: "153.56.231.73", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "717252g.nl8.h1clayd.click", reality-opts: {public-key: "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU", short-id: "d3bd772514c87d28"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "204adda7e3da"}}
-  - {name: "🇷🇺 俄罗斯 03", type: vless, server: "xssite.webredirect.org", port: 443, uuid: "c90395e6-2140-47ad-a54d-9b166729d3ef", udp: true, tls: true, servername: "xssite.webredirect.org", client-fingerprint: "random", network: grpc, grpc-opts: {grpc-service-name: "grpc-ru"}}
-  - {name: "vless-2074403962", type: vless, server: "xsru1.ddnsfree.com", port: 443, uuid: "c90395e6-2140-47ad-a54d-9b166729d3ef", udp: true, tls: true, servername: "xsru1.ddnsfree.com", client-fingerprint: "edge", network: grpc, grpc-opts: {grpc-service-name: "grpc-ru"}}
-  - {name: "🇷🇺_俄罗斯 (13)", type: vless, server: "bookend.filnex.baby", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "ferncrest.gerqix.online", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de1/stream", headers: {Host: "bookend.filnex.baby"}}}
-  - {name: "🇷🇺_俄罗斯 (14)", type: vless, server: "harbor.gerqix.online", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "moorhen.gerqix.online", network: ws, ws-opts: {path: "/api/de1/stream", headers: {Host: "harbor.gerqix.online"}}}
-  - {name: "vless-2041509409", type: vless, server: "172.237.14.205", port: 443, uuid: "4796e022-f377-4a97-bc03-fbf525d7913c", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "dllB1KTn7oiEqa6OlmZl-j2kF5GN9bAQeoBinYV2cUQ", short-id: "da26e5a2"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2050889348", type: vless, server: "139.162.91.247", port: 443, uuid: "8cfdacf8-e781-42f0-9872-8d1d22469de5", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "_gFFckW3h8hFfllawgec9U2PDBeLJeCK_Jgk1S5tgC8", short-id: "536d7739"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "🇷🇺_俄罗斯 (22)", type: vless, server: "vps3.nemnogogo.com", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
-  - {name: "vless-2041509452", type: vless, server: "139.162.91.224", port: 443, uuid: "ff3038b1-a2f5-428f-89cd-5d5e4efba8e7", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "wmbc3kcjbG9-A9Fi7zaHuRVPH7A7UQkKNNvqyqJtMEk", short-id: "e5b03494"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509417", type: vless, server: "172.238.18.103", port: 443, uuid: "f4a4498a-c02f-4862-93ae-8f495c9cd2c0", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "BDt3yJpYIovC6b1iJF2h8qH4LfQAoSC0u3iVa0cFeSM", short-id: "6ff775ae"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509442", type: vless, server: "172.104.86.181", port: 443, uuid: "010431f3-04f6-4404-a801-b93bf2e3c2b2", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "ujYDprigWFLxcj4BtitDNa-hoPjIbpSzrnEcqp3cgjk", short-id: "c8559ca1"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2036328860", type: vless, server: "172.105.216.21", port: 443, uuid: "76f1ce49-bcea-4680-b9ef-16592269445b", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "Mjv5qe_CrvfHdVwgtyqYbqPesZ-1oko2XYg3dguzvxg", short-id: "c29f9af4"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws"}}
-  - {name: "vless-2041509402", type: vless, server: "139.162.101.74", port: 443, uuid: "1e709d98-d4c3-45c1-bdcc-4268cf83eff8", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "jd8UNLpim43LVV-iEzIXlUgTVuvi9Pf7E0kgQb3o0CI", short-id: "7e1e09f4"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509454", type: vless, server: "139.162.91.232", port: 443, uuid: "ea2e7ce8-60c3-4fab-945c-6ae3e0066c3b", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "bApi9lB94L-fIb5WoLVR_0WPknU6tICCFoiiWgD_73c", short-id: "dee2fdee"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2073631587", type: vless, server: "139.162.91.228", port: 443, uuid: "911dce8c-a2d7-4267-acb4-1dec7cc360c4", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "s73obybmPs4rzBkigf3zyIwAJWbRUnhPk3m6keetT3c", short-id: "d1244137"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509420", type: vless, server: "139.162.91.137", port: 443, uuid: "5e6575a1-459c-4077-ac3d-92dea966ad7c", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw", short-id: "0c0c806b"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509403", type: vless, server: "172.104.105.212", port: 443, uuid: "e8212bb6-b962-4c68-83e6-c2dbc81829a0", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "kiBL725AePA3-FPNDKwUgMrolmGl_P8YBRAwFj-_yzM", short-id: "cdfc4883"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509429", type: vless, server: "172.105.197.24", port: 443, uuid: "81f4e114-5a60-41b5-9038-8d742380c84f", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms", short-id: "772bef67"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2071499544", type: vless, server: "172.237.27.143", port: 443, uuid: "f17019c8-b994-4913-b6f6-a443786349c9", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "9CQoJIcxVVzF6ByYdoWAV80kjWNwsoyv_3Sii1bc-UI", short-id: "27bb3638"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509408", type: vless, server: "139.162.91.200", port: 443, uuid: "847bdd83-9e2f-4708-81ed-729a2ca6eeec", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "-g20lzrrmgQb5wbq0vJ2OkZo_-j4KcFq_JDGVp5n_TQ", short-id: "7bae4b22"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2072560859", type: vless, server: "172.237.14.142", port: 443, uuid: "323aa578-bddb-47ed-bdb6-5650ade5825c", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "UPeN2wAl3WQKsj-IchFF-81OnbhP1FQJ0EtcBFQn0Ak", short-id: "6093f81a"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2069911775", type: vless, server: "139.162.91.182", port: 443, uuid: "b4ec7f6b-b41e-4018-9f76-19204e138db9", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU", short-id: "db1a5f5e"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509443", type: vless, server: "172.105.212.91", port: 443, uuid: "1f08d52f-126e-46e3-929a-4b6a58e21168", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "jb8kqeM_3z0NW3huxWLD0ma2eUCFRsiwapF9I_O3Ei8", short-id: "17676229"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "vless-2041509435", type: vless, server: "172.105.203.15", port: 443, uuid: "c8c9b995-b4b9-4915-9c7d-dee94aa733ba", udp: true, tls: true, servername: "itunes.apple.com", reality-opts: {public-key: "HyAx05nhCz5mXxVxWXU1TrWRKdpYE0MHF4-V-LtyhTA", short-id: "0784b134"}, client-fingerprint: "chrome", network: ws, ws-opts: {path: "/ws", headers: {Host: "itunes.apple.com"}}}
-  - {name: "🇸🇨_塞舌尔 (28)", type: vless, server: "196.245.52.178", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
-  - {name: "🇸🇨_塞舌尔 (29)", type: vless, server: "196.245.52.183", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
-  - {name: "vless-2075767055", type: vless, server: "176.126.122.236", port: 443, uuid: "2bd55067-7c40-4a41-b57f-f6ce2bd9421c", udp: true, tls: true, servername: "www.worldoftanks.com", reality-opts: {public-key: "6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1965778574", type: vless, server: "185.95.231.156", port: 443, uuid: "1f8cf47a-b66a-4916-979f-26edfcf44eea", udp: true, tls: true, servername: "www.apple.com", reality-opts: {public-key: "8eXftARun6KH38UZhuqIfPR1VF2DLS9RMBZEnF5k6To", short-id: "a3a578ab"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074470058", type: vless, server: "162.35.173.194", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "e293c7t.us3.h1clayd.click", reality-opts: {public-key: "cEapNjAtrnPz_dCSziCJVvXJf2Mq_FtY5UabpQFmI0w", short-id: "449f801b009f33f4"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1853964731", type: vless, server: "169.40.42.202", port: 443, uuid: "d65cc14c-f53f-4fe2-b262-97856601319c", udp: true, tls: true, servername: "yahoo.com", reality-opts: {public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg", short-id: "c39cc7310a"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2055169589", type: vless, server: "169.40.42.74", port: 443, uuid: "d65cc14c-f53f-4fe2-b262-97856601319c", udp: true, tls: true, servername: "yahoo.com", reality-opts: {public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg", short-id: "c39cc7310a"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2020386269", type: vless, server: "45.144.112.55", port: 443, uuid: "d65cc14c-f53f-4fe2-b262-97856601319c", udp: true, tls: true, servername: "yahoo.com", reality-opts: {public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg", short-id: "c39cc7310a"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1876912360", type: vless, server: "169.40.42.229", port: 443, uuid: "d65cc14c-f53f-4fe2-b262-97856601319c", udp: true, tls: true, servername: "yahoo.com", reality-opts: {public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg", short-id: "c39cc7310a"}, client-fingerprint: "ios", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1855707095", type: vless, server: "169.40.42.231", port: 443, uuid: "d65cc14c-f53f-4fe2-b262-97856601319c", udp: true, tls: true, servername: "yahoo.com", reality-opts: {public-key: "e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg", short-id: "c39cc7310a"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074696696", type: vless, server: "66.70.179.198", port: 2053, uuid: "54e63e71-e69e-4955-ad51-20b8dcb23587", udp: true, tls: true, servername: "www.google.com", reality-opts: {public-key: "M4KMy1H25lBtgDaONRFg-p9bdDieF8a_8EruTljF5yU", short-id: "d9706edfd06bbdd1"}, client-fingerprint: "chrome", network: tcp}
-  - {name: "vless-2075034141", type: vless, server: "198.44.36.240", port: 443, uuid: "b8313816-3f2a-4b25-9b4c-8a7d5e2c1f90", udp: true, tls: true, servername: "www.openssl.org", reality-opts: {public-key: "Y2SUCiQ1A_8rRNr922vBfXLghaFmjbnWGZcMXoSKKFo", short-id: "6ba85179e30d4fc2"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074092918", type: vless, server: "18.144.176.31", port: 443, uuid: "8251213a-d8d8-4386-990e-eb278943292d", udp: true, tls: true, servername: "www.amd.com", reality-opts: {public-key: "fAOK1d0KeJUrQI3bhryt--RaNRETe4Zlv0HBMPovF1o", short-id: "99d2b87fbd"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇺🇸_美国 (13)", type: vless, server: "38.47.116.125", port: 443, uuid: "8fcbb453-717d-4b29-8645-7e195c8daa26", udp: true, tls: true, servername: "xzf.wzs.cs.do", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
-  - {name: "vless-1959774563", type: vless, server: "199.7.140.201", port: 443, uuid: "a52ac672-0f5f-4070-b8fd-6b5685fc8004", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "LRAkgKlj5BPtVAGEIZfO5LvDZ5Eg91X0CBKIYhBC1jE"}, client-fingerprint: "firefox", network: tcp}
-  - {name: "未知 VMESS-15 | free-nodes", type: vmess, server: "194.58.44.106", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c13.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c13.waimaojd.com"}}}
-  - {name: "vless-2074130309", type: vless, server: "82.118.19.153", port: 443, uuid: "adcaa148-7c66-4282-a81a-99ec8afa029d", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "Tiuy8om5Lk0pWL95-8LaFFTwH0vbURVMoOkaW9xGaiE", short-id: "670ed9f350bd8ee0"}, client-fingerprint: "random", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074370447", type: vless, server: "51.77.217.70", port: 2053, uuid: "d4ff3428-d624-4ce6-837a-713b14d3841d", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "ekzDelSQeyL_mkDLybS2AbFV4Iw5zA632HfEmAUnSHA", short-id: "a20cbc598110b179"}, client-fingerprint: "firefox", network: tcp}
-  - {name: "🇳🇱_荷兰 (16)", type: vless, server: "167.17.70.66", port: 443, uuid: "364D2D52-E61E-4E52-80EC-2BC6BDF15349", udp: true, tls: true, servername: "fr-free.fastestrelay.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/700gvl"}}
-  - {name: "vless-2066778688", type: vless, server: "57.131.38.163", port: 2053, uuid: "06184d34-c8c0-403b-9df7-f5cbd865650f", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "r0dikfj3S7_pyyxCvciNVDIlCHhM3JUgWbqCOOeAIVI", short-id: "26add55edd7d1e11"}, client-fingerprint: "chrome", network: tcp}
-  - {name: "vless-2074964694", type: vless, server: "2.27.244.54", port: 443, uuid: "0bd8c571-79e9-413a-8d82-e59ee8654834", udp: true, tls: true, servername: "pl4.mediacorp.fyi", client-fingerprint: "edge", network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
-  - {name: "vless-2074031038", type: vless, server: "45.90.59.15", port: 443, uuid: "3950b45e-740d-4dca-ac95-505ec8534592", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "P7S4UPFlQbmiBr4txyy8NZIMTrmO3UdxyH16WBU-YzY", short-id: "19253fae84102271"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2075050852", type: vless, server: "82.118.16.189", port: 443, uuid: "29f178f7-f96f-46ba-8fc0-bbcd690ba788", udp: true, tls: true, servername: "www.cloudflare.com", reality-opts: {public-key: "zmo2VkZkfjh2kWjaRghXUs39ImQo87LmPhjvzbX3yB4", short-id: "1e9a49dd374c1191"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074963820", type: vless, server: "159.194.197.39", port: 8443, uuid: "f292f543-0e0c-4e36-9b38-970c50dac445", udp: true, tls: true, servername: "v17.bebebera.globalinetforallalwaysandneverbanyoubelieveme.com", client-fingerprint: "ios", network: grpc, grpc-opts: {grpc-service-name: "v17-bebebera-globalinetforallalwaysandneverbanyoubelieveme-com"}}
-  - {name: "vless-2074470057", type: vless, server: "194.156.117.6", port: 443, uuid: "5c22376c-beb2-441d-a5b6-cc91e996af49", udp: true, tls: true, servername: "v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com", client-fingerprint: "ios", alpn: ["h2", "http/1.1"], network: grpc, grpc-opts: {grpc-service-name: "v-bebebebe-globalinetforallalwaysandneverbanyoubelieveme-com"}}
-  - {name: "vless-2010877152", type: vless, server: "201.24.116.192", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
-  - {name: "vless-2074357777", type: vless, server: "201.24.122.43", port: 443, uuid: "d67f39d6-0838-029a-b945-bbae3335e332", udp: true, tls: true, servername: "gr.convexia.net", client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "grpc"}}
-  - {name: "🇷🇺_俄罗斯", type: vless, server: "72.56.1.44", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "larchbank.elvano.website", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de2/stream", headers: {Host: "woodgrain.filnex.baby"}}}
-  - {name: "🇨🇾_塞浦路斯", type: vless, server: "213.111.177.107", port: 443, uuid: "a1de0630-5786-48a0-84f6-dc6f2de10d6d", udp: true, tls: true, servername: "vlso5.1d.mom", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/socks5=888:888@hkip.1d.mom:1080", headers: {Host: "vlso5.1d.mom"}}}
-  - {name: "🇷🇺 俄罗斯 06", type: vless, server: "201.34.129.176", port: 443, uuid: "e5a80650-1c87-42c8-b10b-688475d05b84", udp: true, tls: true, servername: "v3.tiraru.globalinetforallalwaysandneverbanyoubelieveme.com", client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "v3-tiraru-globalinetforallalwaysandneverbanyoubelieveme-com"}}
-  - {name: "🇷🇺_俄罗斯 (3)", type: vless, server: "72.56.238.135", port: 443, uuid: "749b1c56-e658-4bf5-94bd-5c3286a4aed1", udp: true, tls: true, servername: "ferncrest.gerqix.online", client-fingerprint: "firefox", alpn: ["http/1.1"], network: ws, ws-opts: {path: "/api/de1/stream", headers: {Host: "bookend.filnex.baby"}}}
-  - {name: "vless-2021732117", type: vless, server: "200.169.179.233", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
-  - {name: "vless-2052941612", type: vless, server: "201.51.12.98", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", client-fingerprint: "chrome", alpn: ["h2"], network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
-  - {name: "vless-2075698670", type: vless, server: "147.45.175.81", port: 443, uuid: "c90395e6-2140-47ad-a54d-9b166729d3ef", udp: true, tls: true, servername: "xssite.webredirect.org", client-fingerprint: "safari", network: grpc, grpc-opts: {grpc-service-name: "grpc-ru"}}
-  - {name: "🇲🇩_摩尔多瓦", type: vless, server: "185.153.198.86", port: 443, uuid: "a1de0630-5786-48a0-84f6-dc6f2de10d6d", udp: true, tls: true, servername: "vlso5.1d.mom", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/socks5=888:888@hkip.1d.mom:1080", headers: {Host: "vlso5.1d.mom"}}}
-  - {name: "日本(购买账号:shop.tgaaaa.com)_87", type: vless, server: "107.191.53.86", port: 4798, uuid: "16a5e4f6-246f-406d-9787-1b5686a97cbc", udp: true, tls: true, servername: "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev", network: ws, ws-opts: {path: "/@marisa_kristi", headers: {Host: "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"}}}
-  - {name: "新加坡(购买账号:shop.tgaaaa.com)_2", type: vless, server: "43.170.8.95", port: 443, uuid: "4e4f1f70-5e56-4a76-bb9d-db087f4690c4", udp: true, tls: true, servername: "jp3.yohototo.top", network: ws, ws-opts: {path: "/tyxyws", headers: {Host: "jp3.yohototo.top"}}}
-  - {name: "vless-2074404358", type: vless, server: "45.80.69.225", port: 443, uuid: "3710fcb0-c186-48dc-a75f-08b39a50579a", udp: true, tls: true, servername: "v3.bebepf.globalinetforallalwaysandneverbanyoubelieveme.com", network: grpc, grpc-opts: {grpc-service-name: "v3-bebepf-globalinetforallalwaysandneverbanyoubelieveme-com"}}
-  - {name: "vless-2074447931", type: vless, server: "ac08d6g.nl9.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "ac08d6g.nl9.h1clayd.click", reality-opts: {public-key: "kGlpQIMjtHkUMv1D1uTNrupwZaPphFWMthH_jdlR3SQ", short-id: "203d76e52ac3e4d8"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "08d7df2d29ab"}}
-  - {name: "vless-2076773084", type: vless, server: "india.fastdbn.com", port: 8443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "ftp.debian.org", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "qq", network: grpc, grpc-opts: {grpc-service-name: "ftp.debian.org"}}
-  - {name: "vless-2075683998", type: vless, server: "4ad17eg.es17.h1clayd.shop", port: 443, uuid: "7937f0f7-a291-4947-82fc-8b2a8e279667", udp: true, tls: true, servername: "4ad17eg.es17.h1clayd.shop", reality-opts: {public-key: "ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY", short-id: "4861a62f39181e33"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "7232d6f110bc"}}
-  - {name: "vless-2076194606", type: vless, server: "738b1cg.us3.h1clayd.click", port: 443, uuid: "0147d4ec-1a04-49f5-b4d2-b8ef2f58eb6e", udp: true, tls: true, servername: "738b1cg.us3.h1clayd.click", reality-opts: {public-key: "QmAdh7ok_wJ4Krv6l5oBDmwaGKCA8eAfwOJcDaogsUg", short-id: "e7c7a3dd342c6a16"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "73b25db5ebfc"}}
-  - {name: "🇫🇷 法国 06", type: vless, server: "ov-france1.09vpn.com", port: 80, uuid: "25f86cb1-2140-4085-abcb-c3a0ea7a4be0", udp: true, tls: true, servername: "ov-france1.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "ov-france1.09vpn.com"}}}
-  - {name: "🇺🇸_美国 (12)", type: vless, server: "edge.bookmai.com", port: 443, uuid: "b9bfa54d-bc44-4592-a6d6-89a9665d286f", udp: true, tls: true, servername: "mother-earth.fyi", reality-opts: {public-key: "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇳🇱 荷兰 14", type: vless, server: "sc-thenetherlands2.09vpn.com", port: 80, uuid: "e73df646-1f62-41bf-8c50-653497d603d0", udp: true, tls: true, servername: "SC-TheNetherlands2.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "SC-TheNetherlands2.09vpn.com"}}}
-  - {name: "🇳🇱_荷兰 (12)", type: vless, server: "static.craveo.buzz", port: 443, uuid: "9c69546a-e435-4037-bc63-f9e5829a8be3", udp: true, tls: true, servername: "static.craveo.buzz", reality-opts: {public-key: "BEjAEAl6JXlv07JdKxakyb25Z2gCfTBTsOG3JQ6L6iA", short-id: "48a9bac65754a80d"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇳🇱_荷兰 (13)", type: vless, server: "static.lormit.digital", port: 443, uuid: "9c69546a-e435-4037-bc63-f9e5829a8be3", udp: true, tls: true, servername: "static.lormit.digital", reality-opts: {public-key: "k_DjUz2cP6QGuDVwyvTrk3QTuJVntXCPjxJmO-UZchI", short-id: "9f07e56cfce2b9a3"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074964583", type: vless, server: "31b300t.nl18.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "31b300t.nl18.h1clayd.click", reality-opts: {public-key: "KL_OXi6x4KXO7T4xJGhA83SJtXyWXIbskbuGpIcefWY", short-id: "6a9539c48b9dbf87"}, client-fingerprint: "ios", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1879638648", type: vless, server: "free-amsterdam-node-1.cloudwidecdn.com", port: 443, uuid: "44ae52b9-76fc-444d-8e43-186b4384b80a", udp: true, tls: true, servername: "www.apple.com", reality-opts: {public-key: "PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU", short-id: "1d86d17709852910"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", alpn: ["h2", "http/1.1"], network: tcp}
-  - {name: "vless-2074279533", type: vless, server: "lesson67.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson67.schoolpizorbz.xyz", reality-opts: {public-key: "I935dNNphFajETA83ynOilN61A0RRgzoZFF-6pZSu3Q", short-id: "afd0d3b703f1ed70"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇩🇪_德国 (5)", type: vless, server: "6bf329t.nl22.h1clayd.shop", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "6bf329t.nl22.h1clayd.shop", reality-opts: {public-key: "p35RUaaaItuoyNiCrLpGeStBUpEJMSiZ2AajdfhhmiM", short-id: "92aee92130b46fe2"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-1827152847", type: vless, server: "152.228.139.33", port: 51671, uuid: "75cc7568-abb0-46a8-88be-8137d3c647d4", udp: true, tls: true, servername: "www.sony.com", reality-opts: {public-key: "-5PowNUY37Pi01YKO9fjRTrum1m_9n6XauaPDpmOJzU", short-id: "2fed44d8c59f7e71"}, client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "grpc_common3"}}
-  - {name: "vless-2074021798", type: vless, server: "lesson15.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson15.schoolpizorbz.xyz", reality-opts: {public-key: "Wpmzv6fsZD7Lgbxtad3Of-XEl6T2qnjq_GDLCh6eOAg", short-id: "4e1a1a1c3d18869e"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "西班牙_1839E0", type: vless, server: "c12d96t.es7.h1clayd.click", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "c12d96t.es7.h1clayd.click", reality-opts: {public-key: "9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w", short-id: "81aa48dc17a132ee"}, client-fingerprint: "firefox", network: tcp}
-  - {name: "vless-2074106982", type: vless, server: "lesson1.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson1.schoolpizorbz.xyz", reality-opts: {public-key: "AdOl7XVxVk4Yb_tBxjrG-FP5elV_V2MeI_6WVC4H41s", short-id: "d14566fcec627162"}, client-fingerprint: "random", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074094659", type: vless, server: "lesson2.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson2.schoolpizorbz.xyz", reality-opts: {public-key: "S8sWDQftwzUiNredawkRmbDxar70w2uX3y1EJISvQBo", short-id: "fd417540c0fab072"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2073990088", type: vless, server: "lesson14.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson14.schoolpizorbz.xyz", reality-opts: {public-key: "G465rpA3czwxSTrjkcl0KK6HohO5G8do2MxjcRbULSA", short-id: "d52f9a703c9bf2d9"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074142943", type: vless, server: "lesson3.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson3.schoolpizorbz.xyz", reality-opts: {public-key: "U67AbvM_nYpujvh-oLUAr1uBWOCiAMc_gQ6kcI7Lw1M", short-id: "fda0df7561508080"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074061382", type: vless, server: "lesson4.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson4.schoolpizorbz.xyz", reality-opts: {public-key: "EUuZAVtneL8O7MgjETmHvOyInaxqJu2RD6hiFQdDPwk", short-id: "0df067145606c0b0"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074021753", type: vless, server: "lesson7.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson7.schoolpizorbz.xyz", reality-opts: {public-key: "GOhYUjECeb39wHy3zMCWD60tuP2cV3cbONurnmo5TQE", short-id: "2e3656d5425ca623"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "瑞士_587C28", type: vless, server: "izhevsk.autorazbor.org", port: 443, uuid: "9210aa8d-dd42-41c3-b7ca-e03828bd1760", udp: true, tls: true, servername: "izhevsk.autorazbor.org", reality-opts: {public-key: "XNfikFybWtjJjWU7-QBGrr-D9YUW0uSK_sR7mDDUmRU", short-id: "6ba85179"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074142942", type: vless, server: "0d0f87t.pl9.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "0d0f87t.pl9.h1clayd.click", reality-opts: {public-key: "57eW6nb0tDjR7IdxW689ovrBwKDjOsy7aXjYA4RdNWU", short-id: "9735c9b8cc6b0277"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "🇺🇸_美国 (18)", type: vless, server: "latvia-1.shared-download.vip", port: 443, uuid: "24073efa-b561-4a0f-bc4c-7ef4e73f641c", udp: true, tls: true, servername: "latvia-1.shared-download.vip", reality-opts: {public-key: "bSfla4Qez7GP30g4u1kcEuucP8xNNng19uGPAefRXHQ", short-id: "6ba85179e30d4fc2"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074412630", type: vless, server: "lesson11.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson11.schoolpizorbz.xyz", reality-opts: {public-key: "bkgMxOi6NnagiY8Cc8PzW9skQSk9LDKmFtjGfqrlXHE", short-id: "a16c828fc2b70207"}, client-fingerprint: "safari", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074060332", type: vless, server: "lesson13.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson13.schoolpizorbz.xyz", reality-opts: {public-key: "luf3doVXhkblZF7R3E5m1hc_e6dYmEn2rrgoGBvQaEU", short-id: "68bf8009e520f8da"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074412619", type: vless, server: "lesson9.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson9.schoolpizorbz.xyz", reality-opts: {public-key: "LkXRut71yrHguNpmKfCrLITrAxk7amJiI2npZ4jRYx8", short-id: "06df4d3e93672c24"}, client-fingerprint: "safari", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074095830", type: vless, server: "lesson5.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson5.schoolpizorbz.xyz", reality-opts: {public-key: "hkbj7k2VDqVjrwQLXhoWIgjUwGOKFJ9Y1gdCv2YGQik", short-id: "190004e1840538bf"}, client-fingerprint: "ios", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "vless-2074412662", type: vless, server: "lesson10.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson10.schoolpizorbz.xyz", reality-opts: {public-key: "IL8J51YZ8vzSpHXhvBNQUnACZjGKuSYLIDPLH5tZ4BA", short-id: "c9899c71959d69e4"}, client-fingerprint: "ios", flow: "xtls-rprx-vision", network: tcp}
-  - {name: "荷兰_445640", type: vless, server: "196.242.10.38", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
-  - {name: "🇭🇰_香港 (6)", type: vmess, server: "bYWXdhIRqKJj8XAZ.v.3dns.vip", port: 443, uuid: "234a80412b4d44a3a8d8523cbfd58dc4", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "bYWXdhIRqKJj8XAZ.v.3dns.vip", network: ws, ws-opts: {path: "/ws-vmess", headers: {Host: "bYWXdhIRqKJj8XAZ.v.3dns.vip"}}}
-  - {name: "vless-2076773083", type: vless, server: "187.127.191.9", port: 8443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "ftp.debian.org", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "qq", network: grpc, grpc-opts: {grpc-service-name: "ftp.debian.org"}}
+  - {name: "每天更新，请加电报群防止失联", type: vless, server: "109.237.97.238", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v5-4b5.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "爱沙尼亚", type: vless, server: "15b171g.nl7.h1clayd.click", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "🇦🇹_奥地利", type: vless, server: "185.175.58.196", port: 443, uuid: "bf14dc50-e9f2-49fd-8642-620446edeafb", udp: true, tls: true, servername: "v5-4b5.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "🇸🇨_塞舌尔 (4)", type: vless, server: "3eee18g.es7.h1clayd.click", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "3eee18g.es7.h1clayd.click", reality-opts: {public-key: "ZMBsIiSpbCxqFqLF0mQoU6biVUEt4VSBF27yNqGj6CM", short-id: "bcdf2f17d7371e1c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "014330a0bc49"}}
+  - {name: "美国 (10)", type: vless, server: "support.zoom.us", port: 80, uuid: "5b551a75-d320-4233-88f8-c46dc496eecc", udp: true, tls: true, servername: "highspeed.sahanwickramasinghe.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "highspeed.sahanwickramasinghe.com"}}}
+  - {name: "🇺🇸_美国 (11)", type: vless, server: "3h-unitedstates1.09vpn.com", port: 80, uuid: "18cf8db1-9f86-43f7-baa0-382efb7f2dfa", udp: true, tls: true, servername: "3h-unitedstates1.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "3h-unitedstates1.09vpn.com"}}}
+  - {name: "🇺🇸_美国 (6)", type: vless, server: "e293c7t.us3.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "e293c7t.us3.h1clayd.click", reality-opts: {public-key: "cEapNjAtrnPz_dCSziCJVvXJf2Mq_FtY5UabpQFmI0w", short-id: "449f801b009f33f4"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇳🇱_荷兰 (9)", type: vless, server: "fr-free.fastestrelay.com", port: 443, uuid: "364D2D52-E61E-4E52-80EC-2BC6BDF15349", udp: true, tls: true, servername: "fr-free.fastestrelay.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/700gvl"}}
+  - {name: "德国 (54)", type: vless, server: "193.148.253.188", port: 443, uuid: "8216b67f-d464-43d9-a8d1-d2a9e0d95c63", udp: true, tls: true, servername: "faa1edg.de13.h1clayd.click", reality-opts: {public-key: "IE35f4CTpVGZp0m_ulemR13lp6K6-Qe2bAxkj7WFzDs", short-id: "15854ed0d1f67b5f"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "🇳🇱_荷兰", type: vless, server: "171.22.183.156", port: 443, uuid: "09cf3270-bf1a-42fd-b70b-4b41a6ca25a3", udp: true, tls: true, servername: "nl1.jetservaki.fit", reality-opts: {public-key: "qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg", short-id: "884b938083b628d2"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "grpc"}}
+  - {name: "美国 (18)", type: vless, server: "leviko-us4488.shopingggg.ir", port: 2083, uuid: "e0416caa-dc0b-4a92-adc2-7bf8ad2e6ee9", udp: true, tls: true, servername: "onecloudstream.com", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/vless-ws"}}
+  - {name: "荷兰 (6)", type: vless, server: "79.182.39.135", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
+  - {name: "荷兰 (2)", type: vless, server: "13.141.36.10", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
+  - {name: "荷兰 (35)", type: vless, server: "195.206.235.139", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "717252g.nl8.h1clayd.click", reality-opts: {public-key: "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU", short-id: "d3bd772514c87d28"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "🇳🇱_荷兰 (6)", type: vless, server: "13.141.37.66", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "1d5c51g.nl2.h1clayd.click", reality-opts: {public-key: "sy992XzG2BRR1GGvcgbERGR3bbX62zTv7Ldb7A40iGI", short-id: "b78f34c34de7200a"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "21ddcb1385c3"}}
+  - {name: "荷兰 (34)", type: vless, server: "9.247.54.228", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "717252g.nl8.h1clayd.click", reality-opts: {public-key: "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU", short-id: "d3bd772514c87d28"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "美国 (13)", type: vless, server: "leviko-us2619.shopingggg.ir", port: 2083, uuid: "c514a68a-3386-44ff-a2fe-ace2de9fb204", udp: true, tls: true, servername: "onecloudstream.com", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/vless-ws"}}
+  - {name: "塞舌尔 (33)", type: vless, server: "leviko-de5219.shopingggg.ir", port: 443, uuid: "a184841a-15ac-49c1-a8b2-43a3867cd202", udp: true, tls: true, servername: "de.omgcloud.ru", client-fingerprint: "firefox", network: grpc}
+  - {name: "荷兰 (36)", type: vless, server: "164.37.224.246", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "717252g.nl8.h1clayd.click", reality-opts: {public-key: "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU", short-id: "d3bd772514c87d28"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "🇷🇴_罗马尼亚", type: vless, server: "103.76.130.155", port: 443, uuid: "09cf3270-bf1a-42fd-b70b-4b41a6ca25a3", udp: true, tls: true, servername: "ge1.jetservaki.fit", reality-opts: {public-key: "qYmjDdoe-W9e55-Rs6u_G4HCHMk31G_qj0t1Q4_BcUg", short-id: "884b938083b628d2"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "grpc"}}
+  - {name: "塞舌尔 (22)", type: vless, server: "196.196.149.80", port: 443, uuid: "4201786b-d99b-4147-a5f0-20d47acddb81", udp: true, tls: true, servername: "b3cd32g.es1.h1clayd.click", reality-opts: {public-key: "7efBhLzPwoTtEC1GlukCdiTllobUfa2_XuAKNSLJx30", short-id: "e7cffac9f8cfb434"}, client-fingerprint: "firefox", network: grpc}
+  - {name: "🇸🇪_瑞典", type: vless, server: "proxyip.se.cmliussss.net", port: 443, uuid: "bedea47f-393b-4064-a80d-443ffb1b4e10", udp: true, tls: true, servername: "weikeduo.dpdns.org", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "俄罗斯", type: vless, server: "vps3.nemnogogo.com", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
+  - {name: "🇸🇨_塞舌尔 (19)", type: vless, server: "196.245.52.178", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "chrome", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
+  - {name: "🇷🇺_俄罗斯 (2)", type: vless, server: "xssite.webredirect.org", port: 443, uuid: "c90395e6-2140-47ad-a54d-9b166729d3ef", udp: true, tls: true, servername: "xssite.webredirect.org", client-fingerprint: "chrome", network: grpc}
+  - {name: "🇸🇨_塞舌尔 (5)", type: vless, server: "196.245.52.183", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "5b79e8a94241"}}
+  - {name: "美國丨yoyapai.com\\r", type: trojan, server: "www.ignitelimit.com", port: 443, password: "humanity", udp: true, skip-cert-verify: true, network: tcp}
+  - {name: "美国 (39)", type: vless, server: "209.50.50.174", port: 443, uuid: "41b8b7e5-17bc-496e-a725-125545bb2c57", udp: true, tls: true, servername: "www.microsoft.com", reality-opts: {public-key: "SetkHCEuwTCJLii9zJ4K_wz2Oe8ut4au8Czm5y_xt18", short-id: "12"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇺🇸 United States 073", type: vmess, server: "129.146.77.248", port: 39495, uuid: "f836c736-87fc-4fde-aabc-00857ecdff3e", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "129.146.77.248", network: ws, ws-opts: {path: "/cctv13.m3u8", headers: {Host: "129.146.77.248"}}}
+  - {name: "美国 (30)", type: vless, server: "47.251.163.147", port: 443, uuid: "0aa4c943-cb18-4c8c-80be-34424b93ee29", udp: true, tls: true, servername: "www.microsoft.com", reality-opts: {public-key: "MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA", short-id: "d981ca1f40d41290"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇷🇺_俄罗斯 (10)", type: vless, server: "178.248.236.229", port: 443, uuid: "a71d6c6d-c95e-4ec1-a892-22e21733bf09", udp: true, tls: true, servername: "144.hexdey.com", reality-opts: {public-key: "_3mkK8SY6YVqws73SUVPKL77tzxDVNUt4ag9J9ec-D0", short-id: "d05a120d3506d2cc"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "US VLESS-18 | free-nodes", type: vless, server: "107.172.214.195", port: 443, uuid: "2af77824-f83d-4f50-9dd0-560bb6e7cd45", udp: true, tls: true, servername: "academy.nvidia.com", reality-opts: {public-key: "jK8yu9AMtNQ4J_uKE1inAzJr6V5J4GNK3sAN6nZBbUo"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇺🇸_美国 (7)", type: vless, server: "179.254.92.190", port: 443, uuid: "7ad63b26-bf70-4872-8fab-ebaf73a1e19d", udp: true, tls: true, servername: "assets-32.topp-con.xyz", reality-opts: {public-key: "66-TFe0f5ub9A27G6hLPLm-KRZ4LGixHi8IA_Nv7jVM", short-id: "81d36ba71dddfc3e"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "英国 (10)", type: vless, server: "57.129.132.223", port: 80, uuid: "dbb78c94-9f87-4d7d-b945-2000b60352fd", udp: true, tls: true, servername: "---@V2ray_confiig", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "---@V2ray_confiig"}}}
+  - {name: "🇳🇱_荷兰 (8)", type: vless, server: "167.17.70.66", port: 443, uuid: "364D2D52-E61E-4E52-80EC-2BC6BDF15349", udp: true, tls: true, servername: "fr-free.fastestrelay.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/700gvl"}}
+  - {name: "🇺🇸 United States 166", type: vless, server: "146.75.117.242", port: 443, uuid: "484d6ef7-e018-4ca3-bb9d-ce05f47f4c7a", udp: true, tls: true, servername: "barbered-mattocks.video-streams.org", client-fingerprint: "firefox", network: ws, ws-opts: {path: "/ws", headers: {Host: "barbered-mattocks.video-streams.org"}}}
+  - {name: "🇩🇪_德国 (35)", type: vless, server: "179.254.166.8", port: 443, uuid: "ae63fc82-33cf-4e57-abf1-431067ee54ff", udp: true, tls: true, servername: "rankbackoff.cleanfoodshop.org", client-fingerprint: "firefox", network: grpc}
+  - {name: "🇩🇪_德国 (42)", type: vless, server: "179.254.166.6", port: 443, uuid: "adbd32cd-5086-413b-bb93-66b01ac33f7c", udp: true, tls: true, servername: "voucherportal.cleanfoodshop.org", client-fingerprint: "firefox", network: grpc}
+  - {name: "美国 (23)", type: vless, server: "144.31.174.2", port: 2083, uuid: "e0416caa-dc0b-4a92-adc2-7bf8ad2e6ee9", udp: true, tls: true, servername: "onecloudstream.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless-ws"}}
+  - {name: "荷兰 (17)", type: vmess, server: "194.58.44.106", port: 443, uuid: "598395e6-f4e3-46fa-ba85-0a8e48c9d677", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "cg1c13.waimaojd.com", network: ws, ws-opts: {path: "/api/v1/graphql", headers: {Host: "cg1c13.waimaojd.com"}}}
+  - {name: "德国 (12)", type: vless, server: "185.126.67.30", port: 443, uuid: "a184841a-15ac-49c1-a8b2-43a3867cd202", udp: true, tls: true, servername: "de4.omgcloud.ru", client-fingerprint: "edge", network: grpc}
+  - {name: "德国 (9)", type: vless, server: "80.240.18.227", port: 10051, uuid: "d161dcf1-fde2-44cc-b08d-d8944895e842", udp: true, tls: true, servername: "c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/@Marisa_kristi"}}
+  - {name: "🇸🇨_塞舌尔 (4) #2", type: vless, server: "45.145.56.134", port: 443, uuid: "881ae950-6a86-491e-aa90-7087d243637c", udp: true, tls: true, servername: "de5.omgcloud.ru", client-fingerprint: "firefox", network: grpc}
+  - {name: "塞舌尔 (31)", type: vless, server: "45.145.56.191", port: 443, uuid: "a184841a-15ac-49c1-a8b2-43a3867cd202", udp: true, tls: true, servername: "45.145.56.78", client-fingerprint: "firefox", network: grpc}
+  - {name: "🇫🇮_芬兰 (3)", type: vless, server: "77.90.161.15", port: 443, uuid: "0bd8c571-79e9-413a-8d82-e59ee8654834", udp: true, tls: true, servername: "help-b8i3.saffronheath.org", client-fingerprint: "chrome", network: grpc}
+  - {name: "奥地利", type: vless, server: "62.83.11.210", port: 443, uuid: "5d7b401c-78fa-4254-872e-6d42bf7e75ec", udp: true, tls: true, servername: "v1n4.11676767.xyz", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/pdf/out.html", headers: {Host: "v1n4.11676767.xyz"}}}
+  - {name: "美国 (52)", type: vless, server: "108.158.198.2", port: 443, uuid: "7a42d986-f0b8-46e7-82cf-9516e168a613", udp: true, tls: true, servername: "dkfsoyk9ju2as.cloudfront.net", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/"}}
+  - {name: "俄罗斯 (35)", type: vless, server: "200.169.179.233", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", client-fingerprint: "chrome", network: grpc}
+  - {name: "俄罗斯 (2)", type: vless, server: "201.51.12.98", port: 443, uuid: "38308ff1-5aa9-494f-a25a-0f2870d56b3e", udp: true, tls: true, servername: "vps3.nemnogogo.com", client-fingerprint: "chrome", alpn: ["h2"], network: grpc, grpc-opts: {grpc-service-name: "mobile.api.Event"}}
+  - {name: "🇨🇾_塞浦路斯 (2)", type: vless, server: "213.111.177.107", port: 443, uuid: "a1de0630-5786-48a0-84f6-dc6f2de10d6d", udp: true, tls: true, servername: "vlso5.1d.mom", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "vlso5.1d.mom"}}}
+  - {name: "俄罗斯 (28)", type: vless, server: "201.34.129.176", port: 443, uuid: "e5a80650-1c87-42c8-b10b-688475d05b84", udp: true, tls: true, servername: "v3.tiraru.globalinetforallalwaysandneverbanyoubelieveme.com", client-fingerprint: "chrome", network: grpc}
+  - {name: "俄罗斯 (25)", type: vless, server: "159.194.197.39", port: 8443, uuid: "f292f543-0e0c-4e36-9b38-970c50dac445", udp: true, tls: true, servername: "v17.bebebera.globalinetforallalwaysandneverbanyoubelieveme.com", network: grpc}
+  - {name: "俄罗斯 (3)", type: vless, server: "194.156.117.6", port: 443, uuid: "5c22376c-beb2-441d-a5b6-cc91e996af49", udp: true, tls: true, servername: "v.bebebebe.globalinetforallalwaysandneverbanyoubelieveme.com", client-fingerprint: "edge", network: grpc, grpc-opts: {grpc-service-name: "v-bebebebe-globalinetforallalwaysandneverbanyoubelieveme-com"}}
+  - {name: "俄罗斯 (31)", type: vless, server: "717252g.nl8.h1clayd.click", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "717252g.nl8.h1clayd.click", reality-opts: {public-key: "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU", short-id: "d3bd772514c87d28"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "🇷🇺_俄罗斯", type: vless, server: "f5c43cg.nl2.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "f5c43cg.nl2.h1clayd.click", reality-opts: {public-key: "2p1j0MkcII1A6YP0G_WBbebJLK19UByMc-1QwABiJlo", short-id: "2fb4dfb30416d611"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "76abc13840ec"}}
+  - {name: "🇷🇺_俄罗斯 (2) #2", type: vless, server: "1d5c51g.nl2.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "1d5c51g.nl2.h1clayd.click", reality-opts: {public-key: "sy992XzG2BRR1GGvcgbERGR3bbX62zTv7Ldb7A40iGI", short-id: "b78f34c34de7200a"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "21ddcb1385c3"}}
+  - {name: "🇪🇸_西班牙", type: vless, server: "4ad17eg.es17.h1clayd.shop", port: 443, uuid: "7937f0f7-a291-4947-82fc-8b2a8e279667", udp: true, tls: true, servername: "4ad17eg.es17.h1clayd.shop", reality-opts: {public-key: "ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY", short-id: "4861a62f39181e33"}, client-fingerprint: "firefox", network: grpc, grpc-opts: {grpc-service-name: "7232d6f110bc"}}
+  - {name: "香港 (6)", type: vless, server: "43.255.156.18", port: 8443, uuid: "b789f9f2-4c24-49f5-8c8d-d023b8777f3f", udp: true, tls: true, servername: "senflarelink-node-8f0f7s.pages.dev", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/", headers: {Host: "senflarelink-node-8f0f7s.pages.dev"}}}
+  - {name: "🇫🇷FR法國丨yoyapai.com\\r", type: trojan, server: "104.18.152.77", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "❓未知丨yoyapai.com\\r", type: trojan, server: "104.18.152.108", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇨🇦CA加拿大丨yoyapai.com\\r", type: trojan, server: "104.18.152.208", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇨🇦CA加拿大丨yoyapai.com\\r #2", type: trojan, server: "104.18.152.133", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇺🇸US美國丨yoyapai.com\\r", type: trojan, server: "104.16.174.22", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇺🇸US美国丨yoyapai.com\\r", type: trojan, server: "104.16.174.6", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇨🇦CA加拿大", type: vmess, server: "hk2.998998.best", port: 443, uuid: "5504eaa8-1395-402f-8e0e-75ecd762e627", alterId: 0, cipher: "auto", udp: true, network: ws, ws-opts: {path: "/asivewritten", headers: {Host: "server15.9966338.xyz"}}}
+  - {name: "🇫🇷FR法国丨yoyapai.com\\r", type: trojan, server: "104.18.152.152", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇫🇷FR法國丨yoyapai.com\\r #2", type: trojan, server: "104.18.152.50", port: 443, password: "humanity", udp: true, sni: "www.ignitelimit.com", skip-cert-verify: true, network: tcp}
+  - {name: "🇺🇸 United States 015", type: hysteria2, server: "206.189.229.48", port: 443, password: "YV1sd3tfCZngTtnvRmy7", sni: "www.microsoft.com", obfs: "salamander", obfs-password: "ZuPf4OcXKvotJdDxlTus", skip-cert-verify: true}
+  - {name: "🇺🇸_美国 (5)", type: trojan, server: "12.217.32.106", port: 443, password: "5DBEA857D0AAD6AF2D056DC38500E67E", udp: true, sni: "a7x2a06a22.boredgamings.xyz", network: tcp}
+  - {name: "🇺🇸 United States 012", type: hysteria2, server: "23.94.78.254", port: 443, password: "8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6", sni: "dl2.yuanshicheng.com", skip-cert-verify: true}
+  - {name: "🇩🇪_德国 (43)", type: vless, server: "edge.bookmai.com", port: 443, uuid: "b9bfa54d-bc44-4592-a6d6-89a9665d286f", udp: true, tls: true, servername: "mother-earth.fyi", reality-opts: {public-key: "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰 (16)", type: vless, server: "sc-thenetherlands1.09vpn.com", port: 80, uuid: "40cc9b52-25b8-4cd5-8b45-715ae26e6baf", udp: true, tls: true, servername: "SC-TheNetherlands1.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "SC-TheNetherlands1.09vpn.com"}}}
+  - {name: "荷兰 (22)", type: vless, server: "sc-thenetherlands2.09vpn.com", port: 80, uuid: "e73df646-1f62-41bf-8c50-653497d603d0", udp: true, tls: true, servername: "SC-TheNetherlands2.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "SC-TheNetherlands2.09vpn.com"}}}
+  - {name: "🇳🇱_荷兰 (16)", type: vless, server: "leviko-nl5056.shopingggg.ir", port: 443, uuid: "04812b68-47ad-48ee-b96d-ab9127679634", udp: true, tls: true, servername: "s2.frenchymyrsep.click", reality-opts: {public-key: "tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs", short-id: "b725584749527b07"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "法国 (8)", type: vless, server: "ov-france1.09vpn.com", port: 80, uuid: "f5c47e9c-914a-4a91-a81e-a5a77bc10fc1", udp: true, tls: true, servername: "ov-france1.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "ov-france1.09vpn.com"}}}
+  - {name: "德国 (33)", type: vless, server: "ov-germany1.09vpn.com", port: 80, uuid: "3cfa0d9b-6279-4b73-8533-09ad84e49c80", udp: true, tls: true, servername: "/?Telegram---@VPsave---@VPsave---@VPsave---@VPsave", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "/?Telegram---@VPsave---@VPsave---@VPsave---@VPsave"}}}
+  - {name: "🇩🇪_德国 (34)", type: vless, server: "leviko-de6079.shopingggg.ir", port: 443, uuid: "8c0676ea-ac9f-4de5-9c6f-b0de31e38704", udp: true, tls: true, servername: "node-de.webstealing.cc", reality-opts: {public-key: "9-1h5QIACA5yQlzJDGh5ag_n4cvNhH4n6Ca2y3HDBjc", short-id: "b07db271aacb7c23"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (9)", type: vless, server: "6bf329t.nl22.h1clayd.shop", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "6bf329t.nl22.h1clayd.shop", reality-opts: {public-key: "p35RUaaaItuoyNiCrLpGeStBUpEJMSiZ2AajdfhhmiM", short-id: "92aee92130b46fe2"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇪🇸_西班牙 (2)", type: vless, server: "7aa271t.es9.h1clayd.click", port: 443, uuid: "4201786b-d99b-4147-a5f0-20d47acddb81", udp: true, tls: true, servername: "7aa271t.es9.h1clayd.click", reality-opts: {public-key: "ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE", short-id: "42426c882c5fcd41"}, client-fingerprint: "qq", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (6)", type: vless, server: "21fe89t.de35.h1clayd.shop", port: 443, uuid: "c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f", udp: true, tls: true, servername: "21fe89t.de35.h1clayd.shop", reality-opts: {public-key: "h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do", short-id: "e8ad90b7cad2ed75"}, client-fingerprint: "firefox", network: tcp}
+  - {name: "荷兰_443A9D", type: vless, server: "data4.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data4.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰_71C4EC", type: vless, server: "data5.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data5.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "德国 (63)", type: vless, server: "8a2e72t.nl20.h1clayd.shop", port: 443, uuid: "4201786b-d99b-4147-a5f0-20d47acddb81", udp: true, tls: true, servername: "8a2e72t.nl20.h1clayd.shop", reality-opts: {public-key: "VZS639V1i-35g7VXb9EoTYL-Srm7858sxcvFAunncmA", short-id: "8d0d0679f42ffd98"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰_05DF9D", type: vless, server: "data3.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data3.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇵🇱_波兰 (7)", type: vless, server: "lesson1.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson1.schoolpizorbz.xyz", reality-opts: {public-key: "AdOl7XVxVk4Yb_tBxjrG-FP5elV_V2MeI_6WVC4H41s", short-id: "d14566fcec627162"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰_E5B203", type: vless, server: "data2.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data2.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "波兰 (3)", type: vless, server: "leviko-pl1122.shopingggg.ir", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson15.schoolpizorbz.xyz", reality-opts: {public-key: "Wpmzv6fsZD7Lgbxtad3Of-XEl6T2qnjq_GDLCh6eOAg", short-id: "4e1a1a1c3d18869e"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "法国 (2)", type: vmess, server: "m.cnmjin.net", port: 16622, uuid: "b49af8c9-0cf1-4212-8ed8-35b70d9f2cf4", alterId: 0, cipher: "auto", udp: true, tls: true, servername: "3416cbe57b7c52733721859d4e23be39.mobgslb.tbcache.com", network: ws, ws-opts: {path: "/", headers: {Host: "3416cbe57b7c52733721859d4e23be39.mobgslb.tbcache.com"}}}
+  - {name: "🇵🇱_波兰 (2)", type: vless, server: "lesson14.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson14.schoolpizorbz.xyz", reality-opts: {public-key: "G465rpA3czwxSTrjkcl0KK6HohO5G8do2MxjcRbULSA", short-id: "d52f9a703c9bf2d9"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇵🇱_波兰 (3)", type: vless, server: "lesson3.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson3.schoolpizorbz.xyz", reality-opts: {public-key: "U67AbvM_nYpujvh-oLUAr1uBWOCiAMc_gQ6kcI7Lw1M", short-id: "fda0df7561508080"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰_C369B1", type: vless, server: "gpuger1.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "gpuger1.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇵🇱_波兰", type: vless, server: "lesson15.schoolpizorbz.xyz", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson15.schoolpizorbz.xyz", reality-opts: {public-key: "Wpmzv6fsZD7Lgbxtad3Of-XEl6T2qnjq_GDLCh6eOAg", short-id: "4e1a1a1c3d18869e"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "波兰 (6)", type: vless, server: "leviko-pl4280.shopingggg.ir", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "lesson1.schoolpizorbz.xyz", reality-opts: {public-key: "AdOl7XVxVk4Yb_tBxjrG-FP5elV_V2MeI_6WVC4H41s", short-id: "d14566fcec627162"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰_630211", type: vless, server: "data6.inboxlv.app", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data6.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇺🇸_美国 (8) #2", type: vless, server: "latvia-1.shared-download.vip", port: 443, uuid: "24073efa-b561-4a0f-bc4c-7ef4e73f641c", udp: true, tls: true, servername: "latvia-1.shared-download.vip", reality-opts: {public-key: "bSfla4Qez7GP30g4u1kcEuucP8xNNng19uGPAefRXHQ", short-id: "6ba85179e30d4fc2"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇸🇨_塞舌尔", type: vless, server: "c12d96t.es7.h1clayd.click", port: 443, uuid: "e3a5bf36-5607-4fc7-bd56-a11d335e204b", udp: true, tls: true, servername: "c12d96t.es7.h1clayd.click", reality-opts: {public-key: "9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w", short-id: "81aa48dc17a132ee"}, client-fingerprint: "firefox", network: tcp}
+  - {name: "🇳🇱_荷兰 (9) #2", type: vless, server: "6ff5f9t.fi7.h1clayd.click", port: 443, uuid: "c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f", udp: true, tls: true, servername: "6ff5f9t.fi7.h1clayd.click", reality-opts: {public-key: "22xmfHwHAOA-iwwNAu31Ok_hSsu_s4GQLXJknDo7WlQ", short-id: "057e3af4c6596d4b"}, client-fingerprint: "firefox", network: tcp}
+  - {name: "荷兰 (37)", type: vless, server: "6bf329t.nl18.h1clayd.click", port: 443, uuid: "e894c08a-fecc-46f5-bf03-c95d0274c79d", udp: true, tls: true, servername: "6bf329t.nl18.h1clayd.click", reality-opts: {public-key: "p35RUaaaItuoyNiCrLpGeStBUpEJMSiZ2AajdfhhmiM", short-id: "92aee92130b46fe2"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇷🇺_俄罗斯 #2", type: vless, server: "app-ss-95.deep-aispb-analytics.com", port: 443, uuid: "b8bc7065-dc18-4a1a-a376-e7385012cce9", udp: true, tls: true, servername: "assets-ss-95.deep-aispb-analytics.com", reality-opts: {public-key: "eeycGAotJ5KLZyv7lvWCl9iUcb1-nP51LieIRPRqs0Y", short-id: "d04a832fdfb2bc11"}, client-fingerprint: "safari", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "塞舌尔 (37)", type: vless, server: "196.242.10.38", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "15b171g.nl7.h1clayd.click", reality-opts: {public-key: "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE", short-id: "50a749f0eccb628c"}, client-fingerprint: "chrome", network: grpc}
+  - {name: "美国(购买账号:shop.tgaaaa.com)_22", type: vless, server: "xray-dmr3b3hy-calm-maple-7.cloady.io", port: 443, uuid: "06a5afa1-2bbc-a5d1-1770-becd1089c636", udp: true, tls: true, servername: "xray-dmr3b3hy-calm-maple-7.cloady.io", network: ws, ws-opts: {path: "/0175469f14317d82", headers: {Host: "xray-dmr3b3hy-calm-maple-7.cloady.io"}}}
+  - {name: "🇮🇳_印度 (5)", type: vless, server: "187.127.191.9", port: 8443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "ftp.debian.org", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "safari", network: grpc, grpc-opts: {grpc-service-name: "ftp.debian.org"}}
+  - {name: "🇩🇪_德国 (13)", type: vless, server: "153.56.230.6", port: 443, uuid: "cda0862a-0f87-4be9-8ed8-1d0c9e382839", udp: true, tls: true, servername: "0592efg.us8.h1clayd.click", reality-opts: {public-key: "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk", short-id: "bd8f712209a9c283"}, client-fingerprint: "edge", network: grpc, grpc-opts: {grpc-service-name: "99f2107b03f8"}}
+  - {name: "美国(购买账号:shop.tgaaaa.com)_16", type: vless, server: "xray-ikmqcro3-rapid-river-6.cloady.io", port: 443, uuid: "213224a4-6cd1-b7f4-8bbc-4f50e5ed847b", udp: true, tls: true, servername: "xray-ikmqcro3-rapid-river-6.cloady.io", network: ws, ws-opts: {path: "/c54a815e676d9acc", headers: {Host: "xray-ikmqcro3-rapid-river-6.cloady.io"}}}
+  - {name: "美国(购买账号:shop.tgaaaa.com)_2", type: trojan, server: "sclass-01.catcat321.com", port: 20047, password: "85dd0cc3-fa1b-49be-9e38-a56e8d76ab4b", udp: true, sni: "hk.catxstar.com", network: tcp}
+  - {name: "美国 (47)", type: vless, server: "186.241.113.196", port: 24605, uuid: "38a3c008-b730-4b5c-b654-1a5453d24e8e", udp: true, tls: true, servername: "gateway.icloud.com", reality-opts: {public-key: "OMw1bo_JwLG61eycCxczLlK4BUViVp4SHcD8eh2Aol4", short-id: "4ef4b7e137b38248"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇨🇭_瑞士 #2", type: vless, server: "194.87.242.41", port: 443, uuid: "89f55644-6d2c-4e65-8cab-ff72f2d78746", udp: true, tls: true, servername: "stream.selectus.ru", reality-opts: {public-key: "ub1PHBkdqrCahRc4rgavIBm9EvIDWrZi0ff_OvEv8FU", short-id: "b0f839d2a5c7e146"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇫🇷 法国 07", type: vless, server: "138.124.70.41", port: 14430, uuid: "6cc745e3-4eb9-46c8-a4a1-85dee7b87edc", udp: true, tls: true, servername: "138.124.70.41", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless", headers: {Host: "138.124.70.41"}}}
+  - {name: "🇸🇨_塞舌尔 (5) #2", type: vless, server: "nl.alpheratzz.org", port: 8443, uuid: "f121ffc8-f6dc-4728-a871-a05e3f9cf8c5", udp: true, tls: true, servername: "api-v1-6b09ce88.vmagnum.win", client-fingerprint: "qq", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰 (19)", type: vless, server: "50.7.41.56", port: 443, uuid: "e3b4183a-a631-4afa-ba34-e092ed662b6c", udp: true, tls: true, servername: "data1.inboxlv.app", reality-opts: {public-key: "12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM"}, client-fingerprint: "firefox", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (41)", type: vless, server: "9.247.23.209", port: 443, uuid: "b9bfa54d-bc44-4592-a6d6-89a9665d286f", udp: true, tls: true, servername: "mother-earth.fyi", reality-opts: {public-key: "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (39)", type: vless, server: "163.245.42.56", port: 443, uuid: "b9bfa54d-bc44-4592-a6d6-89a9665d286f", udp: true, tls: true, servername: "mother-earth.fyi", reality-opts: {public-key: "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇺🇸_美国 (15)", type: vless, server: "104.164.82.74", port: 443, uuid: "b9bfa54d-bc44-4592-a6d6-89a9665d286f", udp: true, tls: true, servername: "mother-earth.fyi", reality-opts: {public-key: "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (46)", type: vless, server: "153.56.231.182", port: 443, uuid: "c36ff30a-6f32-46e0-bb2f-fc2f64b0e21f", udp: true, tls: true, servername: "21fe89t.de35.h1clayd.shop", reality-opts: {public-key: "h2M18On2dp9syLnPQJ0-sMvN1RBQNdGh5I8hQEWR4Do", short-id: "e8ad90b7cad2ed75"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "荷兰 (15)", type: vless, server: "163.172.213.174", port: 80, uuid: "e73df646-1f62-41bf-8c50-653497d603d0", udp: true, tls: true, servername: "SC-TheNetherlands2.09vpn.com", client-fingerprint: "chrome", network: ws, ws-opts: {path: "/vless/", headers: {Host: "SC-TheNetherlands2.09vpn.com"}}}
+  - {name: "德国 (65)", type: vless, server: "153.56.229.207", port: 443, uuid: "4201786b-d99b-4147-a5f0-20d47acddb81", udp: true, tls: true, servername: "4935e4t.de25.h1clayd.click", reality-opts: {public-key: "MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw", short-id: "6976d670818644cc"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (31)", type: vless, server: "191.44.118.152", port: 443, uuid: "8c0676ea-ac9f-4de5-9c6f-b0de31e38704", udp: true, tls: true, servername: "node-de.webstealing.cc", reality-opts: {public-key: "9-1h5QIACA5yQlzJDGh5ag_n4cvNhH4n6Ca2y3HDBjc", short-id: "b07db271aacb7c23"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇳🇱_荷兰 (11)", type: vless, server: "147.45.61.144", port: 443, uuid: "04812b68-47ad-48ee-b96d-ab9127679634", udp: true, tls: true, servername: "s2.frenchymyrsep.click", reality-opts: {public-key: "tmiOsPsVgiWU7usQWetCpVdEp3ZTWl9tPY-r399JdCs", short-id: "b725584749527b07"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
+  - {name: "🇩🇪_德国 (25)", type: vless, server: "93.123.101.198", port: 443, uuid: "a346c521-7a7f-452b-9356-a4893feb5982", udp: true, tls: true, servername: "de14-r.bankai.party", reality-opts: {public-key: "FWitre1jinQR7qz5HQ0q2Q4Gg9xA9B0SyizCziN7Ch0"}, client-fingerprint: "chrome", flow: "xtls-rprx-vision", network: tcp}
 proxy-groups:
   - name: "PROXY"
     type: select
     proxies:
-      - "美国 CloudFlare节点"
       - "德国(购买账号:shop.tgaaaa.com)_4"
-      - "美国 CloudFlare节点 #2"
-      - "🇧🇿_伯利兹"
+      - "🇺🇸 United States 138"
+      - "🇺🇸 United States 130"
+      - "🇺🇸 United States 177"
+      - "🇺🇸 United States 141"
+      - "荷兰(购买账号:shop.tgaaaa.com)_2"
+      - "电报群：t.me/vvkj11"
       - "🇨🇭_瑞士"
-      - "🇸🇨_塞舌尔"
-      - "美国 CloudFlare节点 #3"
+      - "🇸🇨_塞舌尔 (20)"
       - "美国(购买账号:shop.tgaaaa.com)_10"
       - "美国(购买账号:shop.tgaaaa.com)_11"
       - "美国(购买账号:shop.tgaaaa.com)_12"
-      - "荷兰(购买账号:shop.tgaaaa.com)_2"
-      - "🇺🇸_美国 (3)"
-      - "🇺🇸 机场推荐:dafei.de 美国 26_IPV4"
+      - "🇺🇸 United States 131"
+      - "🇺🇸 United States 140"
+      - "美国(购买账号:shop.tgaaaa.com)_5"
+      - "美国 (8)"
+      - "🇺🇸_美国 (16)"
+      - "🇺🇸_美国 (17)"
+      - "🇺🇸_美国 (18)"
+      - "🇺🇸_美国 (21)"
+      - "🇺🇸_美国 (23)"
+      - "🇺🇸_美国 (32)"
+      - "卢森堡"
+      - "🇺🇸_美国 (22)"
+      - "🇺🇸_美国 (31)"
+      - "🇺🇸_美国 (33)"
+      - "德国 (53)"
+      - "🇺🇸_美国 (19)"
+      - "🇺🇸_美国 (36)"
+      - "美国 (40)"
       - "美国(购买账号:shop.tgaaaa.com)_1"
-      - "vless-2073970790"
-      - "US VLESS-26 | free-nodes"
-      - "vmess-2074456389"
-      - "vless-2076146511"
-      - "US VLESS-24 | free-nodes"
-      - "🇺🇸_美国 (3) #2"
-      - "🇳🇿_新西兰"
-      - "🇺🇸_美国 (26)"
-      - "🇺🇸_US_美国_IPV4 (8)"
-      - "@DeltaKroneckerGithub_3021_IPV4"
+      - "🇺🇸_美国 (2)"
+      - "美国 (54)"
+      - "美国 (55)"
+      - "美国 (4)"
       - "美国(购买账号:shop.tgaaaa.com)_6"
       - "加拿大(购买账号:shop.tgaaaa.com)_1"
+      - "德国(购买账号:shop.tgaaaa.com)_7"
+      - "🇺🇸_美国 (8)"
+      - "🇺🇸 United States 172"
+      - "🇺🇸 United States 532"
+      - "🇺🇸 United States 563"
+      - "加拿大(购买账号:shop.tgaaaa.com)_3"
+      - "加拿大(购买账号:shop.tgaaaa.com)_4"
       - "美国(购买账号:shop.tgaaaa.com)_14"
       - "美国(购买账号:shop.tgaaaa.com)_17"
       - "美国(购买账号:shop.tgaaaa.com)_19"
       - "美国(购买账号:shop.tgaaaa.com)_25"
       - "美国(购买账号:shop.tgaaaa.com)_27"
-      - "加拿大(购买账号:shop.tgaaaa.com)_7"
-      - "德国(购买账号:shop.tgaaaa.com)_7"
-      - "美国(购买账号:shop.tgaaaa.com)_33"
-      - "vless-2074464648"
-      - "vless-2073066637"
-      - "vless-2074058352"
-      - "vless-2074058587"
-      - "🇯🇵 日本 07"
-      - "🇺🇸 机场推荐:dafei.de 美国 89_IPV4"
-      - "🇺🇸_美国 (4)"
+      - "🇺🇸_美国 (26)"
+      - "🇺🇸 United States 531"
+      - "🇺🇸 United States 534"
+      - "🇺🇸 United States 536"
       - "🇺🇸 机场推荐:dafei.de 美国 15_IPV4"
-      - "加拿大(购买账号:shop.tgaaaa.com)_3"
-      - "加拿大(购买账号:shop.tgaaaa.com)_4"
-      - "vless-2076995497"
-      - "🇺🇸_美国"
-      - "🇧🇷 巴西 01"
-      - "🇷🇺_俄罗斯 (4)"
-      - "🇺🇸_美国 (30)"
-      - "vless-2074315611"
-      - "vless-2073018391"
-      - "vless-2074160677"
-      - "US VMESS-17 | free-nodes"
-      - "美国(购买账号:shop.tgaaaa.com)_30"
-      - "vless-2073264143"
-      - "美国(购买账号:shop.tgaaaa.com)_5"
-      - "🇨🇿_捷克"
-      - "vless-2074423975"
-      - "vless-2074964667"
-      - "荷兰_9D8923"
-      - "vless-2076858236"
-      - "免费VPN：tt.vg/FJOE2Mm"
-      - "英国(购买账号:shop.tgaaaa.com)_1"
-      - "🇩🇪_德国 (3)"
-      - "日期：11-30"
-      - "vless-2075683941"
-      - "vless-2075683922"
-      - "vless-2076314117"
-      - "vless-2075554077"
-      - "vless-2058981214"
-      - "vless-2041509423"
-      - "vless-2068559882"
-      - "vless-2052944090"
-      - "vless-2041509383"
-      - "vless-2041509378"
-      - "vless-1957608718"
-      - "vless-2041509425"
-      - "vless-2041509401"
-      - "vless-2040006946"
-      - "vless-2041509379"
-      - "vless-2074024947"
-      - "vless-2041509393"
-      - "vless-2041509380"
-      - "vless-2031945724"
-      - "vless-2041509422"
-      - "vless-2041509453"
-      - "vless-2041509439"
-      - "🇺🇸_美国 #2"
-      - "vless-2074964735"
-      - "vless-2075034121"
-      - "🇩🇪 德国 | DEU"
-      - "🇳🇱_荷兰 (5)"
-      - "vless-2075092224"
-      - "🇳🇱_荷兰 (8)"
-      - "vless-2074964649"
-      - "vless-2076208499"
-      - "🇸🇨_塞舌尔 (26)"
-      - "vless-2076208469"
-      - "vless-2076208519"
-      - "vless-2076208468"
-      - "🇷🇺_俄罗斯 (2)"
-      - "🇷🇺_俄罗斯 (15)"
-      - "🇷🇺_俄罗斯 (2) #2"
-      - "🇷🇺_俄罗斯 (4) #2"
-      - "🇷🇺_俄罗斯 (5)"
-      - "🇩🇪_德国 (6)"
-      - "🇷🇺 俄罗斯 03"
-      - "vless-2074403962"
-      - "🇷🇺_俄罗斯 (13)"
-      - "🇷🇺_俄罗斯 (14)"
-      - "vless-2041509409"
-      - "vless-2050889348"
-      - "🇷🇺_俄罗斯 (22)"
-      - "vless-2041509452"
-      - "vless-2041509417"
-      - "vless-2041509442"
-      - "vless-2036328860"
-      - "vless-2041509402"
-      - "vless-2041509454"
-      - "vless-2073631587"
-      - "vless-2041509420"
-      - "vless-2041509403"
-      - "vless-2041509429"
-      - "vless-2071499544"
-      - "vless-2041509408"
-      - "vless-2072560859"
-      - "vless-2069911775"
-      - "vless-2041509443"
-      - "vless-2041509435"
-      - "🇸🇨_塞舌尔 (28)"
-      - "🇸🇨_塞舌尔 (29)"
-      - "vless-2075767055"
-      - "vless-1965778574"
-      - "vless-2074470058"
-      - "vless-1853964731"
-      - "vless-2055169589"
-      - "vless-2020386269"
-      - "vless-1876912360"
-      - "vless-1855707095"
-      - "vless-2074696696"
-      - "vless-2075034141"
-      - "vless-2074092918"
+      - "🇯🇵 日本 11"
       - "🇺🇸_美国 (13)"
-      - "vless-1959774563"
-      - "未知 VMESS-15 | free-nodes"
-      - "vless-2074130309"
-      - "vless-2074370447"
-      - "🇳🇱_荷兰 (16)"
-      - "vless-2066778688"
-      - "vless-2074964694"
-      - "vless-2074031038"
-      - "vless-2075050852"
-      - "vless-2074963820"
-      - "vless-2074470057"
-      - "vless-2010877152"
-      - "vless-2074357777"
+      - "🇺🇸 United States 535"
+      - "🇺🇸_US_美国_IPV4 (9)"
+      - "🇺🇸_美国"
+      - "🇺🇸 United States 148"
+      - "🇺🇸 United States 242"
+      - "🇺🇸_美国 (20)"
+      - "加拿大(购买账号:shop.tgaaaa.com)_7"
+      - "美国(购买账号:shop.tgaaaa.com)_33"
+      - "🇺🇸 United States 168"
+      - "🇺🇸 United States 232"
+      - "🇺🇸 United States 277"
+      - "🇺🇸 United States 533"
+      - "🇨🇦_加拿大"
+      - "美国 (48)"
+      - "美国(购买账号:shop.tgaaaa.com)_30"
+      - "美国 (14)"
+      - "🇺🇸_美国 (3)"
+      - "美国 (49)"
+      - "美国 (36)"
+      - "🇨🇿_捷克"
+      - "🇩🇪_德国 (2)"
+      - "法国"
+      - "日期：12-02"
+      - "德国 (61)"
+      - "英国(购买账号:shop.tgaaaa.com)_1"
+      - "每天更新，请加电报群防止失联"
+      - "爱沙尼亚"
+      - "🇦🇹_奥地利"
+      - "🇸🇨_塞舌尔 (4)"
+      - "美国 (10)"
+      - "🇺🇸_美国 (11)"
+      - "🇺🇸_美国 (6)"
+      - "🇳🇱_荷兰 (9)"
+      - "德国 (54)"
+      - "🇳🇱_荷兰"
+      - "美国 (18)"
+      - "荷兰 (6)"
+      - "荷兰 (2)"
+      - "荷兰 (35)"
+      - "🇳🇱_荷兰 (6)"
+      - "荷兰 (34)"
+      - "美国 (13)"
+      - "塞舌尔 (33)"
+      - "荷兰 (36)"
+      - "🇷🇴_罗马尼亚"
+      - "塞舌尔 (22)"
+      - "🇸🇪_瑞典"
+      - "俄罗斯"
+      - "🇸🇨_塞舌尔 (19)"
+      - "🇷🇺_俄罗斯 (2)"
+      - "🇸🇨_塞舌尔 (5)"
+      - "美國丨yoyapai.com\\r"
+      - "美国 (39)"
+      - "🇺🇸 United States 073"
+      - "美国 (30)"
+      - "🇷🇺_俄罗斯 (10)"
+      - "US VLESS-18 | free-nodes"
+      - "🇺🇸_美国 (7)"
+      - "英国 (10)"
+      - "🇳🇱_荷兰 (8)"
+      - "🇺🇸 United States 166"
+      - "🇩🇪_德国 (35)"
+      - "🇩🇪_德国 (42)"
+      - "美国 (23)"
+      - "荷兰 (17)"
+      - "德国 (12)"
+      - "德国 (9)"
+      - "🇸🇨_塞舌尔 (4) #2"
+      - "塞舌尔 (31)"
+      - "🇫🇮_芬兰 (3)"
+      - "奥地利"
+      - "美国 (52)"
+      - "俄罗斯 (35)"
+      - "俄罗斯 (2)"
+      - "🇨🇾_塞浦路斯 (2)"
+      - "俄罗斯 (28)"
+      - "俄罗斯 (25)"
+      - "俄罗斯 (3)"
+      - "俄罗斯 (31)"
       - "🇷🇺_俄罗斯"
-      - "🇨🇾_塞浦路斯"
-      - "🇷🇺 俄罗斯 06"
-      - "🇷🇺_俄罗斯 (3)"
-      - "vless-2021732117"
-      - "vless-2052941612"
-      - "vless-2075698670"
-      - "🇲🇩_摩尔多瓦"
-      - "日本(购买账号:shop.tgaaaa.com)_87"
-      - "新加坡(购买账号:shop.tgaaaa.com)_2"
-      - "vless-2074404358"
-      - "vless-2074447931"
-      - "vless-2076773084"
-      - "vless-2075683998"
-      - "vless-2076194606"
-      - "🇫🇷 法国 06"
-      - "🇺🇸_美国 (12)"
-      - "🇳🇱 荷兰 14"
-      - "🇳🇱_荷兰 (12)"
-      - "🇳🇱_荷兰 (13)"
-      - "vless-2074964583"
-      - "vless-1879638648"
-      - "vless-2074279533"
-      - "🇩🇪_德国 (5)"
-      - "vless-1827152847"
-      - "vless-2074021798"
-      - "西班牙_1839E0"
-      - "vless-2074106982"
-      - "vless-2074094659"
-      - "vless-2073990088"
-      - "vless-2074142943"
-      - "vless-2074061382"
-      - "vless-2074021753"
-      - "瑞士_587C28"
-      - "vless-2074142942"
-      - "🇺🇸_美国 (18)"
-      - "vless-2074412630"
-      - "vless-2074060332"
-      - "vless-2074412619"
-      - "vless-2074095830"
-      - "vless-2074412662"
-      - "荷兰_445640"
-      - "🇭🇰_香港 (6)"
-      - "vless-2076773083"
+      - "🇷🇺_俄罗斯 (2) #2"
+      - "🇪🇸_西班牙"
+      - "香港 (6)"
+      - "🇫🇷FR法國丨yoyapai.com\\r"
+      - "❓未知丨yoyapai.com\\r"
+      - "🇨🇦CA加拿大丨yoyapai.com\\r"
+      - "🇨🇦CA加拿大丨yoyapai.com\\r #2"
+      - "🇺🇸US美國丨yoyapai.com\\r"
+      - "🇺🇸US美国丨yoyapai.com\\r"
+      - "🇨🇦CA加拿大"
+      - "🇫🇷FR法国丨yoyapai.com\\r"
+      - "🇫🇷FR法國丨yoyapai.com\\r #2"
+      - "🇺🇸 United States 015"
+      - "🇺🇸_美国 (5)"
+      - "🇺🇸 United States 012"
+      - "🇩🇪_德国 (43)"
+      - "荷兰 (16)"
+      - "荷兰 (22)"
+      - "🇳🇱_荷兰 (16)"
+      - "法国 (8)"
+      - "德国 (33)"
+      - "🇩🇪_德国 (34)"
+      - "🇩🇪_德国 (9)"
+      - "🇪🇸_西班牙 (2)"
+      - "🇩🇪_德国 (6)"
+      - "荷兰_443A9D"
+      - "荷兰_71C4EC"
+      - "德国 (63)"
+      - "荷兰_05DF9D"
+      - "🇵🇱_波兰 (7)"
+      - "荷兰_E5B203"
+      - "波兰 (3)"
+      - "法国 (2)"
+      - "🇵🇱_波兰 (2)"
+      - "🇵🇱_波兰 (3)"
+      - "荷兰_C369B1"
+      - "🇵🇱_波兰"
+      - "波兰 (6)"
+      - "荷兰_630211"
+      - "🇺🇸_美国 (8) #2"
+      - "🇸🇨_塞舌尔"
+      - "🇳🇱_荷兰 (9) #2"
+      - "荷兰 (37)"
+      - "🇷🇺_俄罗斯 #2"
+      - "塞舌尔 (37)"
+      - "美国(购买账号:shop.tgaaaa.com)_22"
+      - "🇮🇳_印度 (5)"
+      - "🇩🇪_德国 (13)"
+      - "美国(购买账号:shop.tgaaaa.com)_16"
+      - "美国(购买账号:shop.tgaaaa.com)_2"
+      - "美国 (47)"
+      - "🇨🇭_瑞士 #2"
+      - "🇫🇷 法国 07"
+      - "🇸🇨_塞舌尔 (5) #2"
+      - "荷兰 (19)"
+      - "🇩🇪_德国 (41)"
+      - "🇩🇪_德国 (39)"
+      - "🇺🇸_美国 (15)"
+      - "🇩🇪_德国 (46)"
+      - "荷兰 (15)"
+      - "德国 (65)"
+      - "🇩🇪_德国 (31)"
+      - "🇳🇱_荷兰 (11)"
+      - "🇩🇪_德国 (25)"
       - "DIRECT"
   - name: "AUTO"
     type: url-test
@@ -419,56 +419,56 @@ proxy-groups:
     interval: 300
     tolerance: 50
     proxies:
-      - "美国 CloudFlare节点"
       - "德国(购买账号:shop.tgaaaa.com)_4"
-      - "美国 CloudFlare节点 #2"
-      - "🇧🇿_伯利兹"
+      - "🇺🇸 United States 138"
+      - "🇺🇸 United States 130"
+      - "🇺🇸 United States 177"
+      - "🇺🇸 United States 141"
+      - "荷兰(购买账号:shop.tgaaaa.com)_2"
+      - "电报群：t.me/vvkj11"
       - "🇨🇭_瑞士"
-      - "🇸🇨_塞舌尔"
-      - "美国 CloudFlare节点 #3"
+      - "🇸🇨_塞舌尔 (20)"
       - "美国(购买账号:shop.tgaaaa.com)_10"
       - "美国(购买账号:shop.tgaaaa.com)_11"
       - "美国(购买账号:shop.tgaaaa.com)_12"
-      - "荷兰(购买账号:shop.tgaaaa.com)_2"
-      - "🇺🇸_美国 (3)"
-      - "🇺🇸 机场推荐:dafei.de 美国 26_IPV4"
+      - "🇺🇸 United States 131"
+      - "🇺🇸 United States 140"
+      - "美国(购买账号:shop.tgaaaa.com)_5"
+      - "美国 (8)"
+      - "🇺🇸_美国 (16)"
+      - "🇺🇸_美国 (17)"
+      - "🇺🇸_美国 (18)"
+      - "🇺🇸_美国 (21)"
+      - "🇺🇸_美国 (23)"
+      - "🇺🇸_美国 (32)"
+      - "卢森堡"
+      - "🇺🇸_美国 (22)"
+      - "🇺🇸_美国 (31)"
+      - "🇺🇸_美国 (33)"
+      - "德国 (53)"
+      - "🇺🇸_美国 (19)"
+      - "🇺🇸_美国 (36)"
+      - "美国 (40)"
       - "美国(购买账号:shop.tgaaaa.com)_1"
-      - "vless-2073970790"
-      - "US VLESS-26 | free-nodes"
-      - "vmess-2074456389"
-      - "vless-2076146511"
-      - "US VLESS-24 | free-nodes"
-      - "🇺🇸_美国 (3) #2"
-      - "🇳🇿_新西兰"
-      - "🇺🇸_美国 (26)"
-      - "🇺🇸_US_美国_IPV4 (8)"
-      - "@DeltaKroneckerGithub_3021_IPV4"
+      - "🇺🇸_美国 (2)"
+      - "美国 (54)"
+      - "美国 (55)"
+      - "美国 (4)"
       - "美国(购买账号:shop.tgaaaa.com)_6"
       - "加拿大(购买账号:shop.tgaaaa.com)_1"
+      - "德国(购买账号:shop.tgaaaa.com)_7"
+      - "🇺🇸_美国 (8)"
+      - "🇺🇸 United States 172"
+      - "🇺🇸 United States 532"
+      - "🇺🇸 United States 563"
+      - "加拿大(购买账号:shop.tgaaaa.com)_3"
+      - "加拿大(购买账号:shop.tgaaaa.com)_4"
       - "美国(购买账号:shop.tgaaaa.com)_14"
       - "美国(购买账号:shop.tgaaaa.com)_17"
       - "美国(购买账号:shop.tgaaaa.com)_19"
       - "美国(购买账号:shop.tgaaaa.com)_25"
       - "美国(购买账号:shop.tgaaaa.com)_27"
-      - "加拿大(购买账号:shop.tgaaaa.com)_7"
-      - "德国(购买账号:shop.tgaaaa.com)_7"
-      - "美国(购买账号:shop.tgaaaa.com)_33"
-      - "vless-2074464648"
-      - "vless-2073066637"
-      - "vless-2074058352"
-      - "vless-2074058587"
-      - "🇯🇵 日本 07"
-      - "🇺🇸 机场推荐:dafei.de 美国 89_IPV4"
-      - "🇺🇸_美国 (4)"
-      - "🇺🇸 机场推荐:dafei.de 美国 15_IPV4"
-      - "加拿大(购买账号:shop.tgaaaa.com)_3"
-      - "加拿大(购买账号:shop.tgaaaa.com)_4"
-      - "vless-2076995497"
-      - "🇺🇸_美国"
-      - "🇧🇷 巴西 01"
-      - "🇷🇺_俄罗斯 (4)"
-      - "🇺🇸_美国 (30)"
-      - "vless-2074315611"
+      - "🇺🇸_美国 (26)"
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,PROXY
